@@ -1,0 +1,298 @@
+{
+  "version": 2,
+  "pathway": "EBSA_ASD_MISMATCH",
+  "title": "EBSA / Attendance with Mismatch Factors Pathway",
+  "sections": [
+    {
+      "id": "strengths_goals",
+      "title": "Strengths & Goals",
+      "description": "Start with what's working - this frames everything else.",
+      "questions": [
+        {
+          "id": "strengths",
+          "prompt": "What are this pupil's strengths?",
+          "type": "textarea",
+          "required": true,
+          "helpText": "What are they good at? What do they enjoy? What do adults and peers like about them?",
+          "placeholder": "e.g., Excellent at art, kind to animals, encyclopedic knowledge of trains, loyal friend..."
+        },
+        {
+          "id": "twoWeekGoal",
+          "prompt": "What would success look like in 2 weeks?",
+          "type": "textarea",
+          "required": true,
+          "helpText": "Be specific and realistic. What small, observable change would show things are improving?",
+          "placeholder": "e.g., Attend registration 3 days out of 5, stay until morning break twice"
+        }
+      ]
+    },
+    {
+      "id": "attendance_pattern",
+      "title": "Attendance Pattern",
+      "description": "Understanding the pattern helps identify triggers and entry points.",
+      "questions": [
+        {
+          "id": "currentAttendance",
+          "prompt": "What is the current attendance situation?",
+          "type": "radio",
+          "required": true,
+          "options": [
+            { "id": "full_non", "label": "Complete non-attendance (0%)" },
+            { "id": "rare", "label": "Rare attendance (<20%)" },
+            { "id": "partial_days", "label": "Partial days only" },
+            { "id": "some_days", "label": "Some full days (20-60%)" },
+            { "id": "mostly", "label": "Mostly attending with difficult days (60-90%)" },
+            { "id": "fragile", "label": "Attending but fragile (could tip)" }
+          ]
+        },
+        {
+          "id": "patternDetails",
+          "prompt": "Describe the pattern in more detail:",
+          "type": "textarea",
+          "required": true,
+          "helpText": "Specific days better/worse? Mornings vs afternoons? After weekends/holidays?",
+          "placeholder": "e.g., Can manage Tuesdays (art day), always refuses Mondays, better in afternoons..."
+        },
+        {
+          "id": "hardestPartOfDay",
+          "prompt": "What is the HARDEST part of the school day for this pupil?",
+          "type": "multiselect",
+          "required": true,
+          "options": [
+            { "id": "leaving_home", "label": "Leaving home" },
+            { "id": "journey", "label": "Journey to school" },
+            { "id": "arrival_gate", "label": "Arriving at school gate" },
+            { "id": "going_inside", "label": "Going into the building" },
+            { "id": "registration", "label": "Registration / form time" },
+            { "id": "first_lesson", "label": "First lesson" },
+            { "id": "transitions", "label": "Transitions between lessons" },
+            { "id": "break_time", "label": "Break time" },
+            { "id": "lunch", "label": "Lunch time" },
+            { "id": "specific_lesson", "label": "Specific lesson(s)" },
+            { "id": "end_of_day", "label": "End of day" }
+          ]
+        },
+        {
+          "id": "hardestPartNotes",
+          "prompt": "Any other details about timing/pattern?",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "e.g., Assembly on Fridays is a trigger, fine once past first lesson..."
+        }
+      ]
+    },
+    {
+      "id": "threat_perception",
+      "title": "What Feels Threatening",
+      "description": "Understanding what the pupil expects or fears helps target support.",
+      "questions": [
+        {
+          "id": "predictedThreat",
+          "prompt": "What does the pupil seem to EXPECT or FEAR about school?",
+          "type": "textarea",
+          "required": true,
+          "helpText": "What has the pupil said? What have you observed? Note what you know, not guesses.",
+          "placeholder": "e.g., Says 'everyone stares at me', worried about being asked questions, fears fire alarm..."
+        },
+        {
+          "id": "threatCategory",
+          "prompt": "Which of these seem to be factors? (tick all that apply)",
+          "type": "multiselect",
+          "required": false,
+          "options": [
+            { "id": "social_judgement", "label": "Fear of social judgement/embarrassment" },
+            { "id": "peer_conflict", "label": "Peer conflict or bullying concerns" },
+            { "id": "academic_failure", "label": "Fear of academic failure/being seen to struggle" },
+            { "id": "separation", "label": "Separation anxiety from parent/home" },
+            { "id": "sensory_overwhelm", "label": "Sensory overwhelm" },
+            { "id": "uncertainty", "label": "Uncertainty/unpredictability" },
+            { "id": "specific_person", "label": "Specific person(s)" },
+            { "id": "physical_symptoms", "label": "Physical symptoms (stomach ache, headache)" },
+            { "id": "unclear", "label": "Unclear - pupil can't/won't articulate" }
+          ]
+        },
+        {
+          "id": "safetyBehaviours",
+          "prompt": "What avoidance or 'safety behaviours' have you noticed?",
+          "type": "textarea",
+          "required": true,
+          "helpText": "Things the pupil does to avoid or manage the feared situation.",
+          "placeholder": "e.g., Hides in toilets, needs mum to walk to door, only enters through side gate, won't make eye contact..."
+        }
+      ]
+    },
+    {
+      "id": "mismatch_factors",
+      "title": "Possible Mismatch Factors",
+      "description": "Tick any that might indicate a mismatch between the pupil's needs and the environment.",
+      "questions": [
+        {
+          "id": "sensoryHotspots",
+          "prompt": "Sensory factors that seem difficult:",
+          "type": "multiselect",
+          "required": false,
+          "options": [
+            { "id": "noise_general", "label": "General noise levels" },
+            { "id": "noise_sudden", "label": "Sudden/unexpected noises" },
+            { "id": "crowding", "label": "Crowding/busy spaces" },
+            { "id": "lighting", "label": "Lighting (too bright/flickering)" },
+            { "id": "smells", "label": "Smells (canteen, toilets, etc.)" },
+            { "id": "touch", "label": "Accidental touch/bumping" },
+            { "id": "uniform", "label": "Uniform sensory issues" },
+            { "id": "temperature", "label": "Temperature" }
+          ]
+        },
+        {
+          "id": "sensoryNotes",
+          "prompt": "Details about sensory factors:",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "e.g., Covers ears at lunch, can't tolerate hand dryers, labels in uniform..."
+        },
+        {
+          "id": "uncertaintyHotspots",
+          "prompt": "Uncertainty/change factors that seem difficult:",
+          "type": "multiselect",
+          "required": false,
+          "options": [
+            { "id": "cover_teachers", "label": "Cover/supply teachers" },
+            { "id": "timetable_changes", "label": "Timetable changes" },
+            { "id": "room_changes", "label": "Room changes" },
+            { "id": "unstructured", "label": "Unstructured time" },
+            { "id": "open_tasks", "label": "Open-ended tasks" },
+            { "id": "social_unpredictability", "label": "Social unpredictability" },
+            { "id": "fire_drills", "label": "Fire drills/alarms" },
+            { "id": "assemblies", "label": "Assemblies/whole school events" }
+          ]
+        },
+        {
+          "id": "uncertaintyNotes",
+          "prompt": "Details about uncertainty factors:",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "e.g., Needs to know supply teacher's name in advance, panics if room changes..."
+        },
+        {
+          "id": "socialHotspots",
+          "prompt": "Social factors that seem difficult:",
+          "type": "multiselect",
+          "required": false,
+          "options": [
+            { "id": "group_work", "label": "Group work" },
+            { "id": "pair_work", "label": "Finding/working with a partner" },
+            { "id": "unstructured_social", "label": "Unstructured social time" },
+            { "id": "reading_aloud", "label": "Reading aloud/performing" },
+            { "id": "answering_questions", "label": "Being asked questions in class" },
+            { "id": "peer_interaction", "label": "Peer interactions generally" },
+            { "id": "competitive", "label": "Competitive activities" }
+          ]
+        },
+        {
+          "id": "socialNotes",
+          "prompt": "Details about social factors:",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "e.g., Last to be picked for teams, struggles to read social cues, takes things literally..."
+        }
+      ]
+    },
+    {
+      "id": "support_factors",
+      "title": "What Helps",
+      "description": "This information is often the most useful for planning.",
+      "questions": [
+        {
+          "id": "trustedAdult",
+          "prompt": "Is there a trusted adult in school?",
+          "type": "textarea",
+          "required": true,
+          "helpText": "Name and role - someone the pupil has shown they can connect with.",
+          "placeholder": "e.g., Mrs Jones (TA), Mr Smith (site manager) - pupil seeks them out"
+        },
+        {
+          "id": "safeBaseFeasibility",
+          "prompt": "Is there (or could there be) a 'safe base' in school?",
+          "type": "textarea",
+          "required": true,
+          "helpText": "A predictable, quiet space the pupil could use as a starting point.",
+          "placeholder": "e.g., Inclusion room available mornings, library has quiet corner, office by reception..."
+        },
+        {
+          "id": "whatHelpsAtHome",
+          "prompt": "What helps the pupil manage anxiety at home?",
+          "type": "textarea",
+          "required": false,
+          "helpText": "Interests, calming strategies, what parents do that helps.",
+          "placeholder": "e.g., Drawing, listening to music, time alone, knowing the plan for the day..."
+        },
+        {
+          "id": "whenOk",
+          "prompt": "When has school felt OK for this pupil?",
+          "type": "textarea",
+          "required": true,
+          "helpText": "Times, contexts, or conditions when attendance/wellbeing was better.",
+          "placeholder": "e.g., Year 4 with Miss Brown, trips, when best friend was in class, during lockdown home learning..."
+        },
+        {
+          "id": "whatTriedAlready",
+          "prompt": "What approaches have already been tried?",
+          "type": "textarea",
+          "required": true,
+          "helpText": "List what's been tried, how long, and whether it helped at all.",
+          "placeholder": "e.g., Part-time timetable (helped initially), reduced timetable (3 weeks, no change), meet-and-greet (ongoing)..."
+        }
+      ]
+    },
+    {
+      "id": "home_partnership",
+      "title": "Home-School Partnership",
+      "description": "EBSA needs coordinated home-school support.",
+      "questions": [
+        {
+          "id": "parentView",
+          "prompt": "What is the parent/carer's view of the situation?",
+          "type": "textarea",
+          "required": true,
+          "helpText": "Are they aligned with school? What do they see at home?",
+          "placeholder": "e.g., Parent sees physical symptoms at home, agrees school is difficult, worried about pressure..."
+        },
+        {
+          "id": "homeSchoolComms",
+          "prompt": "What's the best way to communicate with home?",
+          "type": "radio",
+          "required": true,
+          "options": [
+            { "id": "phone", "label": "Phone call" },
+            { "id": "text", "label": "Text/WhatsApp" },
+            { "id": "email", "label": "Email" },
+            { "id": "app", "label": "School app" },
+            { "id": "inperson", "label": "In person at pick-up/drop-off" }
+          ]
+        },
+        {
+          "id": "keyContact",
+          "prompt": "Who should be the single point of contact for this case?",
+          "type": "textarea",
+          "required": true,
+          "helpText": "One named person for consistency.",
+          "placeholder": "e.g., Mrs Smith (SENCO) - will check in with parent weekly"
+        },
+        {
+          "id": "externalSupport",
+          "prompt": "Is the family accessing any external support?",
+          "type": "multiselect",
+          "required": false,
+          "options": [
+            { "id": "camhs", "label": "CAMHS" },
+            { "id": "early_help", "label": "Early Help" },
+            { "id": "ep", "label": "Educational Psychologist" },
+            { "id": "gp", "label": "GP involvement" },
+            { "id": "counselling", "label": "Private counselling" },
+            { "id": "charity", "label": "Charity support (e.g., Anxiety UK)" },
+            { "id": "none", "label": "None currently" }
+          ]
+        }
+      ]
+    }
+  ]
+}

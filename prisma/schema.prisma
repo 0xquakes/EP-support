@@ -1,0 +1,262 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ============================================
+// CONTENT METADATA (tracks loaded JSON files)
+// ============================================
+
+model ContentMeta {
+  id        String   @id @default(cuid())
+  filename  String   @unique
+  version   Int      @default(1)
+  checksum  String?  // MD5 or SHA256 of file contents
+  loadedAt  DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ============================================
+// USERS & SCHOOLS
+// ============================================
+
+enum Role {
+  TEACHER
+  SENCO
+  ADMIN
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String?
+  name         String?
+  role         Role     @default(TEACHER)
+  schoolId     String?
+  school       School?  @relation(fields: [schoolId], references: [id])
+  createdAt    DateTime @default(now())
+
+  // Relations
+  casesCreated   Case[]
+  measureEntries MeasureEntry[]
+  exports        Export[]
+  auditLogs      AuditLog[]
+}
+
+model School {
+  id             String   @id @default(cuid())
+  name           String
+  localAuthority String?
+  createdAt      DateTime @default(now())
+
+  // Relations
+  users User[]
+  cases Case[]
+}
+
+// ============================================
+// CASE RECORDS
+// ============================================
+
+enum Pathway {
+  UNSAFE_ENGAGEMENT
+  EBSA_ASD_MISMATCH
+  ACADEMIC_DELAY
+}
+
+enum CaseStatus {
+  IN_PROGRESS
+  ACTIVE_PLAN
+  CLOSED
+}
+
+model Case {
+  id            String     @id @default(cuid())
+  schoolId      String?
+  school        School?    @relation(fields: [schoolId], references: [id])
+  pupilInitials String     // No legal name needed (pupilRef in spec)
+  yearGroup     String
+  keyAdults     String?    // Text field for key adults involved
+  pathway       Pathway
+  status        CaseStatus @default(IN_PROGRESS)
+  createdById   String?
+  createdBy     User?      @relation(fields: [createdById], references: [id])
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  // Relations
+  safetyTriage   SafetyTriage?
+  consultation   Consultation?
+  hypotheses     HypothesisSelection[]
+  plan           Plan?
+  measureEntries MeasureEntry[]
+  exports        Export[]
+  auditLogs      AuditLog[]
+}
+
+// ============================================
+// SAFETY TRIAGE
+// ============================================
+
+enum SafetyOutcome {
+  STOP_ESCALATE
+  CONTINUE
+}
+
+model SafetyTriage {
+  id                   String        @id @default(cuid())
+  caseId               String        @unique
+  case                 Case          @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  immediateRisk        Boolean       @default(false)
+  weaponsOrSeriousHarm Boolean       @default(false)
+  missingEpisodes      Boolean       @default(false)
+  safeguardingConcern  Boolean       @default(false)
+  notes                String?
+  outcome              SafetyOutcome
+  createdAt            DateTime      @default(now())
+}
+
+// ============================================
+// CONSULTATION RESPONSES
+// ============================================
+
+model Consultation {
+  id              String   @id @default(cuid())
+  caseId          String   @unique
+  case            Case     @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  // Core fields from spec
+  strengths       String?
+  twoWeekGoal     String?
+  presentingConcern String?
+  contextTriggers Json?    // JSON array of triggers
+  earlySigns      String?
+  adultResponses  String?
+  whatHelps       String?
+  whenOk          String?
+  whatTriedAlready String?
+  unmetNeedChecks Json?    // JSON object of checked items
+  pathwaySpecific Json?    // JSON for pathway-specific responses
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+// ============================================
+// HYPOTHESES
+// ============================================
+
+model HypothesisSelection {
+  id           String   @id @default(cuid())
+  caseId       String
+  case         Case     @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  hypothesisId String   // Single hypothesis ID
+  rationale    String
+  createdAt    DateTime @default(now())
+
+  @@index([caseId])
+}
+
+// ============================================
+// PLAN & STRATEGIES
+// ============================================
+
+model Plan {
+  id          String    @id @default(cuid())
+  caseId      String    @unique
+  case        Case      @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  reviewDate  DateTime?
+  actions     Json?     // Array of Action objects (max 3) with full details
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  // Relations
+  measures MeasurePlan[]
+}
+
+// ============================================
+// MEASURES
+// ============================================
+
+model MeasurePlan {
+  id                String   @id @default(cuid())
+  planId            String
+  plan              Plan     @relation(fields: [planId], references: [id], onDelete: Cascade)
+  measureId         String   // max 2 measures
+  fidelityMeasureId String   @default("MEAS_FIDELITY_TICK")
+  frequency         String
+  schedule          Json?    // Schedule configuration
+  createdAt         DateTime @default(now())
+
+  @@index([planId])
+}
+
+model MeasureEntry {
+  id          String   @id @default(cuid())
+  caseId      String
+  case        Case     @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  measureId   String
+  valueNumber Float?
+  valueText   String?
+  occurredAt  DateTime
+  createdById String?
+  createdBy   User?    @relation(fields: [createdById], references: [id])
+  createdAt   DateTime @default(now())
+
+  @@index([caseId, measureId])
+}
+
+// ============================================
+// EXPORTS & AUDIT
+// ============================================
+
+enum ExportType {
+  TEACHER_ONEPAGER
+  PARENT_SUMMARY
+  EP_PACK
+  SAFETY_ESCALATION
+}
+
+model Export {
+  id          String     @id @default(cuid())
+  caseId      String
+  case        Case       @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  type        ExportType
+  html        String
+  pdfPath     String?
+  createdById String?
+  createdBy   User?      @relation(fields: [createdById], references: [id])
+  createdAt   DateTime   @default(now())
+
+  @@index([caseId])
+}
+
+enum AuditAction {
+  CREATE_CASE
+  EDIT_TRIAGE
+  EDIT_CONSULT
+  EDIT_HYPOTHESES
+  EDIT_PLAN
+  EDIT_MEASURES
+  ADD_MEASURE_ENTRY
+  GENERATE_EXPORT
+  CLOSE_CASE
+}
+
+model AuditLog {
+  id        String      @id @default(cuid())
+  caseId    String?
+  case      Case?       @relation(fields: [caseId], references: [id], onDelete: SetNull)
+  userId    String?
+  user      User?       @relation(fields: [userId], references: [id])
+  action    AuditAction
+  details   Json?
+  createdAt DateTime    @default(now())
+
+  @@index([caseId])
+  @@index([userId])
+}

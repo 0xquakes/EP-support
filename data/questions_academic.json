@@ -1,0 +1,344 @@
+{
+  "version": 2,
+  "pathway": "ACADEMIC_DELAY",
+  "title": "Academic Delay (≥2 Years Behind) Pathway",
+  "sections": [
+    {
+      "id": "strengths_goals",
+      "title": "Strengths & Goals",
+      "description": "Start with what's working - this frames everything else.",
+      "questions": [
+        {
+          "id": "strengths",
+          "prompt": "What are this pupil's strengths?",
+          "type": "textarea",
+          "required": true,
+          "helpText": "Include learning strengths AND other strengths - what do they enjoy and do well?",
+          "placeholder": "e.g., Strong verbal skills, perseveres, good listener, creative problem-solver, kind..."
+        },
+        {
+          "id": "twoWeekGoal",
+          "prompt": "What would success look like in 2 weeks?",
+          "type": "textarea",
+          "required": true,
+          "helpText": "Be specific and realistic. What small, observable change would show progress?",
+          "placeholder": "e.g., Read 3 more words per minute, complete 2 independent sentences, recall 3x table..."
+        }
+      ]
+    },
+    {
+      "id": "gap_identification",
+      "title": "Where the Gap Shows",
+      "description": "Be specific about where difficulties are most evident.",
+      "questions": [
+        {
+          "id": "primaryArea",
+          "prompt": "What is the PRIMARY area of concern?",
+          "type": "radio",
+          "required": true,
+          "options": [
+            { "id": "reading", "label": "Reading" },
+            { "id": "writing", "label": "Writing" },
+            { "id": "maths", "label": "Maths" },
+            { "id": "multiple", "label": "Multiple areas equally" }
+          ]
+        },
+        {
+          "id": "whereGapShows",
+          "prompt": "Where specifically does the gap show? (tick all that apply)",
+          "type": "multiselect",
+          "required": true,
+          "options": [
+            { "id": "reading_decoding", "label": "Reading: decoding/phonics" },
+            { "id": "reading_fluency", "label": "Reading: fluency/automaticity" },
+            { "id": "reading_comprehension", "label": "Reading: comprehension" },
+            { "id": "reading_vocabulary", "label": "Reading: vocabulary" },
+            { "id": "writing_spelling", "label": "Writing: spelling" },
+            { "id": "writing_handwriting", "label": "Writing: handwriting/motor" },
+            { "id": "writing_sentences", "label": "Writing: sentence construction" },
+            { "id": "writing_composition", "label": "Writing: ideas/composition" },
+            { "id": "writing_organisation", "label": "Writing: organisation/structure" },
+            { "id": "maths_number_facts", "label": "Maths: number facts recall" },
+            { "id": "maths_place_value", "label": "Maths: place value" },
+            { "id": "maths_calculation", "label": "Maths: calculation procedures" },
+            { "id": "maths_reasoning", "label": "Maths: reasoning/problem-solving" },
+            { "id": "maths_word_problems", "label": "Maths: word problems" }
+          ]
+        },
+        {
+          "id": "errorPattern",
+          "prompt": "Describe the typical error patterns you see:",
+          "type": "textarea",
+          "required": true,
+          "helpText": "Be specific - this helps identify where to target support.",
+          "placeholder": "e.g., Guesses from first letter, loses place in text, reverses b/d, can't retain multi-step procedures..."
+        },
+        {
+          "id": "estimatedLevel",
+          "prompt": "What is the estimated working level?",
+          "type": "radio",
+          "required": true,
+          "options": [
+            { "id": "pre_ks1", "label": "Pre-Key Stage 1 (Reception or below)" },
+            { "id": "ks1", "label": "Key Stage 1 (Y1-2)" },
+            { "id": "lower_ks2", "label": "Lower Key Stage 2 (Y3-4)" },
+            { "id": "upper_ks2", "label": "Upper Key Stage 2 (Y5-6)" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bottleneck_check",
+      "title": "Bottleneck Analysis",
+      "description": "What might be causing or maintaining the gap?",
+      "questions": [
+        {
+          "id": "possibleBottlenecks",
+          "prompt": "Tick any that might be contributing factors:",
+          "type": "multiselect",
+          "required": false,
+          "options": [
+            { "id": "phonics_gaps", "label": "Gaps in phonics knowledge" },
+            { "id": "sight_words", "label": "Limited sight word vocabulary" },
+            { "id": "vocabulary", "label": "Vocabulary/language level" },
+            { "id": "working_memory", "label": "Working memory load" },
+            { "id": "processing_speed", "label": "Processing speed" },
+            { "id": "attention", "label": "Attention/focus" },
+            { "id": "motor", "label": "Fine motor/handwriting effort" },
+            { "id": "visual", "label": "Visual processing (tracking, crowding)" },
+            { "id": "auditory", "label": "Auditory processing" },
+            { "id": "anxiety", "label": "Anxiety affecting performance" },
+            { "id": "motivation", "label": "Motivation/learned helplessness" },
+            { "id": "missed_learning", "label": "Missed foundational learning" }
+          ]
+        },
+        {
+          "id": "bottleneckNotes",
+          "prompt": "Any observations about what's getting in the way?",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "e.g., Seems to know phonics but can't blend quickly enough, gets anxious and 'freezes'..."
+        }
+      ]
+    },
+    {
+      "id": "independence",
+      "title": "Independence & Access",
+      "description": "Understanding current support needs helps plan realistic next steps.",
+      "questions": [
+        {
+          "id": "independenceLevel",
+          "prompt": "How much support does this pupil need to access class work?",
+          "type": "radio",
+          "required": true,
+          "options": [
+            { "id": "full_1to1", "label": "Needs 1:1 support for most tasks" },
+            { "id": "frequent", "label": "Needs frequent check-ins and prompts" },
+            { "id": "modified", "label": "Can work independently with modified tasks" },
+            { "id": "minimal", "label": "Mostly independent with occasional support" }
+          ]
+        },
+        {
+          "id": "currentAccess",
+          "prompt": "What access arrangements are currently in place?",
+          "type": "multiselect",
+          "required": false,
+          "options": [
+            { "id": "adult_support", "label": "Adult support in class" },
+            { "id": "modified_work", "label": "Modified/differentiated work" },
+            { "id": "word_bank", "label": "Word banks/vocabulary support" },
+            { "id": "scaffolds", "label": "Writing frames/scaffolds" },
+            { "id": "reader", "label": "Reader for instructions" },
+            { "id": "scribe", "label": "Scribe" },
+            { "id": "laptop", "label": "Laptop/tablet" },
+            { "id": "extra_time", "label": "Extra time" },
+            { "id": "small_group", "label": "Small group for core subjects" },
+            { "id": "intervention", "label": "Regular intervention sessions" }
+          ]
+        },
+        {
+          "id": "whatHelpsIndependence",
+          "prompt": "What helps this pupil work more independently?",
+          "type": "textarea",
+          "required": false,
+          "helpText": "Specific scaffolds, resources, or conditions that help.",
+          "placeholder": "e.g., Clear success criteria, worked examples, chunked tasks, quiet space, visual timers..."
+        }
+      ]
+    },
+    {
+      "id": "intervention_history",
+      "title": "What's Been Tried",
+      "description": "Understanding response to previous support helps plan next steps.",
+      "questions": [
+        {
+          "id": "interventionHistory",
+          "prompt": "What interventions have been tried? Include dose/frequency.",
+          "type": "textarea",
+          "required": true,
+          "helpText": "Be specific: what, how often, how long, delivered by whom.",
+          "placeholder": "e.g., 'Precision teaching (sight words) - 10 min daily for 6 weeks by TA', 'Toe by Toe - 15 min 3x weekly for 2 terms'..."
+        },
+        {
+          "id": "interventionResponse",
+          "prompt": "How did the pupil respond to these interventions?",
+          "type": "textarea",
+          "required": true,
+          "helpText": "What worked? What didn't? Any progress data available?",
+          "placeholder": "e.g., Made progress with precision teaching (gained 20 words), Toe by Toe less effective..."
+        },
+        {
+          "id": "interventionFidelity",
+          "prompt": "Were interventions delivered as planned?",
+          "type": "radio",
+          "required": true,
+          "options": [
+            { "id": "yes_consistent", "label": "Yes - delivered consistently as planned" },
+            { "id": "mostly", "label": "Mostly - some gaps but generally consistent" },
+            { "id": "inconsistent", "label": "Inconsistent - significant gaps or variations" },
+            { "id": "unknown", "label": "Unknown - not tracked" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dynamic_assessment",
+      "title": "Response to Scaffolding",
+      "description": "A quick test-teach-retest check gives valuable diagnostic information.",
+      "questions": [
+        {
+          "id": "dynamicCheckCompleted",
+          "prompt": "Have you completed a 'response to scaffolding' check?",
+          "type": "radio",
+          "required": true,
+          "options": [
+            { "id": "yes_reading", "label": "Yes - Reading check completed" },
+            { "id": "yes_writing", "label": "Yes - Writing check completed" },
+            { "id": "yes_maths", "label": "Yes - Maths check completed" },
+            { "id": "yes_multiple", "label": "Yes - Multiple checks completed" },
+            { "id": "no_planned", "label": "No - will complete before EP review" },
+            { "id": "no_na", "label": "Not applicable for this case" }
+          ]
+        },
+        {
+          "id": "dynamicCheckReadingBaseline",
+          "prompt": "Reading check - Baseline:",
+          "type": "textarea",
+          "required": false,
+          "helpText": "WCPM, error types observed",
+          "placeholder": "e.g., 45 WCPM, many guesses from first letter, some omissions",
+          "conditional": { "field": "dynamicCheckCompleted", "values": ["yes_reading", "yes_multiple"] }
+        },
+        {
+          "id": "dynamicCheckReadingScaffold",
+          "prompt": "Reading check - Scaffold used:",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "e.g., Taught chunking strategy for longer words, modelled 3 examples",
+          "conditional": { "field": "dynamicCheckCompleted", "values": ["yes_reading", "yes_multiple"] }
+        },
+        {
+          "id": "dynamicCheckReadingResponse",
+          "prompt": "Reading check - Response observed:",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "e.g., Retest 52 WCPM, started using chunking on some words, fewer guesses",
+          "conditional": { "field": "dynamicCheckCompleted", "values": ["yes_reading", "yes_multiple"] }
+        },
+        {
+          "id": "dynamicCheckMathsBaseline",
+          "prompt": "Maths check - Baseline:",
+          "type": "textarea",
+          "required": false,
+          "helpText": "Score, error patterns observed",
+          "placeholder": "e.g., 1/5 on column subtraction, no regrouping understood",
+          "conditional": { "field": "dynamicCheckCompleted", "values": ["yes_maths", "yes_multiple"] }
+        },
+        {
+          "id": "dynamicCheckMathsScaffold",
+          "prompt": "Maths check - Scaffold used:",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "e.g., Base-10 blocks to show regrouping, worked through 2 examples together",
+          "conditional": { "field": "dynamicCheckCompleted", "values": ["yes_maths", "yes_multiple"] }
+        },
+        {
+          "id": "dynamicCheckMathsResponse",
+          "prompt": "Maths check - Response observed:",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "e.g., Retest 3/5, could explain regrouping with blocks, started to transfer to written",
+          "conditional": { "field": "dynamicCheckCompleted", "values": ["yes_maths", "yes_multiple"] }
+        },
+        {
+          "id": "dynamicCheckWritingBaseline",
+          "prompt": "Writing check - Baseline:",
+          "type": "textarea",
+          "required": false,
+          "helpText": "What you observed in initial writing sample",
+          "placeholder": "e.g., 2 simple sentences, no capitals/full stops, phonetic spelling throughout",
+          "conditional": { "field": "dynamicCheckCompleted", "values": ["yes_writing", "yes_multiple"] }
+        },
+        {
+          "id": "dynamicCheckWritingScaffold",
+          "prompt": "Writing check - Scaffold used:",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "e.g., Taught sentence combining using 'because', modelled 2 examples",
+          "conditional": { "field": "dynamicCheckCompleted", "values": ["yes_writing", "yes_multiple"] }
+        },
+        {
+          "id": "dynamicCheckWritingResponse",
+          "prompt": "Writing check - Response observed:",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "e.g., Retest showed use of 'because' in 1 sentence, started adding full stops",
+          "conditional": { "field": "dynamicCheckCompleted", "values": ["yes_writing", "yes_multiple"] }
+        },
+        {
+          "id": "dynamicCheckSummary",
+          "prompt": "Overall: What does the response to scaffolding tell you?",
+          "type": "textarea",
+          "required": false,
+          "helpText": "Does the pupil respond quickly to teaching, or need more sustained support?",
+          "placeholder": "e.g., Quick uptake suggests knowledge gaps rather than learning difficulty; sustained support needed..."
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "title": "Context & Background",
+      "description": "Relevant history that might explain the gap.",
+      "questions": [
+        {
+          "id": "attendanceStability",
+          "prompt": "Has attendance or school stability been a factor?",
+          "type": "textarea",
+          "required": false,
+          "helpText": "Note any extended absences, school moves, disrupted education.",
+          "placeholder": "e.g., Missed Y1 due to illness, 3 school moves, inconsistent attendance in KS1..."
+        },
+        {
+          "id": "ealFactor",
+          "prompt": "Is English an additional language?",
+          "type": "radio",
+          "required": true,
+          "options": [
+            { "id": "no", "label": "No - English is first language" },
+            { "id": "yes_fluent", "label": "Yes - but conversationally fluent" },
+            { "id": "yes_developing", "label": "Yes - still developing English" },
+            { "id": "yes_early", "label": "Yes - early stages of English" }
+          ]
+        },
+        {
+          "id": "otherFactors",
+          "prompt": "Any other relevant factors?",
+          "type": "textarea",
+          "required": false,
+          "helpText": "Medical, sensory, or other factors that might affect learning.",
+          "placeholder": "e.g., Hearing checked - OK, wears glasses, history of glue ear in EYFS..."
+        }
+      ]
+    }
+  ]
+}

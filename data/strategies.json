@@ -1,0 +1,1094 @@
+{
+  "version": 2,
+  "strategies": [
+    {
+      "id": "STRAT_LOW_AROUSAL_SCRIPT",
+      "name": "Low-arousal adult response script",
+      "pathways": ["UNSAFE_ENGAGEMENT", "EBSA_ASD_MISMATCH"],
+      "hypotheses": ["THREAT_AVOIDANCE", "SENSORY_OVERLOAD", "EXEC_FUNCTION_INITIATION"],
+      "effort": "LOW",
+      "description": "Consistent adult language and posture to reduce escalation during heightened states.",
+      "howTo": [
+        "Use short phrases (5 words or fewer), calm tone, slower pace.",
+        "Give one clear choice and one next step only.",
+        "Reduce audience - move peers away if needed.",
+        "Position yourself at or below pupil's eye level.",
+        "Allow 10+ seconds processing time before repeating."
+      ],
+      "scriptTemplates": [
+        "I can see this is hard. You're safe. Next step is ___.",
+        "You can choose: ___ or ___. I'll wait here.",
+        "[Quietly] Take your time. I'm here when you're ready."
+      ],
+      "pitfalls": [
+        "Adding extra language during escalation",
+        "Negotiating or reasoning in the peak moment",
+        "Standing over the pupil",
+        "Rushing to the next instruction"
+      ],
+      "contraindications": [
+        "If immediate serious harm risk: follow DSL/safety plan first"
+      ],
+      "suggestedMeasures": ["MEAS_INCIDENT_COUNT", "MEAS_RECOVERY_TIME", "MEAS_ENGAGEMENT_SAMPLE"]
+    },
+    {
+      "id": "STRAT_SAFE_SPACE_ACCESS",
+      "name": "Designated safe space with exit protocol",
+      "pathways": ["UNSAFE_ENGAGEMENT", "EBSA_ASD_MISMATCH"],
+      "hypotheses": ["THREAT_AVOIDANCE", "SENSORY_OVERLOAD"],
+      "effort": "MEDIUM",
+      "description": "Pre-agreed quiet space the pupil can access when overwhelmed, with clear return expectations.",
+      "howTo": [
+        "Identify a quiet, low-stimulus space (not a corridor or busy office).",
+        "Agree a signal or card the pupil can use without asking permission.",
+        "Set clear return expectations (e.g., 5 minutes, or when timer goes).",
+        "Ensure space is supervised or visible.",
+        "Track usage to identify patterns."
+      ],
+      "scriptTemplates": [
+        "You can go to [space] when you need it. Show me the card.",
+        "Take 5 minutes. I'll check in with you then.",
+        "When you're ready, come back and we'll start the next bit together."
+      ],
+      "pitfalls": [
+        "Making exit feel punitive or shameful",
+        "No clear return protocol",
+        "Space that's too stimulating or too isolated"
+      ],
+      "contraindications": [
+        "If pupil uses it to avoid all work - may need to address underlying demand"
+      ],
+      "suggestedMeasures": ["MEAS_RECOVERY_TIME", "MEAS_ENGAGEMENT_SAMPLE"]
+    },
+    {
+      "id": "STRAT_VISUAL_SCHEDULE",
+      "name": "Visual schedule / now-next board",
+      "pathways": ["UNSAFE_ENGAGEMENT", "EBSA_ASD_MISMATCH", "ACADEMIC_DELAY"],
+      "hypotheses": ["EXEC_FUNCTION_INITIATION", "SENSORY_OVERLOAD", "INSTRUCTIONAL_MISMATCH"],
+      "effort": "LOW",
+      "description": "Visual representation of the day or lesson to reduce uncertainty and support transitions.",
+      "howTo": [
+        "Create simple now/next visual on desk or board.",
+        "Review at transitions and when changes occur.",
+        "Include preferred activities where possible (not just demands).",
+        "Use symbols/photos if helpful for the pupil.",
+        "Let pupil move the marker themselves if helpful."
+      ],
+      "scriptTemplates": [
+        "Let's check what's next. Now we're doing ___, then ___.",
+        "I'll move the arrow when we change.",
+        "There's been a change - let me show you the new plan."
+      ],
+      "pitfalls": [
+        "Schedule too complex or cluttered",
+        "Not updating when changes occur",
+        "Only showing difficult tasks"
+      ],
+      "contraindications": [],
+      "suggestedMeasures": ["MEAS_ENGAGEMENT_SAMPLE", "MEAS_INCIDENT_COUNT"]
+    },
+    {
+      "id": "STRAT_CHUNKED_INSTRUCTIONS",
+      "name": "Chunked instructions with check-ins",
+      "pathways": ["UNSAFE_ENGAGEMENT", "ACADEMIC_DELAY"],
+      "hypotheses": ["DEMAND_EXCEEDS_SKILL", "EXEC_FUNCTION_INITIATION", "INSTRUCTIONAL_MISMATCH"],
+      "effort": "LOW",
+      "description": "Break tasks into small steps; check understanding after each before moving on.",
+      "howTo": [
+        "Give one instruction at a time.",
+        "Wait for completion before giving next step.",
+        "Use 'show me' or 'tell me back' to check understanding.",
+        "Provide visual backup if helpful.",
+        "Praise completion of each step."
+      ],
+      "scriptTemplates": [
+        "First, just do ___. Show me when done.",
+        "Good. Now the next part is ___.",
+        "Tell me back - what's the first thing you need to do?"
+      ],
+      "pitfalls": [
+        "Giving multiple steps at once",
+        "Moving on without checking understanding",
+        "Making steps too big"
+      ],
+      "contraindications": [],
+      "suggestedMeasures": ["MEAS_ENGAGEMENT_SAMPLE"]
+    },
+    {
+      "id": "STRAT_REDUCED_LANGUAGE",
+      "name": "Reduced verbal load",
+      "pathways": ["UNSAFE_ENGAGEMENT", "EBSA_ASD_MISMATCH"],
+      "hypotheses": ["SENSORY_OVERLOAD", "INSTRUCTIONAL_MISMATCH", "THREAT_AVOIDANCE"],
+      "effort": "LOW",
+      "description": "Minimise adult talk during heightened states; use gesture and visual cues instead.",
+      "howTo": [
+        "Use fewer words, slower pace during escalation.",
+        "Point, gesture, or use visual cues instead of words.",
+        "Wait 10+ seconds for processing before repeating.",
+        "Remove rhetorical questions ('Why did you do that?').",
+        "Save discussion for when pupil is calm."
+      ],
+      "scriptTemplates": [
+        "[Point to task] This one.",
+        "[Wait silently, gesture toward chair]",
+        "[Show visual card instead of verbal instruction]"
+      ],
+      "pitfalls": [
+        "Filling silence with more talk",
+        "Expecting immediate verbal response",
+        "Using complex language when calm"
+      ],
+      "contraindications": [],
+      "suggestedMeasures": ["MEAS_RECOVERY_TIME", "MEAS_INCIDENT_COUNT"]
+    },
+    {
+      "id": "STRAT_PREDICTABLE_ROUTINE",
+      "name": "Predictable daily routine with warnings",
+      "pathways": ["UNSAFE_ENGAGEMENT", "EBSA_ASD_MISMATCH"],
+      "hypotheses": ["THREAT_AVOIDANCE", "EXEC_FUNCTION_INITIATION", "SENSORY_OVERLOAD"],
+      "effort": "LOW",
+      "description": "Establish and maintain consistent routines with advance warning of any changes.",
+      "howTo": [
+        "Keep start-of-day routine identical each day.",
+        "Give 5-minute and 1-minute warnings before transitions.",
+        "If change is coming, tell pupil first thing in the morning.",
+        "Use countdown or timer for transitions.",
+        "After any disruption, reset to routine quickly."
+      ],
+      "scriptTemplates": [
+        "In 5 minutes we'll pack up for assembly.",
+        "Today's a bit different because ___. Here's what will happen.",
+        "Let's get back to our usual routine now."
+      ],
+      "pitfalls": [
+        "Springing changes without warning",
+        "Inconsistent adult responses",
+        "Different rules with different staff"
+      ],
+      "contraindications": [],
+      "suggestedMeasures": ["MEAS_INCIDENT_COUNT", "MEAS_ENGAGEMENT_SAMPLE"]
+    },
+    {
+      "id": "STRAT_FIRST_THEN_BOARD",
+      "name": "First-Then board with preferred activity",
+      "pathways": ["UNSAFE_ENGAGEMENT", "ACADEMIC_DELAY"],
+      "hypotheses": ["EXEC_FUNCTION_INITIATION", "DEMAND_EXCEEDS_SKILL", "THREAT_AVOIDANCE"],
+      "effort": "LOW",
+      "description": "Visual showing work task followed by preferred activity to support task initiation.",
+      "howTo": [
+        "Create simple 'First ___, Then ___' visual.",
+        "Put manageable work chunk in 'First' slot.",
+        "Put genuine motivator in 'Then' slot.",
+        "Keep 'First' task achievable (not whole lesson).",
+        "Deliver 'Then' activity reliably."
+      ],
+      "scriptTemplates": [
+        "First 5 questions, then 3 minutes on the iPad.",
+        "Look - first this, then you choose.",
+        "You did the first bit - here's your then."
+      ],
+      "pitfalls": [
+        "First task too big or too hard",
+        "Then activity not actually motivating",
+        "Not following through with reward"
+      ],
+      "contraindications": [],
+      "suggestedMeasures": ["MEAS_ENGAGEMENT_SAMPLE"]
+    },
+    {
+      "id": "STRAT_EMOTIONAL_VOCABULARY",
+      "name": "Emotional vocabulary building",
+      "pathways": ["UNSAFE_ENGAGEMENT"],
+      "hypotheses": ["THREAT_AVOIDANCE", "SOCIAL_MISMATCH"],
+      "effort": "MEDIUM",
+      "description": "Teaching emotional vocabulary when calm to support communication during heightened states.",
+      "howTo": [
+        "Introduce feeling words during calm times (not crisis).",
+        "Use visual scales (1-5) or emotion cards.",
+        "Model labelling your own emotions.",
+        "Practise with low-stakes situations first.",
+        "Reference back during early signs of difficulty."
+      ],
+      "scriptTemplates": [
+        "I'm feeling a bit frustrated right now because ___.",
+        "Where are you on the scale today?",
+        "You look like you might be at a 3. Is that right?"
+      ],
+      "pitfalls": [
+        "Trying to teach during crisis",
+        "Too many emotion words at once",
+        "Not modelling adult emotions"
+      ],
+      "contraindications": [],
+      "suggestedMeasures": ["MEAS_INCIDENT_COUNT", "MEAS_RECOVERY_TIME"]
+    },
+    {
+      "id": "STRAT_RESTORATIVE_CHECK_IN",
+      "name": "Brief restorative check-in after incidents",
+      "pathways": ["UNSAFE_ENGAGEMENT"],
+      "hypotheses": ["THREAT_AVOIDANCE", "SOCIAL_MISMATCH"],
+      "effort": "LOW",
+      "description": "Short, scripted reconnection after an incident to maintain relationship and learn.",
+      "howTo": [
+        "Wait until pupil is fully calm (may be next day).",
+        "Keep it brief (2-3 minutes max).",
+        "Focus on relationship repair, not lecture.",
+        "Identify one thing to try differently next time.",
+        "End with positive statement about capability."
+      ],
+      "scriptTemplates": [
+        "Yesterday was hard. I'm glad you're here today.",
+        "What could we try differently next time?",
+        "I know you can do this. Let's have a better day."
+      ],
+      "pitfalls": [
+        "Long lecture or interrogation",
+        "Starting before pupil is calm",
+        "Making pupil feel blamed or shamed"
+      ],
+      "contraindications": [
+        "If pupil becomes distressed during check-in, stop and try later"
+      ],
+      "suggestedMeasures": ["MEAS_INCIDENT_COUNT"]
+    },
+    {
+      "id": "STRAT_MOVEMENT_BREAKS",
+      "name": "Scheduled movement breaks",
+      "pathways": ["UNSAFE_ENGAGEMENT", "ACADEMIC_DELAY"],
+      "hypotheses": ["SENSORY_OVERLOAD", "EXEC_FUNCTION_INITIATION"],
+      "effort": "LOW",
+      "description": "Pre-planned movement opportunities to support regulation and attention.",
+      "howTo": [
+        "Schedule movement break before dysregulation (not as reward).",
+        "Use timer or visual to signal break time.",
+        "Provide movement options (not just 'run around').",
+        "Keep breaks brief (2-5 minutes) and structured.",
+        "Return to work with clear transition."
+      ],
+      "scriptTemplates": [
+        "Movement break time - let's do 10 star jumps.",
+        "Walk to the office and back for me please.",
+        "Time for your break - choose: stretches or walk?"
+      ],
+      "pitfalls": [
+        "Only giving breaks after problems start",
+        "Breaks too long or unstructured",
+        "Removing break as punishment"
+      ],
+      "contraindications": [],
+      "suggestedMeasures": ["MEAS_ENGAGEMENT_SAMPLE", "MEAS_INCIDENT_COUNT"]
+    },
+    {
+      "id": "STRAT_DEMAND_REDUCTION",
+      "name": "Temporary demand reduction",
+      "pathways": ["UNSAFE_ENGAGEMENT"],
+      "hypotheses": ["DEMAND_EXCEEDS_SKILL", "THREAT_AVOIDANCE"],
+      "effort": "MEDIUM",
+      "description": "Temporarily reducing work demands to rebuild success and engagement, with planned build-up.",
+      "howTo": [
+        "Identify current tolerance level (may be low).",
+        "Start with achievable demands (even if below year group).",
+        "Build success experiences before increasing challenge.",
+        "Increase demands gradually with clear criteria.",
+        "Track and celebrate progress."
+      ],
+      "scriptTemplates": [
+        "Today we're just doing the first 3. That's the job.",
+        "You nailed it. Tomorrow let's try 4.",
+        "We're building up slowly. You're doing great."
+      ],
+      "pitfalls": [
+        "Increasing demands too quickly",
+        "No plan to rebuild expectations",
+        "Making pupil feel singled out negatively"
+      ],
+      "contraindications": [],
+      "suggestedMeasures": ["MEAS_ENGAGEMENT_SAMPLE", "MEAS_INCIDENT_COUNT"]
+    },
+    {
+      "id": "STRAT_ADULT_PROXIMITY",
+      "name": "Strategic adult proximity",
+      "pathways": ["UNSAFE_ENGAGEMENT"],
+      "hypotheses": ["THREAT_AVOIDANCE", "EXEC_FUNCTION_INITIATION"],
+      "effort": "LOW",
+      "description": "Positioning trusted adult near pupil during challenging times without hovering.",
+      "howTo": [
+        "Position within arm's reach during known difficult times.",
+        "Don't hover - have a reason to be there (helping others nearby).",
+        "Offer quiet prompt or support early.",
+        "Reduce proximity as pupil succeeds.",
+        "Be consistent about which adult provides support."
+      ],
+      "scriptTemplates": [
+        "[Move close, quiet prompt] Let me help you start this one.",
+        "[From nearby] You're doing well. Keep going.",
+        "[Quiet] I'm here if you need me."
+      ],
+      "pitfalls": [
+        "Hovering obviously",
+        "Different adults each time",
+        "Only appearing when problems start"
+      ],
+      "contraindications": [
+        "If pupil finds proximity threatening - try alternative approach"
+      ],
+      "suggestedMeasures": ["MEAS_ENGAGEMENT_SAMPLE", "MEAS_INCIDENT_COUNT"]
+    },
+    {
+      "id": "STRAT_POSITIVE_PHRASING",
+      "name": "Positive phrasing for instructions",
+      "pathways": ["UNSAFE_ENGAGEMENT"],
+      "hypotheses": ["THREAT_AVOIDANCE", "INSTRUCTIONAL_MISMATCH"],
+      "effort": "LOW",
+      "description": "Using positive 'do' language instead of 'don't' to reduce perceived threat.",
+      "howTo": [
+        "State what you want (not what you don't want).",
+        "Give clear, specific instructions.",
+        "Avoid 'don't', 'stop', 'no' where possible.",
+        "Offer choices within limits.",
+        "Acknowledge compliance immediately."
+      ],
+      "scriptTemplates": [
+        "Walk please (not 'Don't run').",
+        "Pencils down, eyes this way (not 'Stop talking').",
+        "You can sit here or here - you choose."
+      ],
+      "pitfalls": [
+        "Overusing 'don't' and 'stop'",
+        "Vague instructions like 'behave'",
+        "Giving instructions as questions"
+      ],
+      "contraindications": [],
+      "suggestedMeasures": ["MEAS_INCIDENT_COUNT"]
+    },
+    {
+      "id": "STRAT_CALM_DOWN_TOOLKIT",
+      "name": "Personalised calm-down toolkit",
+      "pathways": ["UNSAFE_ENGAGEMENT", "EBSA_ASD_MISMATCH"],
+      "hypotheses": ["SENSORY_OVERLOAD", "THREAT_AVOIDANCE"],
+      "effort": "MEDIUM",
+      "description": "Collection of sensory and calming items that help this specific pupil regulate.",
+      "howTo": [
+        "Work with pupil (when calm) to identify what helps.",
+        "Create accessible toolkit (box, bag, corner).",
+        "Include sensory items, fidgets, calming activities.",
+        "Teach when and how to use it.",
+        "Review and update regularly."
+      ],
+      "scriptTemplates": [
+        "Your toolkit is there when you need it.",
+        "Would the stress ball or the breathing card help right now?",
+        "Good choice using your toolkit."
+      ],
+      "pitfalls": [
+        "Items chosen by adult, not pupil",
+        "Toolkit not accessible when needed",
+        "No teaching about when to use it"
+      ],
+      "contraindications": [],
+      "suggestedMeasures": ["MEAS_RECOVERY_TIME", "MEAS_DISTRESS_RATING"]
+    },
+    {
+      "id": "STRAT_SCRIPTED_TRANSITION",
+      "name": "Scripted transition routine",
+      "pathways": ["UNSAFE_ENGAGEMENT", "EBSA_ASD_MISMATCH"],
+      "hypotheses": ["EXEC_FUNCTION_INITIATION", "SENSORY_OVERLOAD"],
+      "effort": "LOW",
+      "description": "Consistent verbal and visual sequence for transitions to reduce uncertainty.",
+      "howTo": [
+        "Use same words/sequence for each transition type.",
+        "Give warning, then clear instruction, then go.",
+        "Reduce sensory input during transition if possible.",
+        "Consider timing (before/after rush).",
+        "Praise successful transitions."
+      ],
+      "scriptTemplates": [
+        "5-4-3-2-1, pencils down, stand behind chair, we'll line up from table 3.",
+        "Assembly time. Remember: quiet feet, hands by sides.",
+        "Great transition - that was smooth."
+      ],
+      "pitfalls": [
+        "Different instructions each time",
+        "Rushing the transition",
+        "Crowded or chaotic transition times"
+      ],
+      "contraindications": [],
+      "suggestedMeasures": ["MEAS_INCIDENT_COUNT"]
+    },
+    {
+      "id": "STRAT_MEET_AND_GREET",
+      "name": "Planned meet and greet",
+      "pathways": ["EBSA_ASD_MISMATCH"],
+      "hypotheses": ["THREAT_AVOIDANCE", "SOCIAL_MISMATCH"],
+      "effort": "MEDIUM",
+      "description": "Named adult meets pupil at arrival point; consistent routine to reduce arrival anxiety.",
+      "howTo": [
+        "Same adult, same place, same time each day.",
+        "Brief positive check-in (not interrogation).",
+        "Transition to first activity together.",
+        "Have backup plan if adult unavailable.",
+        "Keep greeting calm and predictable."
+      ],
+      "scriptTemplates": [
+        "Morning [name]. Ready to walk in?",
+        "Let's head to [place] together.",
+        "Good to see you. Let's get you set up."
+      ],
+      "pitfalls": [
+        "Inconsistent adult",
+        "Too many questions on arrival",
+        "Rushing the transition into class"
+      ],
+      "contraindications": [],
+      "suggestedMeasures": ["MEAS_ATTENDANCE_MINUTES", "MEAS_DISTRESS_RATING"]
+    },
+    {
+      "id": "STRAT_REDUCED_TIMETABLE",
+      "name": "Reduced timetable with build-up plan",
+      "pathways": ["EBSA_ASD_MISMATCH"],
+      "hypotheses": ["THREAT_AVOIDANCE", "SENSORY_OVERLOAD"],
+      "effort": "HIGH",
+      "description": "Start with manageable hours; gradually increase with success criteria.",
+      "howTo": [
+        "Agree starting point (may be 1 hour or 1 lesson).",
+        "Define success criteria for each stage.",
+        "Plan increments weekly (not daily).",
+        "Involve pupil in decisions where possible.",
+        "Have contingency for difficult days."
+      ],
+      "scriptTemplates": [
+        "This week we're starting with [time]. We'll review Friday.",
+        "When you're managing [X], we'll add [Y].",
+        "Today was hard. Tomorrow we'll try again with the same plan."
+      ],
+      "pitfalls": [
+        "Moving too fast",
+        "No clear criteria for progress",
+        "Jumping back too quickly after setback"
+      ],
+      "contraindications": [
+        "Ensure safeguarding if pupil at home during school hours"
+      ],
+      "suggestedMeasures": ["MEAS_ATTENDANCE_MINUTES", "MEAS_DISTRESS_RATING"]
+    },
+    {
+      "id": "STRAT_SENSORY_AUDIT",
+      "name": "Environmental sensory audit",
+      "pathways": ["EBSA_ASD_MISMATCH", "UNSAFE_ENGAGEMENT"],
+      "hypotheses": ["SENSORY_OVERLOAD"],
+      "effort": "MEDIUM",
+      "description": "Systematic check of sensory environment; make specific adjustments.",
+      "howTo": [
+        "Walk through pupil's day noting noise, light, crowding.",
+        "Identify specific hotspots.",
+        "Make targeted adjustments (seating, timing, route).",
+        "Include transitions, lunch, corridors.",
+        "Review with pupil if able."
+      ],
+      "scriptTemplates": [],
+      "pitfalls": [
+        "Generic changes without pupil input",
+        "Forgetting transitions (corridors, lunch)",
+        "Only addressing classroom"
+      ],
+      "contraindications": [],
+      "suggestedMeasures": ["MEAS_DISTRESS_RATING", "MEAS_INCIDENT_COUNT"]
+    },
+    {
+      "id": "STRAT_PEER_BUDDY",
+      "name": "Peer buddy system",
+      "pathways": ["EBSA_ASD_MISMATCH"],
+      "hypotheses": ["SOCIAL_MISMATCH", "THREAT_AVOIDANCE"],
+      "effort": "MEDIUM",
+      "description": "Trained peer provides social support at key times.",
+      "howTo": [
+        "Select and brief peer carefully (kind, reliable).",
+        "Define specific times (lunch, transitions, not all day).",
+        "Check in with both regularly.",
+        "Have backup peers.",
+        "Don't overburden the buddy."
+      ],
+      "scriptTemplates": [],
+      "pitfalls": [
+        "Over-reliance on one peer",
+        "Peer not briefed or supported",
+        "Making target pupil feel babysat"
+      ],
+      "contraindications": [
+        "If pupil doesn't want peer involvement"
+      ],
+      "suggestedMeasures": ["MEAS_DISTRESS_RATING", "MEAS_ATTENDANCE_MINUTES"]
+    },
+    {
+      "id": "STRAT_SAFE_BASE_ROOM",
+      "name": "Safe base room access",
+      "pathways": ["EBSA_ASD_MISMATCH"],
+      "hypotheses": ["THREAT_AVOIDANCE", "SENSORY_OVERLOAD"],
+      "effort": "HIGH",
+      "description": "Designated low-demand space for pupil to use as home base, with gradual expansion into classes.",
+      "howTo": [
+        "Identify quiet, welcoming space (not isolation room).",
+        "Staff with trusted adult.",
+        "Create routine within the base.",
+        "Plan gradual expansion into lessons (one at a time).",
+        "Track time in base vs classes."
+      ],
+      "scriptTemplates": [
+        "This is your base. You can come here when you need to.",
+        "When you're ready, we'll try [one lesson] together.",
+        "Good work going to English today. Back to base for a break."
+      ],
+      "pitfalls": [
+        "Base becomes permanent alternative",
+        "No plan for expansion",
+        "Staffing inconsistent"
+      ],
+      "contraindications": [],
+      "suggestedMeasures": ["MEAS_ATTENDANCE_MINUTES", "MEAS_DISTRESS_RATING"]
+    },
+    {
+      "id": "STRAT_PARENT_HANDOVER",
+      "name": "Structured parent handover script",
+      "pathways": ["EBSA_ASD_MISMATCH"],
+      "hypotheses": ["THREAT_AVOIDANCE"],
+      "effort": "MEDIUM",
+      "description": "Clear, predictable handover routine with parent at drop-off to reduce separation anxiety.",
+      "howTo": [
+        "Agree script with parent and pupil.",
+        "Keep handover brief and positive.",
+        "Named adult takes over at specific point.",
+        "Parent leaves promptly (don't linger).",
+        "Same routine each day."
+      ],
+      "scriptTemplates": [
+        "[To parent] Thanks, I've got [name] now. See you at 3.",
+        "[To pupil] You're with me now. Let's go to [place].",
+        "Bye mum/dad - we'll see you later."
+      ],
+      "pitfalls": [
+        "Drawn-out goodbyes",
+        "Parent lingering or returning",
+        "Different adults each day"
+      ],
+      "contraindications": [],
+      "suggestedMeasures": ["MEAS_ATTENDANCE_MINUTES", "MEAS_DISTRESS_RATING"]
+    },
+    {
+      "id": "STRAT_ANXIETY_HIERARCHY",
+      "name": "Anxiety hierarchy with gradual exposure",
+      "pathways": ["EBSA_ASD_MISMATCH"],
+      "hypotheses": ["THREAT_AVOIDANCE"],
+      "effort": "HIGH",
+      "description": "Structured, gradual exposure to feared situations in small steps.",
+      "howTo": [
+        "List feared situations from least to most difficult.",
+        "Start with easiest (e.g., visiting school when empty).",
+        "Stay at each step until anxiety reduces.",
+        "Never force through high anxiety.",
+        "Celebrate each step forward."
+      ],
+      "scriptTemplates": [
+        "Today's goal is just to walk to the gate. That's all.",
+        "You did the hard thing. How are you feeling now?",
+        "Next week we'll try [next step] when you're ready."
+      ],
+      "pitfalls": [
+        "Moving too fast",
+        "Forcing through panic",
+        "No celebration of small wins"
+      ],
+      "contraindications": [
+        "Requires careful planning - consider EP/CAMHS input"
+      ],
+      "suggestedMeasures": ["MEAS_ATTENDANCE_MINUTES", "MEAS_DISTRESS_RATING"]
+    },
+    {
+      "id": "STRAT_SOCIAL_STORIES",
+      "name": "Social stories for specific situations",
+      "pathways": ["EBSA_ASD_MISMATCH"],
+      "hypotheses": ["SOCIAL_MISMATCH", "THREAT_AVOIDANCE"],
+      "effort": "MEDIUM",
+      "description": "Short, personalised stories explaining social situations and expected responses.",
+      "howTo": [
+        "Identify specific confusing or anxiety-provoking situation.",
+        "Write story with pupil's perspective and clear expectations.",
+        "Use photos if helpful.",
+        "Read before the situation occurs.",
+        "Update as situations change."
+      ],
+      "scriptTemplates": [
+        "Let's read the story about what happens at assembly.",
+        "Remember what the story says about...",
+        "Should we update the story now you know more?"
+      ],
+      "pitfalls": [
+        "Story too long or complex",
+        "Only reading during crisis",
+        "Not updating when things change"
+      ],
+      "contraindications": [],
+      "suggestedMeasures": ["MEAS_DISTRESS_RATING"]
+    },
+    {
+      "id": "STRAT_ALTERNATIVE_ENTRY",
+      "name": "Alternative school entry point",
+      "pathways": ["EBSA_ASD_MISMATCH"],
+      "hypotheses": ["SENSORY_OVERLOAD", "THREAT_AVOIDANCE"],
+      "effort": "LOW",
+      "description": "Using a quieter, less crowded entry point to reduce arrival anxiety.",
+      "howTo": [
+        "Identify alternative entrance (side door, office).",
+        "Agree time (slightly before or after rush).",
+        "Named adult to receive pupil.",
+        "Clear route to first location.",
+        "Keep arrangement consistent."
+      ],
+      "scriptTemplates": [
+        "Remember, you come in the side door at 8:45.",
+        "I'll meet you there like usual.",
+        "That worked well. Same tomorrow."
+      ],
+      "pitfalls": [
+        "Making pupil feel singled out",
+        "Inconsistent arrangement",
+        "Not having backup if adult unavailable"
+      ],
+      "contraindications": [],
+      "suggestedMeasures": ["MEAS_ATTENDANCE_MINUTES", "MEAS_DISTRESS_RATING"]
+    },
+    {
+      "id": "STRAT_BREAK_LUNCH_PLAN",
+      "name": "Structured break/lunch plan",
+      "pathways": ["EBSA_ASD_MISMATCH"],
+      "hypotheses": ["SOCIAL_MISMATCH", "SENSORY_OVERLOAD"],
+      "effort": "MEDIUM",
+      "description": "Planned activities and spaces for unstructured times to reduce social/sensory overwhelm.",
+      "howTo": [
+        "Identify what's hard about break/lunch for this pupil.",
+        "Create options: structured activity, quiet space, or shorter time outside.",
+        "Assign trusted adult to check in.",
+        "Build in choice where possible.",
+        "Review what works."
+      ],
+      "scriptTemplates": [
+        "At lunch, you can go to [club] or [quiet space]. You choose.",
+        "I'll check in with you at the start of lunch.",
+        "How was lunch? What worked?"
+      ],
+      "pitfalls": [
+        "No options, just exclusion from playground",
+        "Missing the social benefits entirely",
+        "Not checking what pupil actually wants"
+      ],
+      "contraindications": [],
+      "suggestedMeasures": ["MEAS_DISTRESS_RATING", "MEAS_ATTENDANCE_MINUTES"]
+    },
+    {
+      "id": "STRAT_HOME_SCHOOL_LOG",
+      "name": "Daily home-school communication log",
+      "pathways": ["EBSA_ASD_MISMATCH"],
+      "hypotheses": ["THREAT_AVOIDANCE"],
+      "effort": "LOW",
+      "description": "Brief, positive daily communication between home and school to build trust and consistency.",
+      "howTo": [
+        "Agree format (book, app, email) with parents.",
+        "Keep it brief and mostly positive.",
+        "Share one good thing each day.",
+        "Note anything parent should know.",
+        "Don't use it to list problems."
+      ],
+      "scriptTemplates": [
+        "Good day today - enjoyed art.",
+        "A bit tired this afternoon but managed well.",
+        "Please let us know if anything happening at home."
+      ],
+      "pitfalls": [
+        "Only writing negatives",
+        "Too much detail (overwhelms parent)",
+        "Inconsistent use"
+      ],
+      "contraindications": [],
+      "suggestedMeasures": ["MEAS_DISTRESS_RATING"]
+    },
+    {
+      "id": "STRAT_VISUAL_TIMER",
+      "name": "Visual timer for tasks",
+      "pathways": ["EBSA_ASD_MISMATCH", "ACADEMIC_DELAY"],
+      "hypotheses": ["EXEC_FUNCTION_INITIATION", "THREAT_AVOIDANCE"],
+      "effort": "LOW",
+      "description": "Visual representation of time remaining to reduce uncertainty about task duration.",
+      "howTo": [
+        "Use sand timer, Time Timer, or visual countdown.",
+        "Show how long task will last (not open-ended).",
+        "Set realistic time limits.",
+        "Honour the timer - stop when it ends.",
+        "Can use for work time and break time."
+      ],
+      "scriptTemplates": [
+        "You have until the timer runs out. That's 10 minutes.",
+        "When this is done, you can stop.",
+        "Timer says 2 minutes left."
+      ],
+      "pitfalls": [
+        "Timer too long",
+        "Not stopping when timer ends",
+        "Making timer feel pressurising"
+      ],
+      "contraindications": [
+        "Some pupils find timers increase anxiety - trial carefully"
+      ],
+      "suggestedMeasures": ["MEAS_ENGAGEMENT_SAMPLE"]
+    },
+    {
+      "id": "STRAT_EXPLICIT_PHONICS",
+      "name": "Explicit phonics instruction (1:1 or small group)",
+      "pathways": ["ACADEMIC_DELAY"],
+      "hypotheses": ["DEMAND_EXCEEDS_SKILL", "INSTRUCTIONAL_MISMATCH"],
+      "effort": "MEDIUM",
+      "description": "Structured phonics programme targeting specific gaps, delivered consistently.",
+      "howTo": [
+        "Assess to find specific gaps (e.g., phase 3 vs 5).",
+        "Daily 10-15 min focused session.",
+        "Use programme structure (not ad hoc).",
+        "Use decodable texts at instructional level.",
+        "Track progress weekly."
+      ],
+      "scriptTemplates": [
+        "Today we're practising [sound]. Watch my mouth.",
+        "Let's blend: /c/ /a/ /t/ ... cat.",
+        "Good. Now you try."
+      ],
+      "pitfalls": [
+        "Using texts above instructional level",
+        "Inconsistent delivery",
+        "No assessment to target gaps"
+      ],
+      "contraindications": [],
+      "suggestedMeasures": ["MEAS_CB_READING_FLUENCY"]
+    },
+    {
+      "id": "STRAT_READING_FLUENCY_PRACTICE",
+      "name": "Repeated reading for fluency",
+      "pathways": ["ACADEMIC_DELAY"],
+      "hypotheses": ["DEMAND_EXCEEDS_SKILL"],
+      "effort": "LOW",
+      "description": "Same passage read multiple times to build automaticity and confidence.",
+      "howTo": [
+        "Select passage at instructional level (95% accuracy).",
+        "Read aloud 3x with feedback.",
+        "Track WCPM each read.",
+        "Celebrate improvement.",
+        "Move to new passage when fluent."
+      ],
+      "scriptTemplates": [
+        "Let's read this again. Try to be a bit smoother this time.",
+        "Great, you went from [X] to [Y] words per minute!",
+        "One more time, then we're done."
+      ],
+      "pitfalls": [
+        "Text too hard",
+        "No tracking of progress",
+        "Making it feel like punishment"
+      ],
+      "contraindications": [],
+      "suggestedMeasures": ["MEAS_CB_READING_FLUENCY"]
+    },
+    {
+      "id": "STRAT_SENTENCE_FRAMES",
+      "name": "Sentence frames for writing",
+      "pathways": ["ACADEMIC_DELAY"],
+      "hypotheses": ["DEMAND_EXCEEDS_SKILL", "EXEC_FUNCTION_INITIATION"],
+      "effort": "LOW",
+      "description": "Provide sentence starters or frames to reduce working memory load in writing.",
+      "howTo": [
+        "Give frame: 'The character felt ___ because ___.'",
+        "Model completing the frame.",
+        "Provide multiple frames for longer writing.",
+        "Gradually reduce support as confidence grows.",
+        "Keep frames visible during task."
+      ],
+      "scriptTemplates": [
+        "Use this starter: 'First, ___. Then, ___.'",
+        "Here's your frame - just fill in the gaps.",
+        "Today we'll try without the first frame. You can do it."
+      ],
+      "pitfalls": [
+        "Frames too complex",
+        "Never fading scaffolds",
+        "Same frames regardless of task"
+      ],
+      "contraindications": [],
+      "suggestedMeasures": ["MEAS_ENGAGEMENT_SAMPLE"]
+    },
+    {
+      "id": "STRAT_NUMBER_MANIPULATIVES",
+      "name": "Concrete manipulatives for maths",
+      "pathways": ["ACADEMIC_DELAY"],
+      "hypotheses": ["DEMAND_EXCEEDS_SKILL", "INSTRUCTIONAL_MISMATCH"],
+      "effort": "LOW",
+      "description": "Using physical objects to support mathematical understanding before abstract symbols.",
+      "howTo": [
+        "Provide counters, blocks, or place value equipment.",
+        "Model using manipulatives alongside calculation.",
+        "Let pupil use them for as long as needed.",
+        "Gradually introduce pictorial then abstract.",
+        "Don't remove them as punishment."
+      ],
+      "scriptTemplates": [
+        "Let's use the counters to work this out.",
+        "Show me with the blocks first.",
+        "Good - now can you draw what you did?"
+      ],
+      "pitfalls": [
+        "Removing manipulatives too soon",
+        "Making their use feel babyish",
+        "Not modelling how to use them"
+      ],
+      "contraindications": [],
+      "suggestedMeasures": ["MEAS_ENGAGEMENT_SAMPLE"]
+    },
+    {
+      "id": "STRAT_WORKED_EXAMPLES",
+      "name": "Worked examples with faded support",
+      "pathways": ["ACADEMIC_DELAY"],
+      "hypotheses": ["INSTRUCTIONAL_MISMATCH", "DEMAND_EXCEEDS_SKILL"],
+      "effort": "LOW",
+      "description": "Showing complete worked examples, then partially completed ones, before independent work.",
+      "howTo": [
+        "Show fully worked example with explanation.",
+        "Provide partially completed example to finish.",
+        "Then give similar problem to do independently.",
+        "Keep examples visible during independent work.",
+        "Use same problem type for sequence."
+      ],
+      "scriptTemplates": [
+        "Watch how I do this one. [model] Now let's do one together.",
+        "I've done the first step. You finish it.",
+        "Now try one on your own - the example is right there."
+      ],
+      "pitfalls": [
+        "Moving to independent too fast",
+        "Examples different from independent work",
+        "Not making thinking visible"
+      ],
+      "contraindications": [],
+      "suggestedMeasures": ["MEAS_ENGAGEMENT_SAMPLE"]
+    },
+    {
+      "id": "STRAT_PRE_TEACHING",
+      "name": "Pre-teaching key vocabulary/concepts",
+      "pathways": ["ACADEMIC_DELAY"],
+      "hypotheses": ["INSTRUCTIONAL_MISMATCH", "DEMAND_EXCEEDS_SKILL"],
+      "effort": "MEDIUM",
+      "description": "Teaching key vocabulary or concepts before the main lesson so pupil can access it.",
+      "howTo": [
+        "Identify 3-5 key words/concepts from upcoming lesson.",
+        "Teach before the lesson (morning or previous day).",
+        "Use visuals and examples.",
+        "Reference pre-taught content during lesson.",
+        "Keep brief (5-10 mins)."
+      ],
+      "scriptTemplates": [
+        "Tomorrow we're learning about ___. Let me show you the key words first.",
+        "Remember we talked about this yesterday?",
+        "You already know this one - we practised it."
+      ],
+      "pitfalls": [
+        "Too many words/concepts",
+        "Pre-teaching too far in advance",
+        "Not linking to main lesson"
+      ],
+      "contraindications": [],
+      "suggestedMeasures": ["MEAS_ENGAGEMENT_SAMPLE"]
+    },
+    {
+      "id": "STRAT_READING_PARTNER",
+      "name": "Reading partner (paired reading)",
+      "pathways": ["ACADEMIC_DELAY"],
+      "hypotheses": ["DEMAND_EXCEEDS_SKILL"],
+      "effort": "LOW",
+      "description": "Reading together with adult or peer, sharing the reading load.",
+      "howTo": [
+        "Sit side by side with shared text.",
+        "Start reading together (adult sets pace).",
+        "Pupil signals when ready to read alone (tap/word).",
+        "Adult joins back in if pupil struggles.",
+        "Keep it positive and low-pressure."
+      ],
+      "scriptTemplates": [
+        "Let's read together. Tap my hand when you want to try alone.",
+        "I'll join back in - we'll do this bit together.",
+        "Great - you read loads of that yourself!"
+      ],
+      "pitfalls": [
+        "Adult taking over too much",
+        "Text too hard for partnership",
+        "Correcting every error"
+      ],
+      "contraindications": [],
+      "suggestedMeasures": ["MEAS_CB_READING_FLUENCY"]
+    },
+    {
+      "id": "STRAT_SPELLING_PATTERNS",
+      "name": "Spelling pattern focus (little and often)",
+      "pathways": ["ACADEMIC_DELAY"],
+      "hypotheses": ["DEMAND_EXCEEDS_SKILL"],
+      "effort": "LOW",
+      "description": "Short, daily focus on one spelling pattern at a time with overlearning.",
+      "howTo": [
+        "Target one pattern (e.g., 'oa' words).",
+        "5 minutes daily, same pattern for a week.",
+        "Use look-cover-write-check.",
+        "Include pattern in writing tasks.",
+        "Review previously learned patterns."
+      ],
+      "scriptTemplates": [
+        "This week we're focusing on ___. Let's practise.",
+        "Look, cover, write, check. Ready?",
+        "Can you find a word with that pattern in your writing?"
+      ],
+      "pitfalls": [
+        "Too many patterns at once",
+        "No overlearning (moving on too fast)",
+        "Random word lists"
+      ],
+      "contraindications": [],
+      "suggestedMeasures": ["MEAS_ENGAGEMENT_SAMPLE"]
+    },
+    {
+      "id": "STRAT_GRAPHIC_ORGANISERS",
+      "name": "Graphic organisers for planning",
+      "pathways": ["ACADEMIC_DELAY"],
+      "hypotheses": ["EXEC_FUNCTION_INITIATION", "DEMAND_EXCEEDS_SKILL"],
+      "effort": "LOW",
+      "description": "Visual frameworks to support planning before writing or problem-solving.",
+      "howTo": [
+        "Provide appropriate organiser (mind map, boxing up, flow chart).",
+        "Model how to use it.",
+        "Pupil completes organiser before writing.",
+        "Organiser stays visible during task.",
+        "Gradually fade support."
+      ],
+      "scriptTemplates": [
+        "Before we write, let's fill in this plan.",
+        "Put your ideas in the boxes first.",
+        "Look at your plan - what's the next bit?"
+      ],
+      "pitfalls": [
+        "Organiser too complex",
+        "Not teaching how to use it",
+        "Jumping straight to writing"
+      ],
+      "contraindications": [],
+      "suggestedMeasures": ["MEAS_ENGAGEMENT_SAMPLE"]
+    },
+    {
+      "id": "STRAT_MATHS_FACT_FLUENCY",
+      "name": "Maths fact fluency practice",
+      "pathways": ["ACADEMIC_DELAY"],
+      "hypotheses": ["DEMAND_EXCEEDS_SKILL"],
+      "effort": "LOW",
+      "description": "Daily practice of number facts to build automaticity and free up working memory.",
+      "howTo": [
+        "Focus on one set of facts (e.g., x3 table).",
+        "5 mins daily practice.",
+        "Use varied activities (games, flashcards, songs).",
+        "Track progress and celebrate.",
+        "Don't move on until secure."
+      ],
+      "scriptTemplates": [
+        "Let's do our 5-minute maths. Ready?",
+        "You got 15 right yesterday. Let's beat it!",
+        "Those are getting automatic now."
+      ],
+      "pitfalls": [
+        "Practising facts not yet taught",
+        "Moving on before secure",
+        "Making it stressful"
+      ],
+      "contraindications": [],
+      "suggestedMeasures": ["MEAS_ENGAGEMENT_SAMPLE"]
+    },
+    {
+      "id": "STRAT_READING_COMPREHENSION_STRATEGIES",
+      "name": "Explicit comprehension strategy teaching",
+      "pathways": ["ACADEMIC_DELAY"],
+      "hypotheses": ["INSTRUCTIONAL_MISMATCH", "DEMAND_EXCEEDS_SKILL"],
+      "effort": "MEDIUM",
+      "description": "Teaching specific strategies for understanding text (predicting, questioning, summarising).",
+      "howTo": [
+        "Focus on one strategy at a time.",
+        "Model the strategy with think-aloud.",
+        "Practise together with accessible text.",
+        "Pupil practises with support.",
+        "Use strategy prompts/bookmarks."
+      ],
+      "scriptTemplates": [
+        "Today's strategy is predicting. I'll show you how I do it.",
+        "What do you think will happen next? Why?",
+        "Let's summarise what we've read so far."
+      ],
+      "pitfalls": [
+        "Teaching strategies with too-hard text",
+        "Too many strategies at once",
+        "Not enough modelling"
+      ],
+      "contraindications": [],
+      "suggestedMeasures": ["MEAS_ENGAGEMENT_SAMPLE"]
+    },
+    {
+      "id": "STRAT_ERROR_ANALYSIS",
+      "name": "Error analysis and targeted feedback",
+      "pathways": ["ACADEMIC_DELAY"],
+      "hypotheses": ["INSTRUCTIONAL_MISMATCH", "DEMAND_EXCEEDS_SKILL"],
+      "effort": "MEDIUM",
+      "description": "Systematically analysing errors to identify patterns and target instruction.",
+      "howTo": [
+        "Collect sample of work with errors.",
+        "Look for patterns (not just 'wrong').",
+        "Identify the misconception or gap.",
+        "Target teaching to that specific gap.",
+        "Track whether error reduces."
+      ],
+      "scriptTemplates": [
+        "I've noticed you often ___. Let's work on that.",
+        "This is the bit that's tricky. Let me show you.",
+        "That's the exact mistake we talked about. What should it be?"
+      ],
+      "pitfalls": [
+        "Marking everything wrong without analysis",
+        "Not following up with teaching",
+        "Making pupil feel bad about errors"
+      ],
+      "contraindications": [],
+      "suggestedMeasures": ["MEAS_ENGAGEMENT_SAMPLE"]
+    },
+    {
+      "id": "STRAT_SCRIBING_ACCESS",
+      "name": "Adult scribing for extended writing",
+      "pathways": ["ACADEMIC_DELAY"],
+      "hypotheses": ["DEMAND_EXCEEDS_SKILL", "EXEC_FUNCTION_INITIATION"],
+      "effort": "MEDIUM",
+      "description": "Adult writes while pupil composes orally, to separate content from transcription.",
+      "howTo": [
+        "Pupil speaks, adult writes exactly what they say.",
+        "Only correct if pupil asks.",
+        "Pupil can read back and edit.",
+        "Use for extended/creative writing initially.",
+        "Fade support by having pupil write some parts."
+      ],
+      "scriptTemplates": [
+        "You say it, I'll write it. What's your first sentence?",
+        "That's exactly what you said. Want to change anything?",
+        "Today you write the first paragraph, I'll help with the rest."
+      ],
+      "pitfalls": [
+        "Changing pupil's words",
+        "Never fading support",
+        "Using for all writing"
+      ],
+      "contraindications": [],
+      "suggestedMeasures": ["MEAS_ENGAGEMENT_SAMPLE"]
+    }
+  ]
+}

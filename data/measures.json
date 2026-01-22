@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "measures": [
+    {
+      "id": "MEAS_INCIDENT_COUNT",
+      "name": "Incidents per day",
+      "type": "NUMBER",
+      "instructions": "Count incidents that meet the agreed threshold (define below).",
+      "frequencySuggestions": ["DAILY"]
+    },
+    {
+      "id": "MEAS_RECOVERY_TIME",
+      "name": "Minutes to recover",
+      "type": "NUMBER",
+      "instructions": "Time from first escalation sign to settled/learning-ready.",
+      "frequencySuggestions": ["DAILY"]
+    },
+    {
+      "id": "MEAS_ENGAGEMENT_SAMPLE",
+      "name": "Engagement sampling",
+      "type": "NUMBER",
+      "instructions": "Every 2 minutes for 10 minutes: engaged yes/no. Score = % engaged.",
+      "frequencySuggestions": ["3X_PER_WEEK"]
+    },
+    {
+      "id": "MEAS_ATTENDANCE_MINUTES",
+      "name": "Attendance minutes/session",
+      "type": "NUMBER",
+      "instructions": "Record minutes attended in agreed window (e.g., AM).",
+      "frequencySuggestions": ["DAILY"]
+    },
+    {
+      "id": "MEAS_DISTRESS_RATING",
+      "name": "Distress rating (0–10)",
+      "type": "NUMBER",
+      "instructions": "Pupil self-rating at arrival (0 calm – 10 overwhelmed).",
+      "frequencySuggestions": ["DAILY"]
+    },
+    {
+      "id": "MEAS_CB_READING_FLUENCY",
+      "name": "Reading fluency (WCPM)",
+      "type": "NUMBER",
+      "instructions": "1 minute read, words correct per minute.",
+      "frequencySuggestions": ["2X_PER_WEEK"]
+    },
+    {
+      "id": "MEAS_TASK_COMPLETION",
+      "name": "Tasks completed (%)",
+      "type": "NUMBER",
+      "instructions": "Percentage of set tasks completed in session.",
+      "frequencySuggestions": ["DAILY"]
+    },
+    {
+      "id": "MEAS_FIDELITY_TICK",
+      "name": "Plan delivered as agreed (Y/N)",
+      "type": "BOOLEAN",
+      "instructions": "Was the agreed plan delivered as written today?",
+      "frequencySuggestions": ["DAILY"]
+    }
+  ]
+}

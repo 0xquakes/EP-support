@@ -1,0 +1,216 @@
+{
+  "version": 2,
+  "pathway": "UNSAFE_ENGAGEMENT",
+  "title": "Unsafe Behaviours / Non-engagement Pathway",
+  "sections": [
+    {
+      "id": "strengths_goals",
+      "title": "Strengths & Goals",
+      "description": "Start with what's working - this frames everything else.",
+      "questions": [
+        {
+          "id": "strengths",
+          "prompt": "What are this pupil's strengths?",
+          "type": "textarea",
+          "required": true,
+          "helpText": "What are they good at? What do they enjoy? What do adults like about them? Be specific.",
+          "placeholder": "e.g., Kind to younger children, loves animals, good at maths, creative, funny..."
+        },
+        {
+          "id": "twoWeekGoal",
+          "prompt": "What would success look like in 2 weeks?",
+          "type": "textarea",
+          "required": true,
+          "helpText": "Be specific and realistic. What small, observable change would show things are improving?",
+          "placeholder": "e.g., Complete 3/5 maths tasks without needing to leave the room"
+        }
+      ]
+    },
+    {
+      "id": "presenting_concern",
+      "title": "Presenting Concern",
+      "description": "Describe what's happening without labelling or diagnosing.",
+      "questions": [
+        {
+          "id": "presentingConcern",
+          "prompt": "What's the main concern that led to this consultation?",
+          "type": "textarea",
+          "required": true,
+          "helpText": "Describe the behaviours or difficulties you're seeing. Focus on observable facts.",
+          "placeholder": "e.g., Refusing to start written tasks, leaving the classroom, verbal outbursts..."
+        },
+        {
+          "id": "frequency",
+          "prompt": "How often does this happen?",
+          "type": "radio",
+          "required": true,
+          "options": [
+            { "id": "daily_multiple", "label": "Multiple times daily" },
+            { "id": "daily", "label": "Daily" },
+            { "id": "several_weekly", "label": "Several times a week" },
+            { "id": "weekly", "label": "About once a week" },
+            { "id": "occasional", "label": "Occasionally / unpredictable" }
+          ]
+        },
+        {
+          "id": "severity",
+          "prompt": "How severe is the typical incident?",
+          "type": "radio",
+          "required": true,
+          "options": [
+            { "id": "low", "label": "Low (disruption to learning)" },
+            { "id": "medium", "label": "Medium (needs adult intervention)" },
+            { "id": "high", "label": "High (safety concerns, needs removal)" },
+            { "id": "very_high", "label": "Very high (physical risk, multiple adults needed)" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "early_signs",
+      "title": "Early Signs & Triggers",
+      "description": "Understanding the pattern helps us intervene earlier.",
+      "questions": [
+        {
+          "id": "earlySigns",
+          "prompt": "What is the FIRST sign you notice when things start to go wrong?",
+          "type": "textarea",
+          "required": true,
+          "helpText": "Think about body language, facial expression, voice changes, withdrawal, avoidance, etc.",
+          "placeholder": "e.g., Goes quiet, puts head down, starts tapping, moves away from desk..."
+        },
+        {
+          "id": "demandContext",
+          "prompt": "What demand or situation is usually present when this happens?",
+          "type": "multiselect",
+          "required": true,
+          "options": [
+            { "id": "writing", "label": "Writing tasks" },
+            { "id": "reading", "label": "Reading tasks" },
+            { "id": "maths", "label": "Maths tasks" },
+            { "id": "transition", "label": "Transitions between activities" },
+            { "id": "unstructured", "label": "Unstructured time (break/lunch)" },
+            { "id": "whole_class", "label": "Whole class teaching" },
+            { "id": "group_work", "label": "Group/partner work" },
+            { "id": "independent", "label": "Independent work" },
+            { "id": "unexpected", "label": "Unexpected changes" },
+            { "id": "specific_adult", "label": "With specific adult(s)" },
+            { "id": "specific_peer", "label": "With specific peer(s)" }
+          ]
+        },
+        {
+          "id": "demandContextNotes",
+          "prompt": "Any other context or patterns you've noticed?",
+          "type": "textarea",
+          "required": false,
+          "helpText": "Time of day, day of week, after specific events, etc.",
+          "placeholder": "e.g., Worse on Mondays, always after lunch, worse when TA is absent..."
+        }
+      ]
+    },
+    {
+      "id": "response_chain",
+      "title": "What Happens Next",
+      "description": "Understanding the cycle helps identify where to intervene.",
+      "questions": [
+        {
+          "id": "adultResponses",
+          "prompt": "What do adults typically do when they see the early signs?",
+          "type": "textarea",
+          "required": true,
+          "helpText": "Describe the usual sequence of adult responses - be honest about what happens.",
+          "placeholder": "e.g., Remind to get on with work, ask what's wrong, give warning..."
+        },
+        {
+          "id": "escalationPattern",
+          "prompt": "How does the situation typically escalate from there?",
+          "type": "textarea",
+          "required": false,
+          "helpText": "What happens if early intervention doesn't work? Be specific.",
+          "placeholder": "e.g., Verbal refusal, swearing, throwing equipment, leaving room..."
+        },
+        {
+          "id": "endPattern",
+          "prompt": "How do incidents typically end?",
+          "type": "multiselect",
+          "required": true,
+          "options": [
+            { "id": "calms_self", "label": "Pupil calms themselves" },
+            { "id": "adult_support", "label": "With adult support/calming" },
+            { "id": "removal", "label": "Removal from classroom" },
+            { "id": "timeout", "label": "Time in safe space" },
+            { "id": "parent_called", "label": "Parent called" },
+            { "id": "sent_home", "label": "Sent home" },
+            { "id": "other", "label": "Other (describe below)" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "what_works",
+      "title": "What Helps",
+      "description": "This is often the most useful information for planning.",
+      "questions": [
+        {
+          "id": "whatHelps",
+          "prompt": "What helps this pupil return to a calm/ready state?",
+          "type": "textarea",
+          "required": true,
+          "helpText": "Include time, space, specific people, activities that help.",
+          "placeholder": "e.g., 5 mins in corridor with Mrs Smith, fidget toy, drawing, going to library..."
+        },
+        {
+          "id": "whenOk",
+          "prompt": "When is this pupil OK? Describe contexts where they manage well.",
+          "type": "textarea",
+          "required": true,
+          "helpText": "Specific lessons, times, adults, activities where things go well.",
+          "placeholder": "e.g., PE, 1:1 with TA, art, first thing in morning, with supply teacher..."
+        },
+        {
+          "id": "whatTriedAlready",
+          "prompt": "What strategies have already been tried?",
+          "type": "textarea",
+          "required": true,
+          "helpText": "List what's been tried, how long, and whether it helped at all.",
+          "placeholder": "e.g., Visual timetable (2 weeks, some help), reward chart (1 term, no effect)..."
+        }
+      ]
+    },
+    {
+      "id": "unmet_needs",
+      "title": "Possible Unmet Needs (Quick Check)",
+      "description": "Tick any that might be contributing factors - don't overthink, just flag possibilities.",
+      "questions": [
+        {
+          "id": "unmetNeedChecks",
+          "prompt": "Tick any that might be contributing to the difficulties:",
+          "type": "multiselect",
+          "required": false,
+          "options": [
+            { "id": "instructions", "label": "Struggles to follow multi-step instructions independently" },
+            { "id": "literacy", "label": "Literacy demands may exceed current level" },
+            { "id": "language", "label": "Language/vocabulary load may be high" },
+            { "id": "processing", "label": "May need more processing time" },
+            { "id": "working_memory", "label": "Working memory difficulties (loses track)" },
+            { "id": "sensory", "label": "Sensory environment may be overwhelming" },
+            { "id": "transitions", "label": "Transitions are particularly difficult" },
+            { "id": "peers", "label": "Peer relationships/social friction" },
+            { "id": "emotional_reg", "label": "Difficulty identifying/communicating emotions" },
+            { "id": "predictability", "label": "Struggles when things are unpredictable" },
+            { "id": "attention", "label": "Difficulty sustaining attention" },
+            { "id": "motivation", "label": "Difficulty finding motivation for low-interest tasks" }
+          ]
+        },
+        {
+          "id": "unmetNeedNotes",
+          "prompt": "Any other factors you think might be relevant?",
+          "type": "textarea",
+          "required": false,
+          "helpText": "Home factors, health, sleep, previous experiences, etc. (only if known/relevant).",
+          "placeholder": "e.g., Recent bereavement, new sibling, sleep issues mentioned by parent..."
+        }
+      ]
+    }
+  ]
+}

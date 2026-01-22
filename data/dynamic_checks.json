@@ -1,0 +1,380 @@
+{
+  "version": 2,
+  "description": "Test-Teach-Retest scripts for Academic Delay pathway. Each check takes 10-12 minutes and provides diagnostic information about a pupil's response to scaffolding.",
+  "checks": [
+    {
+      "id": "CHECK_READING",
+      "name": "Reading: Response to Scaffolding",
+      "duration": "10-12 minutes",
+      "pathway": "ACADEMIC_DELAY",
+      "purpose": "Identify whether reading difficulties respond to targeted teaching, suggesting gaps vs deeper processing difficulties.",
+      "materials": "Age-appropriate reading passage (or two parallel passages), timer, recording sheet",
+      "steps": [
+        {
+          "phase": "baseline",
+          "title": "Baseline Reading",
+          "duration": "1 minute",
+          "instructions": "Ask pupil to read aloud for 1 minute. Note: words correct per minute (WCPM), and error types.",
+          "errorTypesToNote": [
+            "Guessing from first letter",
+            "Whole word substitutions",
+            "Omissions (skipping words)",
+            "Additions (adding words)",
+            "Decoding errors (sounding out incorrectly)",
+            "Self-corrections",
+            "Loss of place"
+          ],
+          "recordFields": ["wcpm", "errorTypes"]
+        },
+        {
+          "phase": "teach",
+          "title": "Targeted Teaching",
+          "duration": "3-4 minutes",
+          "instructions": "Based on the main error pattern, choose ONE focused strategy to teach. Model it clearly, then have the pupil practise with support.",
+          "scaffoldOptions": [
+            {
+              "errorPattern": "Guessing from first letter",
+              "strategy": "Chunking/syllabification",
+              "script": "\"I noticed you're looking at the first letter and guessing. Let's try something different. When you see a longer word, break it into chunks. Watch me: 'important' becomes 'im-por-tant'. Now you try with these words...\""
+            },
+            {
+              "errorPattern": "Decoding errors",
+              "strategy": "Phoneme blending",
+              "script": "\"Let's slow down and blend the sounds. Point to each sound, say it, then push the sounds together. Watch: /c/-/a/-/t/... cat. Now you try...\""
+            },
+            {
+              "errorPattern": "Omissions/loss of place",
+              "strategy": "Tracking with finger/card",
+              "script": "\"I noticed you lost your place a few times. Let's use your finger (or this card) to track along. Keep it just under the line you're reading...\""
+            },
+            {
+              "errorPattern": "No context use",
+              "strategy": "Using context and checking",
+              "script": "\"When you're not sure of a word, read to the end of the sentence then come back. Ask yourself 'does that make sense?' Let's try...\""
+            },
+            {
+              "errorPattern": "Slow/laboured decoding",
+              "strategy": "Sight word recognition",
+              "script": "\"Some words you just need to recognise quickly. Let's practise these common words until they're automatic: [choose 5 high-frequency words from the text]...\""
+            }
+          ],
+          "recordFields": ["scaffoldUsed", "pupilResponse"]
+        },
+        {
+          "phase": "retest",
+          "title": "Retest",
+          "duration": "1 minute",
+          "instructions": "Have the pupil read the same passage again (or a parallel passage of similar difficulty). Note any changes in WCPM, error pattern, or strategy use.",
+          "lookFor": [
+            "Improved WCPM",
+            "Fewer errors of the targeted type",
+            "Self-correction attempts",
+            "Use of taught strategy (even if imperfect)",
+            "Increased confidence"
+          ],
+          "recordFields": ["retestWcpm", "observedChange"]
+        }
+      ],
+      "interpretation": {
+        "goodResponse": "If WCPM improves and/or error pattern shifts, this suggests the pupil can learn and apply new strategies with teaching. Gaps in instruction may be a factor.",
+        "limitedResponse": "If little change is observed, this suggests the pupil may need more intensive, sustained support to consolidate skills. Consider working memory, processing speed, or specific learning difficulties.",
+        "note": "One brief session cannot be diagnostic - this is a quick check to inform hypotheses, not confirm them."
+      },
+      "outputFields": [
+        { "id": "baselineScore", "label": "Baseline WCPM", "type": "number" },
+        { "id": "errorPattern", "label": "Main error pattern(s)", "type": "text" },
+        { "id": "scaffoldUsed", "label": "Scaffold/strategy taught", "type": "text" },
+        { "id": "retestScore", "label": "Retest WCPM", "type": "number" },
+        { "id": "responseToScaffold", "label": "What changed? What does this suggest?", "type": "textarea" }
+      ]
+    },
+    {
+      "id": "CHECK_MATHS",
+      "name": "Maths: Response to Scaffolding",
+      "duration": "10-12 minutes",
+      "pathway": "ACADEMIC_DELAY",
+      "purpose": "Identify whether maths difficulties respond to targeted teaching, distinguishing between gaps in knowledge and processing/memory difficulties.",
+      "materials": "5 baseline items at target level, 5 parallel items for retest, manipulatives if needed, recording sheet",
+      "steps": [
+        {
+          "phase": "baseline",
+          "title": "Baseline Assessment",
+          "duration": "3 minutes",
+          "instructions": "Present 5 items testing the target concept/skill. Ask pupil to talk through their thinking. Note: score, strategies used, error patterns.",
+          "errorTypesToNote": [
+            "Procedural errors (wrong steps)",
+            "Number fact errors (calculation slips)",
+            "Place value confusion",
+            "No strategy/random guessing",
+            "Correct start, loses track",
+            "Misreads the problem",
+            "Gives up quickly"
+          ],
+          "recordFields": ["correct", "errorPatterns", "strategiesObserved"]
+        },
+        {
+          "phase": "teach",
+          "title": "Targeted Teaching",
+          "duration": "4 minutes",
+          "instructions": "Based on the main error pattern, teach ONE clear strategy or concept. Use worked examples, manipulatives if helpful. Have the pupil practise with support.",
+          "scaffoldOptions": [
+            {
+              "errorPattern": "Procedural errors",
+              "strategy": "Step-by-step with checklist",
+              "script": "\"Let's break this down into steps. Step 1... Step 2... Here's a checklist to follow. Let's do one together, then you try the next one with the checklist.\""
+            },
+            {
+              "errorPattern": "Place value confusion",
+              "strategy": "Concrete representation",
+              "script": "\"Let's use these blocks to show what's really happening. This is hundreds, tens, ones. When we regroup, watch what happens...\""
+            },
+            {
+              "errorPattern": "Number fact errors",
+              "strategy": "Derived facts",
+              "script": "\"You know 5+5=10, right? So 5+6 must be... one more. Let's use facts you know to work out facts you don't.\""
+            },
+            {
+              "errorPattern": "No strategy",
+              "strategy": "Model and verbalise",
+              "script": "\"Watch and listen to how I think through this problem. I'm going to say my thinking out loud... Now you try, and tell me what you're thinking.\""
+            },
+            {
+              "errorPattern": "Loses track mid-problem",
+              "strategy": "Working memory support",
+              "script": "\"Let's write down each step as we go, so we don't have to hold it all in our heads. First step goes here, then we write the answer and move on...\""
+            },
+            {
+              "errorPattern": "Misreads word problems",
+              "strategy": "Highlight key information",
+              "script": "\"Before we calculate, let's find the important information. Underline the numbers, circle the question word. What operation do we need?\""
+            }
+          ],
+          "recordFields": ["scaffoldUsed", "pupilResponse"]
+        },
+        {
+          "phase": "retest",
+          "title": "Retest",
+          "duration": "3 minutes",
+          "instructions": "Present 5 parallel items. Note any changes in accuracy, strategy use, or confidence.",
+          "lookFor": [
+            "Improved accuracy",
+            "Use of taught strategy",
+            "Better verbalisation of thinking",
+            "More systematic approach",
+            "Increased confidence/persistence"
+          ],
+          "recordFields": ["retestCorrect", "strategyChange"]
+        }
+      ],
+      "interpretation": {
+        "goodResponse": "If accuracy improves and/or strategy use shifts, this suggests the pupil can learn and apply new approaches with teaching. Gaps in conceptual understanding may be the issue.",
+        "limitedResponse": "If little change is observed, this may suggest difficulties with working memory, processing speed, or mathematical reasoning that need more sustained, specialist support.",
+        "note": "This brief check informs hypotheses - it does not replace comprehensive assessment."
+      },
+      "outputFields": [
+        { "id": "baselineScore", "label": "Baseline score (X/5)", "type": "number" },
+        { "id": "errorPattern", "label": "Error pattern(s) noted", "type": "text" },
+        { "id": "scaffoldUsed", "label": "Scaffold/strategy taught", "type": "text" },
+        { "id": "retestScore", "label": "Retest score (X/5)", "type": "number" },
+        { "id": "responseToScaffold", "label": "Strategy shift observed? What does this suggest?", "type": "textarea" }
+      ]
+    },
+    {
+      "id": "CHECK_WRITING",
+      "name": "Writing: Response to Scaffolding",
+      "duration": "10-12 minutes",
+      "pathway": "ACADEMIC_DELAY",
+      "purpose": "Identify whether writing difficulties respond to targeted teaching, distinguishing between gaps in knowledge, transcription difficulties, or compositional issues.",
+      "materials": "Paper and pencil, simple writing prompt, recording sheet",
+      "steps": [
+        {
+          "phase": "baseline",
+          "title": "Baseline Writing",
+          "duration": "3 minutes",
+          "instructions": "Give a simple prompt (e.g., 'Write about your favourite animal' or 'Tell me about your weekend'). Ask pupil to write 3 sentences. Note: output, structure, spelling patterns, handwriting.",
+          "featuresToNote": [
+            "Number of sentences attempted",
+            "Sentence structure (simple/compound/complex)",
+            "Capital letters and full stops",
+            "Spelling patterns (phonetic, sight word errors)",
+            "Handwriting (legibility, letter formation, spacing)",
+            "Ideas and vocabulary",
+            "Time on task vs avoidance"
+          ],
+          "recordFields": ["sentenceCount", "observations"]
+        },
+        {
+          "phase": "teach",
+          "title": "Targeted Teaching",
+          "duration": "4 minutes",
+          "instructions": "Based on the main area of difficulty, teach ONE strategy or skill. Model it clearly, then have the pupil practise with support.",
+          "scaffoldOptions": [
+            {
+              "errorPattern": "Simple sentences only",
+              "strategy": "Sentence combining",
+              "script": "\"You wrote two good sentences. Let's make them more interesting by joining them. We can use 'because', 'so', 'but', or 'when'. Watch: 'I like dogs. They are friendly.' becomes 'I like dogs because they are friendly.' Now you try...\""
+            },
+            {
+              "errorPattern": "Missing capitals/full stops",
+              "strategy": "Editing routine",
+              "script": "\"After we write, we check. Point to where each sentence starts - does it have a capital? Point to where each sentence ends - does it have a full stop? Let's check yours together...\""
+            },
+            {
+              "errorPattern": "Phonetic spelling throughout",
+              "strategy": "Common word patterns",
+              "script": "\"Some words we need to just know. Let's look at these common words you used. 'said' looks different from how it sounds - s-a-i-d. Let's practise writing it 3 times...\""
+            },
+            {
+              "errorPattern": "Handwriting affecting output",
+              "strategy": "Letter formation focus",
+              "script": "\"Let's practise forming these letters that are tricky. Start at the top, go down, then... Now try a whole word using good formation...\""
+            },
+            {
+              "errorPattern": "Limited ideas/vocabulary",
+              "strategy": "Oral rehearsal + word bank",
+              "script": "\"Before you write, tell me what you want to say. Good! Here are some good words you could use: [provide 3-4 relevant words]. Now write that sentence...\""
+            },
+            {
+              "errorPattern": "Gives up quickly",
+              "strategy": "Scaffold the start",
+              "script": "\"Let's plan first. Your first sentence will be about... Good. What word will you start with? Now just write that first sentence. I'll wait.\""
+            }
+          ],
+          "recordFields": ["scaffoldUsed", "pupilResponse"]
+        },
+        {
+          "phase": "retest",
+          "title": "Retest",
+          "duration": "3 minutes",
+          "instructions": "Give a parallel prompt. Ask pupil to write 3 more sentences. Compare with baseline for any changes.",
+          "lookFor": [
+            "More sentences/longer output",
+            "Use of taught feature (connectives, punctuation, etc.)",
+            "Improved spelling of practised words",
+            "More confident start",
+            "Self-correction or editing attempts"
+          ],
+          "recordFields": ["retestObservations"]
+        }
+      ],
+      "interpretation": {
+        "goodResponse": "If output improves in the taught area, this suggests the pupil can learn and apply new skills with teaching. Targeted intervention at their level may be effective.",
+        "limitedResponse": "If little change is observed, consider whether transcription demands (handwriting, spelling) are overwhelming working memory, or whether compositional skills need direct teaching. May need more sustained support.",
+        "note": "Writing is complex - one check cannot capture all factors. This informs hypotheses about where to start."
+      },
+      "outputFields": [
+        { "id": "baselineObservation", "label": "Baseline writing notes", "type": "textarea" },
+        { "id": "mainDifficulty", "label": "Main area of difficulty", "type": "text" },
+        { "id": "scaffoldUsed", "label": "Scaffold/strategy taught", "type": "text" },
+        { "id": "retestObservation", "label": "Retest writing notes", "type": "textarea" },
+        { "id": "responseToScaffold", "label": "Change observed? What does this suggest?", "type": "textarea" }
+      ]
+    },
+    {
+      "id": "CHECK_PHONICS",
+      "name": "Phonics: Response to Scaffolding",
+      "duration": "8-10 minutes",
+      "pathway": "ACADEMIC_DELAY",
+      "purpose": "Quick check of phonics knowledge and response to teaching for pupils with decoding difficulties.",
+      "materials": "Phonics screening check-style words (real and pseudo), recording sheet",
+      "steps": [
+        {
+          "phase": "baseline",
+          "title": "Baseline Decoding",
+          "duration": "2 minutes",
+          "instructions": "Present 10 words (5 real, 5 pseudo) covering target graphemes. Ask pupil to read each one. Note which graphemes are secure vs insecure.",
+          "exampleWords": {
+            "phase2_3": ["cat", "ship", "blim", "chop", "thrick"],
+            "phase5": ["train", "light", "spoil", "strewn", "gloat"]
+          },
+          "recordFields": ["secureGraphemes", "insecureGraphemes"]
+        },
+        {
+          "phase": "teach",
+          "title": "Teach Insecure Grapheme",
+          "duration": "3 minutes",
+          "instructions": "Choose ONE insecure grapheme. Teach it explicitly: show the grapheme, say the phoneme, practise in words.",
+          "script": "\"This is 'oa'. It makes the sound /oa/ like in 'boat'. Let's practise: boat, coat, float. Now you read these words with 'oa' in them...\"",
+          "recordFields": ["graphemeTaught"]
+        },
+        {
+          "phase": "retest",
+          "title": "Retest",
+          "duration": "2 minutes",
+          "instructions": "Present 5 new words containing the taught grapheme. Note accuracy and confidence.",
+          "recordFields": ["retestAccuracy"]
+        }
+      ],
+      "interpretation": {
+        "goodResponse": "Quick learning of taught grapheme suggests systematic phonics teaching at the right level will be effective.",
+        "limitedResponse": "If the grapheme doesn't stick, consider whether there are underlying phonological awareness difficulties, or whether the pupil needs more repetition/overlearning."
+      },
+      "outputFields": [
+        { "id": "secureGraphemes", "label": "Secure graphemes", "type": "text" },
+        { "id": "insecureGraphemes", "label": "Insecure graphemes", "type": "text" },
+        { "id": "graphemeTaught", "label": "Grapheme taught in session", "type": "text" },
+        { "id": "retestAccuracy", "label": "Retest accuracy (X/5)", "type": "number" },
+        { "id": "responseToScaffold", "label": "What does response suggest?", "type": "textarea" }
+      ]
+    },
+    {
+      "id": "CHECK_NUMBER_FACTS",
+      "name": "Number Facts: Response to Scaffolding",
+      "duration": "8-10 minutes",
+      "pathway": "ACADEMIC_DELAY",
+      "purpose": "Quick check of number fact recall and response to derived fact teaching.",
+      "materials": "Number fact cards or list, timer, recording sheet",
+      "steps": [
+        {
+          "phase": "baseline",
+          "title": "Baseline Recall",
+          "duration": "2 minutes",
+          "instructions": "Quick-fire number facts (addition to 20, or times tables depending on level). Note which are automatic (<3 sec), which need calculation, which are unknown.",
+          "recordFields": ["automaticFacts", "calculatedFacts", "unknownFacts"]
+        },
+        {
+          "phase": "teach",
+          "title": "Teach Derived Fact Strategy",
+          "duration": "4 minutes",
+          "instructions": "Choose a set of unknown facts. Teach a derived fact strategy using known facts.",
+          "scaffoldOptions": [
+            {
+              "factType": "Near doubles",
+              "strategy": "Double and adjust",
+              "script": "\"You know 6+6=12, right? So 6+7 is one more... 13! Let's practise more near doubles...\""
+            },
+            {
+              "factType": "Adding 9",
+              "strategy": "Add 10, subtract 1",
+              "script": "\"Adding 9 is like adding 10 and taking 1 away. 7+9... 7+10=17, take away 1... 16!\""
+            },
+            {
+              "factType": "Times tables",
+              "strategy": "Build from known facts",
+              "script": "\"You know 5x4=20. So 6x4 is one more lot of 4... 20+4=24!\""
+            }
+          ],
+          "recordFields": ["strategyTaught"]
+        },
+        {
+          "phase": "retest",
+          "title": "Retest",
+          "duration": "2 minutes",
+          "instructions": "Present facts that can use the taught strategy. Note whether strategy is attempted and accuracy.",
+          "recordFields": ["strategyUse", "retestAccuracy"]
+        }
+      ],
+      "interpretation": {
+        "goodResponse": "Quick uptake of derived fact strategy suggests the pupil can build fluency with explicit strategy teaching.",
+        "limitedResponse": "If derived facts are difficult, consider whether basic facts need more overlearning, or whether working memory is a factor in holding the strategy while calculating."
+      },
+      "outputFields": [
+        { "id": "automaticFacts", "label": "Automatic facts (examples)", "type": "text" },
+        { "id": "unknownFacts", "label": "Unknown/slow facts (examples)", "type": "text" },
+        { "id": "strategyTaught", "label": "Derived fact strategy taught", "type": "text" },
+        { "id": "retestAccuracy", "label": "Retest - strategy use observed?", "type": "textarea" },
+        { "id": "responseToScaffold", "label": "What does response suggest?", "type": "textarea" }
+      ]
+    }
+  ]
+}
