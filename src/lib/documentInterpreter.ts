@@ -270,21 +270,40 @@ function extractSENDAreaContent(text: string, sectionName: string): string | nul
   const areaContents: string[] = []
   const seenContent = new Set<string>() // Track to avoid duplicates
 
-  for (const area of SEND_AREAS) {
-    const areaPattern = new RegExp(
-      `(?:^|\\n)\\s*[-•*]?\\s*${area}[:\\s]*([^\\n]+)`,
-      'im'
-    )
-    const areaMatch = sectionText.match(areaPattern)
-    if (areaMatch && areaMatch[1]) {
-      const content = areaMatch[1]
-        .replace(/^\s*[-•*:]\s*/gm, '')
-        .trim()
-      // Avoid duplicates
-      if (content.length > 5 && !seenContent.has(content.toLowerCase())) {
-        seenContent.add(content.toLowerCase())
-        areaContents.push(content)
-      }
+  // Build regex to find where each SEND area starts
+  const sendAreaPattern = new RegExp(
+    `(?:^|\\n)\\s*[-•*]?\\s*(?:${SEND_AREAS.join('|')})[:\\s]`,
+    'gim'
+  )
+
+  // Find all SEND area positions
+  const areaPositions: Array<{ area: string; start: number; contentStart: number }> = []
+  let areaMatch
+  while ((areaMatch = sendAreaPattern.exec(sectionText)) !== null) {
+    const matchedArea = areaMatch[0].toLowerCase()
+    areaPositions.push({
+      area: matchedArea,
+      start: areaMatch.index,
+      contentStart: areaMatch.index + areaMatch[0].length
+    })
+  }
+
+  // Extract content for each SEND area (from its start to the next area or end of section)
+  for (let i = 0; i < areaPositions.length; i++) {
+    const current = areaPositions[i]
+    const nextStart = areaPositions[i + 1]?.start ?? sectionText.length
+    const areaContent = sectionText.slice(current.contentStart, nextStart)
+
+    // Clean up the content - handle multiple lines and bullets
+    const cleaned = areaContent
+      .replace(/^\s*[-•*]\s*/gm, '') // Remove bullet markers
+      .replace(/\n+/g, ' ') // Join lines
+      .replace(/\s+/g, ' ') // Normalize whitespace
+      .trim()
+
+    if (cleaned.length > 5 && !seenContent.has(cleaned.toLowerCase().slice(0, 50))) {
+      seenContent.add(cleaned.toLowerCase().slice(0, 50))
+      areaContents.push(cleaned)
     }
   }
 
@@ -293,7 +312,7 @@ function extractSENDAreaContent(text: string, sectionName: string): string | nul
     return areaContents.join('. ')
   }
 
-  // Otherwise, extract bullet points or plain content
+  // Otherwise, extract ALL bullet points from the section
   const bullets = sectionText.match(/^\s*[-•*]\s*(.+)$/gm)
   if (bullets && bullets.length > 0) {
     const cleanBullets = bullets
@@ -304,13 +323,14 @@ function extractSENDAreaContent(text: string, sectionName: string): string | nul
     }
   }
 
-  // Plain content fallback
+  // Plain content fallback - capture everything in the section
   const plainContent = sectionText
-    .replace(/^\s*[-•*]\s*/gm, '')
-    .replace(/\n+/g, ' ')
+    .replace(/^\s*[-•*]\s*/gm, '') // Remove bullets
+    .replace(/\n+/g, ' ') // Join lines
+    .replace(/\s+/g, ' ') // Normalize whitespace
     .trim()
 
-  return plainContent.length > 10 ? plainContent.slice(0, 1000) : null
+  return plainContent.length > 10 ? plainContent.slice(0, 2000) : null
 }
 
 const EXTRACTION_PATTERNS: Record<keyof DocumentExtraction, RegExp[]> = {
