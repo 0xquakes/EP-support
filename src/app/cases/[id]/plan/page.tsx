@@ -15,8 +15,18 @@ import {
 } from '@/lib/strategies'
 import { Measure, getAllMeasures } from '@/lib/measures'
 
+interface IntakeData {
+  symptoms?: string[]
+  inference?: {
+    suggestedPathway: string
+    recommendedStrategies?: string[]
+    topHypotheses?: Array<{ id: string; confidence: number }>
+  }
+}
+
 interface CaseData {
   pathway: string
+  intake?: IntakeData
   safetyTriage?: { outcome: string } | null
   hypotheses?: { id: string; hypothesisId: string }[]
   plan?: { actions: PlanAction[] } | null
@@ -36,6 +46,7 @@ export default function PlanPage() {
   const [measures, setMeasures] = useState<Measure[]>([])
   const [actions, setActions] = useState<PlanAction[]>([])
   const [decisionRules, setDecisionRules] = useState<DecisionRule[]>([])
+  const [recommendedStrategies, setRecommendedStrategies] = useState<Strategy[]>([])
   const [error, setError] = useState('')
   const [viewMode, setViewMode] = useState<ViewMode>('browse')
 
@@ -50,16 +61,52 @@ export default function PlanPage() {
         setStrategies(strategiesData)
         setMeasures(measuresData)
 
-        // Load existing actions
-        if (caseJson.plan?.actions && Array.isArray(caseJson.plan.actions)) {
-          setActions(caseJson.plan.actions)
-          if (caseJson.plan.actions.length > 0) {
-            setViewMode('edit')
+        const hypothesisIds = caseJson.hypotheses?.map((h: { hypothesisId: string }) => h.hypothesisId) || []
+
+        // Compute recommended strategies based on hypotheses
+        const scored = strategiesData.map((s: Strategy) => {
+          let score = 0
+          // Score based on hypothesis match
+          for (const hId of hypothesisIds) {
+            if (s.hypotheses.includes(hId)) score += 10
           }
+          // Score based on pathway match
+          if (s.pathways.includes(caseJson.pathway)) score += 5
+          // Lower effort strategies get a small boost
+          if (s.effort === 'LOW') score += 2
+          else if (s.effort === 'MEDIUM') score += 1
+          // Boost from intake if available
+          if (caseJson.intake?.inference?.recommendedStrategies?.includes(s.id)) score += 8
+          return { strategy: s, score }
+        })
+        .filter((x: { strategy: Strategy; score: number }) => x.score > 5)
+        .sort((a: { score: number }, b: { score: number }) => b.score - a.score)
+        .slice(0, 6)
+        .map((x: { strategy: Strategy }) => x.strategy)
+
+        setRecommendedStrategies(scored)
+
+        // Load existing actions or auto-populate with top 3 recommendations
+        if (caseJson.plan?.actions && Array.isArray(caseJson.plan.actions) && caseJson.plan.actions.length > 0) {
+          setActions(caseJson.plan.actions)
+          setViewMode('edit')
+        } else if (scored.length > 0) {
+          // Auto-select top 3 recommended strategies
+          const autoActions: PlanAction[] = scored.slice(0, 3).map((s: Strategy) => ({
+            strategyId: s.id,
+            strategyName: s.name,
+            who: 'Class teacher', // sensible default
+            when: 'During lessons',
+            frequency: 'Daily',
+            dose: '2-3 times per day',
+            script: s.scriptTemplates[0] || '',
+            linkedMeasureIds: s.suggestedMeasures?.slice(0, 2) || [],
+          }))
+          setActions(autoActions)
+          setViewMode('edit')
         }
 
         // Get decision rules for this pathway
-        const hypothesisIds = caseJson.hypotheses?.map((h: { hypothesisId: string }) => h.hypothesisId) || []
         const rules = getDecisionRulesForPathway(caseJson.pathway, hypothesisIds)
         setDecisionRules(rules)
       })
@@ -202,11 +249,75 @@ export default function PlanPage() {
         </div>
       )}
 
-      {/* Decision Rules */}
-      {decisionRules.length > 0 && (
+      {/* Recommended Strategies */}
+      {recommendedStrategies.length > 0 && viewMode === 'browse' && (
         <Card>
           <CardHeader>
-            <h3 className="font-semibold">Pathway Recommendations</h3>
+            <div className="flex items-center gap-2">
+              <svg className="w-5 h-5 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <h3 className="font-semibold">Recommended for You</h3>
+            </div>
+            <p className="text-sm text-gray-500">
+              Based on your hypotheses, these strategies are most likely to help. We've pre-selected the top 3.
+            </p>
+          </CardHeader>
+          <CardContent>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {recommendedStrategies.slice(0, 6).map(strategy => {
+                const isSelected = selectedStrategyIds.includes(strategy.id)
+                return (
+                  <div
+                    key={strategy.id}
+                    onClick={() => handleSelectStrategy(strategy)}
+                    className={`p-4 rounded-lg border-2 cursor-pointer transition-colors ${
+                      isSelected
+                        ? 'border-green-500 bg-green-50'
+                        : 'border-gray-200 hover:border-gray-300'
+                    }`}
+                  >
+                    <div className="flex items-start gap-3">
+                      <div className={`
+                        mt-0.5 w-5 h-5 rounded border-2 flex items-center justify-center flex-shrink-0
+                        ${isSelected ? 'bg-green-600 border-green-600' : 'border-gray-300'}
+                      `}>
+                        {isSelected && (
+                          <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                          </svg>
+                        )}
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <h4 className="font-medium text-gray-900 text-sm">{strategy.name}</h4>
+                        <p className="text-xs text-gray-500 mt-1 line-clamp-2">{strategy.description}</p>
+                        <div className="flex items-center gap-2 mt-2">
+                          <Badge variant={strategy.effort === 'LOW' ? 'success' : strategy.effort === 'MEDIUM' ? 'warning' : 'default'}>
+                            {strategy.effort}
+                          </Badge>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+            {actions.length > 0 && (
+              <div className="mt-4 pt-4 border-t border-gray-200">
+                <Button onClick={() => setViewMode('edit')} className="w-full">
+                  Configure Selected Strategies ({actions.length})
+                </Button>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Decision Rules */}
+      {decisionRules.length > 0 && viewMode === 'browse' && (
+        <Card>
+          <CardHeader>
+            <h3 className="font-semibold">Pathway Guidance</h3>
             <p className="text-sm text-gray-500">
               Based on the pathway and hypotheses selected:
             </p>

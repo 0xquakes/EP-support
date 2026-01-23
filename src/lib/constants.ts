@@ -34,3 +34,14 @@ export const WORKFLOW_STEPS = [
   { id: "measures", label: "Measures", path: "measures" },
   { id: "export", label: "Export", path: "export" }
 ] as const;
+
+// Symptom categories for intake
+export const SYMPTOM_CATEGORIES = [
+  { id: "academic", label: "Academic / Learning" },
+  { id: "behavioral", label: "Behavioral" },
+  { id: "emotional", label: "Emotional / Anxiety" },
+  { id: "social", label: "Social" },
+  { id: "sensory", label: "Sensory / Regulation" },
+  { id: "attendance", label: "Attendance" },
+  { id: "executive", label: "Organisation / Executive Function" }
+] as const;

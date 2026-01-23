@@ -5,15 +5,24 @@ import { useRouter, useParams } from 'next/navigation'
 import { Button, Card, CardHeader, CardContent, CardFooter, Textarea } from '@/components/ui'
 import { WorkflowBlocker } from '@/components/WorkflowBlocker'
 import { HYPOTHESES } from '@/lib/constants'
+import { computeInference, type InferenceResult } from '@/lib/inference'
 
 interface SelectedHypothesis {
   hypothesisId: string
   rationale: string
+  confidence?: number
+  evidence?: string[]
+}
+
+interface IntakeData {
+  symptoms?: string[]
+  inference?: InferenceResult
 }
 
 interface CaseData {
+  intake?: IntakeData
   safetyTriage?: { outcome: string } | null
-  consultation?: { id: string } | null
+  consultation?: { id: string; pathwaySpecific?: Record<string, unknown> } | null
   hypotheses?: { hypothesisId: string; rationale: string }[]
 }
 
@@ -26,26 +35,96 @@ export default function HypothesesPage() {
   const [saving, setSaving] = useState(false)
   const [caseData, setCaseData] = useState<CaseData | null>(null)
   const [selected, setSelected] = useState<SelectedHypothesis[]>([])
+  const [rankedHypotheses, setRankedHypotheses] = useState<Array<{
+    id: string
+    label: string
+    confidence: number
+    evidence: string[]
+    recommended: boolean
+  }>>([])
   const [error, setError] = useState('')
+  const [showAll, setShowAll] = useState(false)
 
   useEffect(() => {
-    fetch(`/api/cases/${caseId}`)
-      .then(res => res.json())
-      .then(data => {
+    const loadData = async () => {
+      try {
+        const res = await fetch(`/api/cases/${caseId}`)
+        const data = await res.json()
         setCaseData(data)
-        if (data.hypotheses && data.hypotheses.length > 0) {
-          setSelected(data.hypotheses.map((h: { hypothesisId: string; rationale: string }) => ({
-            hypothesisId: h.hypothesisId,
-            rationale: h.rationale,
-          })))
+
+        // Compute or load inference
+        let inference: InferenceResult | null = null
+
+        if (data.intake?.inference) {
+          inference = data.intake.inference
+        } else if (data.intake?.symptoms?.length) {
+          // Recompute inference from symptoms
+          inference = computeInference(data.intake.symptoms)
         }
-      })
-      .catch(console.error)
-      .finally(() => setLoading(false))
+
+        // Build ranked hypotheses list
+        const ranked = HYPOTHESES.map(h => {
+          const score = inference?.hypothesisScores?.[h.id] || 0
+          const topH = inference?.topHypotheses?.find(t => t.id === h.id)
+          return {
+            id: h.id,
+            label: h.label,
+            confidence: score,
+            evidence: topH?.evidence || [],
+            recommended: score >= 30
+          }
+        }).sort((a, b) => b.confidence - a.confidence)
+
+        setRankedHypotheses(ranked)
+
+        // Load existing selections or pre-select top 2
+        if (data.hypotheses && data.hypotheses.length > 0) {
+          setSelected(data.hypotheses.map((h: { hypothesisId: string; rationale: string }) => {
+            const ranked_h = ranked.find(r => r.id === h.hypothesisId)
+            return {
+              hypothesisId: h.hypothesisId,
+              rationale: h.rationale,
+              confidence: ranked_h?.confidence,
+              evidence: ranked_h?.evidence
+            }
+          }))
+        } else {
+          // Pre-select top 2 recommended hypotheses
+          const preSelected = ranked
+            .filter(h => h.recommended)
+            .slice(0, 2)
+            .map(h => ({
+              hypothesisId: h.id,
+              rationale: generateRationale(h.evidence),
+              confidence: h.confidence,
+              evidence: h.evidence
+            }))
+
+          if (preSelected.length > 0) {
+            setSelected(preSelected)
+          }
+        }
+      } catch (error) {
+        console.error('Failed to load:', error)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    loadData()
   }, [caseId])
+
+  // Generate rationale from evidence
+  const generateRationale = (evidence: string[]): string => {
+    if (evidence.length === 0) return ''
+    if (evidence.length === 1) return `Evidence suggests this based on: ${evidence[0].toLowerCase()}.`
+    return `Evidence suggests this based on: ${evidence.slice(0, -1).map(e => e.toLowerCase()).join(', ')}, and ${evidence[evidence.length - 1].toLowerCase()}.`
+  }
 
   const toggleHypothesis = (hypothesisId: string) => {
     setError('')
+    const hypothesis = rankedHypotheses.find(h => h.id === hypothesisId)
+
     setSelected(prev => {
       const exists = prev.find(h => h.hypothesisId === hypothesisId)
       if (exists) {
@@ -55,7 +134,12 @@ export default function HypothesesPage() {
           setError('Maximum 2 hypotheses allowed. Remove one to add another.')
           return prev
         }
-        return [...prev, { hypothesisId, rationale: '' }]
+        return [...prev, {
+          hypothesisId,
+          rationale: hypothesis ? generateRationale(hypothesis.evidence) : '',
+          confidence: hypothesis?.confidence,
+          evidence: hypothesis?.evidence
+        }]
       }
     })
   }
@@ -82,7 +166,12 @@ export default function HypothesesPage() {
       const res = await fetch(`/api/cases/${caseId}/hypotheses`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ hypotheses: selected }),
+        body: JSON.stringify({
+          hypotheses: selected.map(h => ({
+            hypothesisId: h.hypothesisId,
+            rationale: h.rationale
+          }))
+        }),
       })
 
       if (!res.ok) throw new Error('Failed to save hypotheses')
@@ -97,7 +186,7 @@ export default function HypothesesPage() {
   }
 
   if (loading) {
-    return <div className="text-center py-12 text-gray-500">Loading...</div>
+    return <div className="text-center py-12 text-gray-500">Analyzing patterns...</div>
   }
 
   // Check progression - need consultation first
@@ -123,12 +212,18 @@ export default function HypothesesPage() {
     )
   }
 
+  const recommendedHypotheses = rankedHypotheses.filter(h => h.recommended)
+  const otherHypotheses = rankedHypotheses.filter(h => !h.recommended)
+  const hasRecommendations = recommendedHypotheses.length > 0
+
   return (
     <div className="space-y-6">
       <div className="mb-6">
-        <h2 className="text-xl font-semibold text-gray-900">Select Hypotheses</h2>
+        <h2 className="text-xl font-semibold text-gray-900">Working Hypotheses</h2>
         <p className="text-gray-600 mt-1">
-          Based on your consultation, select up to 2 working hypotheses that best explain the presenting difficulties.
+          {hasRecommendations
+            ? 'Based on your intake and consultation, these patterns are most likely. Review and confirm.'
+            : 'Select up to 2 working hypotheses that best explain the presenting difficulties.'}
         </p>
       </div>
 
@@ -138,68 +233,75 @@ export default function HypothesesPage() {
         </div>
       )}
 
-      <Card>
-        <CardHeader>
-          <h3 className="font-semibold">Available Hypotheses</h3>
-          <p className="text-sm text-gray-500">
-            Select hypotheses that align with the evidence gathered. Maximum 2 allowed.
-          </p>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          {HYPOTHESES.map((hypothesis) => {
-            const isSelected = selected.some(h => h.hypothesisId === hypothesis.id)
-            return (
-              <div
-                key={hypothesis.id}
-                className={`p-4 rounded-lg border-2 transition-colors cursor-pointer ${
-                  isSelected
-                    ? 'border-indigo-500 bg-indigo-50'
-                    : 'border-gray-200 hover:border-gray-300'
-                }`}
-                onClick={() => toggleHypothesis(hypothesis.id)}
-              >
-                <div className="flex items-start gap-3">
-                  <div className={`
-                    mt-0.5 w-5 h-5 rounded border-2 flex items-center justify-center flex-shrink-0
-                    ${isSelected ? 'bg-indigo-600 border-indigo-600' : 'border-gray-300'}
-                  `}>
-                    {isSelected && (
-                      <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
-                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                      </svg>
-                    )}
-                  </div>
-                  <div>
-                    <span className="font-medium text-gray-900">{hypothesis.label}</span>
-                  </div>
-                </div>
-              </div>
-            )
-          })}
-        </CardContent>
-      </Card>
-
-      {selected.length > 0 && (
+      {/* Recommended hypotheses */}
+      {hasRecommendations && (
         <Card>
           <CardHeader>
-            <h3 className="font-semibold">Provide Rationale</h3>
+            <div className="flex items-center gap-2">
+              <svg className="w-5 h-5 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <h3 className="font-semibold">Recommended for You</h3>
+            </div>
             <p className="text-sm text-gray-500">
-              For each selected hypothesis, explain briefly why you think it applies to this pupil.
+              These hypotheses have the strongest evidence from your intake and consultation.
             </p>
           </CardHeader>
-          <CardContent className="space-y-6">
-            {selected.map((sel) => {
-              const hypothesis = HYPOTHESES.find(h => h.id === sel.hypothesisId)
+          <CardContent className="space-y-3">
+            {recommendedHypotheses.map((hypothesis) => {
+              const isSelected = selected.some(h => h.hypothesisId === hypothesis.id)
               return (
-                <div key={sel.hypothesisId}>
-                  <Textarea
-                    id={`rationale-${sel.hypothesisId}`}
-                    label={hypothesis?.label || sel.hypothesisId}
-                    placeholder="What evidence from the consultation supports this hypothesis?"
-                    value={sel.rationale}
-                    onChange={(e) => updateRationale(sel.hypothesisId, e.target.value)}
-                    required
-                  />
+                <div
+                  key={hypothesis.id}
+                  className={`p-4 rounded-lg border-2 transition-colors cursor-pointer ${
+                    isSelected
+                      ? 'border-green-500 bg-green-50'
+                      : 'border-gray-200 hover:border-gray-300'
+                  }`}
+                  onClick={() => toggleHypothesis(hypothesis.id)}
+                >
+                  <div className="flex items-start gap-3">
+                    <div className={`
+                      mt-0.5 w-5 h-5 rounded border-2 flex items-center justify-center flex-shrink-0
+                      ${isSelected ? 'bg-green-600 border-green-600' : 'border-gray-300'}
+                    `}>
+                      {isSelected && (
+                        <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                      )}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="font-medium text-gray-900">{hypothesis.label}</span>
+                        <span className={`
+                          px-2 py-0.5 rounded text-xs font-medium flex-shrink-0
+                          ${hypothesis.confidence >= 60 ? 'bg-green-100 text-green-800' :
+                            hypothesis.confidence >= 40 ? 'bg-yellow-100 text-yellow-800' :
+                            'bg-gray-100 text-gray-700'}
+                        `}>
+                          {hypothesis.confidence}% match
+                        </span>
+                      </div>
+                      {/* Confidence bar */}
+                      <div className="h-1.5 bg-gray-200 rounded-full mt-2 overflow-hidden">
+                        <div
+                          className={`h-full rounded-full ${
+                            hypothesis.confidence >= 60 ? 'bg-green-500' :
+                            hypothesis.confidence >= 40 ? 'bg-yellow-500' : 'bg-gray-400'
+                          }`}
+                          style={{ width: `${hypothesis.confidence}%` }}
+                        />
+                      </div>
+                      {/* Evidence */}
+                      {hypothesis.evidence.length > 0 && (
+                        <p className="text-xs text-gray-500 mt-2">
+                          Based on: {hypothesis.evidence.slice(0, 3).join(', ')}
+                          {hypothesis.evidence.length > 3 && ` +${hypothesis.evidence.length - 3} more`}
+                        </p>
+                      )}
+                    </div>
+                  </div>
                 </div>
               )
             })}
@@ -207,6 +309,125 @@ export default function HypothesesPage() {
         </Card>
       )}
 
+      {/* Other hypotheses (collapsed by default if there are recommendations) */}
+      {otherHypotheses.length > 0 && (
+        <Card>
+          <CardHeader>
+            <button
+              type="button"
+              onClick={() => setShowAll(!showAll)}
+              className="w-full flex items-center justify-between"
+            >
+              <div>
+                <h3 className="font-semibold text-left">Other Hypotheses</h3>
+                <p className="text-sm text-gray-500 text-left">
+                  {hasRecommendations
+                    ? 'Less likely based on the evidence, but available if needed.'
+                    : 'Select hypotheses that align with the evidence gathered.'}
+                </p>
+              </div>
+              {hasRecommendations && (
+                <svg
+                  className={`w-5 h-5 text-gray-500 transition-transform ${showAll ? 'rotate-180' : ''}`}
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+              )}
+            </button>
+          </CardHeader>
+          {(!hasRecommendations || showAll) && (
+            <CardContent className="space-y-3">
+              {otherHypotheses.map((hypothesis) => {
+                const isSelected = selected.some(h => h.hypothesisId === hypothesis.id)
+                return (
+                  <div
+                    key={hypothesis.id}
+                    className={`p-4 rounded-lg border-2 transition-colors cursor-pointer ${
+                      isSelected
+                        ? 'border-indigo-500 bg-indigo-50'
+                        : 'border-gray-200 hover:border-gray-300'
+                    }`}
+                    onClick={() => toggleHypothesis(hypothesis.id)}
+                  >
+                    <div className="flex items-start gap-3">
+                      <div className={`
+                        mt-0.5 w-5 h-5 rounded border-2 flex items-center justify-center flex-shrink-0
+                        ${isSelected ? 'bg-indigo-600 border-indigo-600' : 'border-gray-300'}
+                      `}>
+                        {isSelected && (
+                          <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                          </svg>
+                        )}
+                      </div>
+                      <div className="flex-1">
+                        <div className="flex items-center justify-between gap-3">
+                          <span className="font-medium text-gray-900">{hypothesis.label}</span>
+                          {hypothesis.confidence > 0 && (
+                            <span className="px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-600">
+                              {hypothesis.confidence}% match
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )
+              })}
+            </CardContent>
+          )}
+        </Card>
+      )}
+
+      {/* Rationale section */}
+      {selected.length > 0 && (
+        <Card>
+          <CardHeader>
+            <h3 className="font-semibold">Evidence & Rationale</h3>
+            <p className="text-sm text-gray-500">
+              Review and edit the rationale for each hypothesis. This will appear in your exports.
+            </p>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            {selected.map((sel) => {
+              const hypothesis = HYPOTHESES.find(h => h.id === sel.hypothesisId)
+              return (
+                <div key={sel.hypothesisId}>
+                  <div className="flex items-center justify-between mb-2">
+                    <label className="block text-sm font-medium text-gray-700">
+                      {hypothesis?.label || sel.hypothesisId}
+                    </label>
+                    {sel.confidence !== undefined && (
+                      <span className="text-xs text-gray-500">{sel.confidence}% confidence</span>
+                    )}
+                  </div>
+                  <Textarea
+                    id={`rationale-${sel.hypothesisId}`}
+                    placeholder="What evidence from the consultation supports this hypothesis?"
+                    value={sel.rationale}
+                    onChange={(e) => updateRationale(sel.hypothesisId, e.target.value)}
+                    required
+                    rows={3}
+                  />
+                  {sel.rationale && sel.evidence && sel.evidence.length > 0 && sel.rationale === generateRationale(sel.evidence) && (
+                    <p className="text-xs text-blue-600 mt-1 flex items-center gap-1">
+                      <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      </svg>
+                      Auto-generated from evidence. Feel free to edit.
+                    </p>
+                  )}
+                </div>
+              )
+            })}
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Footer */}
       <Card>
         <CardFooter>
           <div className="w-full">
@@ -220,7 +441,7 @@ export default function HypothesesPage() {
                 Back
               </Button>
               <Button onClick={handleSave} disabled={saving || selected.length === 0} className="flex-1">
-                {saving ? 'Saving...' : 'Save & Continue to Plan'}
+                {saving ? 'Saving...' : 'Confirm & Continue to Plan'}
               </Button>
             </div>
           </div>

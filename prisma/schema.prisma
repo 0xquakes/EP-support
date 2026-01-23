@@ -85,6 +85,7 @@ model Case {
   keyAdults     String?    // Text field for key adults involved
   pathway       Pathway
   status        CaseStatus @default(IN_PROGRESS)
+  intake        Json?      // Symptom selections and inference results from intake
   createdById   String?
   createdBy     User?      @relation(fields: [createdById], references: [id])
   createdAt     DateTime   @default(now())

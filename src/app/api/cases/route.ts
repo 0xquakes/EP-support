@@ -32,7 +32,7 @@ export async function POST(request: NextRequest) {
   try {
     const session = await auth()
     const body = await request.json()
-    const { pupilInitials, yearGroup, pathway, schoolName } = body
+    const { pupilInitials, yearGroup, pathway, schoolName, intake } = body
 
     if (!pupilInitials || !yearGroup || !pathway || !schoolName) {
       return NextResponse.json(
@@ -60,6 +60,7 @@ export async function POST(request: NextRequest) {
         pathway,
         schoolId: school.id,
         status: 'IN_PROGRESS',
+        intake: intake || null, // Store intake data if provided
         createdById: session?.user?.id,
       },
       include: {
@@ -71,7 +72,14 @@ export async function POST(request: NextRequest) {
       caseId: newCase.id,
       userId: session?.user?.id,
       action: 'CREATE_CASE',
-      details: { pupilInitials, yearGroup, pathway, schoolName },
+      details: {
+        pupilInitials,
+        yearGroup,
+        pathway,
+        schoolName,
+        hasIntake: !!intake,
+        symptomCount: intake?.symptoms?.length || 0,
+      },
     })
 
     return NextResponse.json(newCase, { status: 201 })

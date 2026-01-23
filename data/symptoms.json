@@ -1,0 +1,541 @@
+{
+  "version": 1,
+  "description": "Observable behaviors mapped to hypotheses and pathways for inference",
+  "categories": [
+    {
+      "id": "academic",
+      "label": "Academic / Learning",
+      "symptoms": [
+        {
+          "id": "SYM_REFUSES_WRITING",
+          "label": "Refuses to start writing tasks",
+          "weights": {
+            "DEMAND_EXCEEDS_SKILL": 0.7,
+            "EXEC_FUNCTION_INITIATION": 0.5,
+            "INSTRUCTIONAL_MISMATCH": 0.3
+          },
+          "pathwayBoost": { "ACADEMIC_DELAY": 0.3, "UNSAFE_ENGAGEMENT": 0.2 }
+        },
+        {
+          "id": "SYM_GUESSES_WORDS",
+          "label": "Guesses words from first letter when reading",
+          "weights": {
+            "DEMAND_EXCEEDS_SKILL": 0.8,
+            "INSTRUCTIONAL_MISMATCH": 0.4
+          },
+          "pathwayBoost": { "ACADEMIC_DELAY": 0.6 }
+        },
+        {
+          "id": "SYM_LOSES_PLACE",
+          "label": "Loses place when reading or copying",
+          "weights": {
+            "DEMAND_EXCEEDS_SKILL": 0.5,
+            "EXEC_FUNCTION_INITIATION": 0.6,
+            "INSTRUCTIONAL_MISMATCH": 0.4
+          },
+          "pathwayBoost": { "ACADEMIC_DELAY": 0.4 }
+        },
+        {
+          "id": "SYM_REVERSES_LETTERS",
+          "label": "Reverses letters or numbers (beyond age-appropriate)",
+          "weights": {
+            "DEMAND_EXCEEDS_SKILL": 0.7,
+            "INSTRUCTIONAL_MISMATCH": 0.3
+          },
+          "pathwayBoost": { "ACADEMIC_DELAY": 0.5 }
+        },
+        {
+          "id": "SYM_CANT_START",
+          "label": "Stares at blank page, can't get started",
+          "weights": {
+            "EXEC_FUNCTION_INITIATION": 0.8,
+            "DEMAND_EXCEEDS_SKILL": 0.4,
+            "THREAT_AVOIDANCE": 0.3
+          },
+          "pathwayBoost": { "ACADEMIC_DELAY": 0.3, "UNSAFE_ENGAGEMENT": 0.2 }
+        },
+        {
+          "id": "SYM_FORGETS_INSTRUCTIONS",
+          "label": "Forgets instructions immediately after being told",
+          "weights": {
+            "INSTRUCTIONAL_MISMATCH": 0.7,
+            "EXEC_FUNCTION_INITIATION": 0.5,
+            "DEMAND_EXCEEDS_SKILL": 0.3
+          },
+          "pathwayBoost": { "ACADEMIC_DELAY": 0.4 }
+        },
+        {
+          "id": "SYM_SLOW_PROCESSING",
+          "label": "Needs much longer than peers to process questions",
+          "weights": {
+            "INSTRUCTIONAL_MISMATCH": 0.6,
+            "DEMAND_EXCEEDS_SKILL": 0.5
+          },
+          "pathwayBoost": { "ACADEMIC_DELAY": 0.5 }
+        },
+        {
+          "id": "SYM_AVOIDS_READING_ALOUD",
+          "label": "Avoids reading aloud or being called on",
+          "weights": {
+            "THREAT_AVOIDANCE": 0.6,
+            "DEMAND_EXCEEDS_SKILL": 0.5
+          },
+          "pathwayBoost": { "ACADEMIC_DELAY": 0.4, "EBSA_ASD_MISMATCH": 0.2 }
+        }
+      ]
+    },
+    {
+      "id": "behavioral",
+      "label": "Behavioral",
+      "symptoms": [
+        {
+          "id": "SYM_VERBAL_OUTBURST",
+          "label": "Verbal outbursts (shouting, swearing)",
+          "weights": {
+            "THREAT_AVOIDANCE": 0.5,
+            "DEMAND_EXCEEDS_SKILL": 0.4,
+            "STRESS_CONTEXT": 0.5
+          },
+          "pathwayBoost": { "UNSAFE_ENGAGEMENT": 0.7 }
+        },
+        {
+          "id": "SYM_LEAVES_ROOM",
+          "label": "Leaves classroom without permission",
+          "weights": {
+            "THREAT_AVOIDANCE": 0.7,
+            "DEMAND_EXCEEDS_SKILL": 0.4,
+            "SENSORY_OVERLOAD": 0.3
+          },
+          "pathwayBoost": { "UNSAFE_ENGAGEMENT": 0.6 }
+        },
+        {
+          "id": "SYM_THROWS_OBJECTS",
+          "label": "Throws objects when frustrated",
+          "weights": {
+            "THREAT_AVOIDANCE": 0.5,
+            "STRESS_CONTEXT": 0.6,
+            "EXEC_FUNCTION_INITIATION": 0.3
+          },
+          "pathwayBoost": { "UNSAFE_ENGAGEMENT": 0.8 }
+        },
+        {
+          "id": "SYM_REFUSES_INSTRUCTIONS",
+          "label": "Flat refuses adult instructions",
+          "weights": {
+            "THREAT_AVOIDANCE": 0.6,
+            "DEMAND_EXCEEDS_SKILL": 0.4,
+            "STRESS_CONTEXT": 0.4
+          },
+          "pathwayBoost": { "UNSAFE_ENGAGEMENT": 0.5 }
+        },
+        {
+          "id": "SYM_DESTROYS_WORK",
+          "label": "Rips up or destroys own work",
+          "weights": {
+            "THREAT_AVOIDANCE": 0.6,
+            "DEMAND_EXCEEDS_SKILL": 0.5,
+            "STRESS_CONTEXT": 0.4
+          },
+          "pathwayBoost": { "UNSAFE_ENGAGEMENT": 0.6 }
+        },
+        {
+          "id": "SYM_PHYSICAL_AGGRESSION",
+          "label": "Physical aggression towards peers or adults",
+          "weights": {
+            "THREAT_AVOIDANCE": 0.5,
+            "SOCIAL_MISMATCH": 0.4,
+            "STRESS_CONTEXT": 0.6
+          },
+          "pathwayBoost": { "UNSAFE_ENGAGEMENT": 0.9 }
+        },
+        {
+          "id": "SYM_HIDES_UNDER_TABLE",
+          "label": "Hides under table or in corner",
+          "weights": {
+            "THREAT_AVOIDANCE": 0.8,
+            "SENSORY_OVERLOAD": 0.5,
+            "STRESS_CONTEXT": 0.4
+          },
+          "pathwayBoost": { "UNSAFE_ENGAGEMENT": 0.4, "EBSA_ASD_MISMATCH": 0.3 }
+        },
+        {
+          "id": "SYM_WANDERS_ROOM",
+          "label": "Wanders around the room during lessons",
+          "weights": {
+            "EXEC_FUNCTION_INITIATION": 0.5,
+            "SENSORY_OVERLOAD": 0.3,
+            "DEMAND_EXCEEDS_SKILL": 0.3
+          },
+          "pathwayBoost": { "UNSAFE_ENGAGEMENT": 0.4 }
+        }
+      ]
+    },
+    {
+      "id": "emotional",
+      "label": "Emotional / Anxiety",
+      "symptoms": [
+        {
+          "id": "SYM_CRIES_EASILY",
+          "label": "Cries easily or frequently",
+          "weights": {
+            "THREAT_AVOIDANCE": 0.6,
+            "STRESS_CONTEXT": 0.7,
+            "DEMAND_EXCEEDS_SKILL": 0.3
+          },
+          "pathwayBoost": { "EBSA_ASD_MISMATCH": 0.4, "UNSAFE_ENGAGEMENT": 0.3 }
+        },
+        {
+          "id": "SYM_SHUTS_DOWN",
+          "label": "Shuts down / goes silent when asked to work",
+          "weights": {
+            "THREAT_AVOIDANCE": 0.7,
+            "DEMAND_EXCEEDS_SKILL": 0.5,
+            "EXEC_FUNCTION_INITIATION": 0.4
+          },
+          "pathwayBoost": { "UNSAFE_ENGAGEMENT": 0.4, "EBSA_ASD_MISMATCH": 0.3 }
+        },
+        {
+          "id": "SYM_ANXIOUS_APPEARANCE",
+          "label": "Appears anxious (fidgeting, nail biting, worried expression)",
+          "weights": {
+            "THREAT_AVOIDANCE": 0.8,
+            "STRESS_CONTEXT": 0.6
+          },
+          "pathwayBoost": { "EBSA_ASD_MISMATCH": 0.5 }
+        },
+        {
+          "id": "SYM_AVOIDS_EYE_CONTACT",
+          "label": "Avoids eye contact",
+          "weights": {
+            "SOCIAL_MISMATCH": 0.5,
+            "THREAT_AVOIDANCE": 0.4,
+            "SENSORY_OVERLOAD": 0.3
+          },
+          "pathwayBoost": { "EBSA_ASD_MISMATCH": 0.3 }
+        },
+        {
+          "id": "SYM_SAYS_CANT",
+          "label": "Says 'I can't do it' before trying",
+          "weights": {
+            "DEMAND_EXCEEDS_SKILL": 0.6,
+            "THREAT_AVOIDANCE": 0.5,
+            "EXEC_FUNCTION_INITIATION": 0.3
+          },
+          "pathwayBoost": { "ACADEMIC_DELAY": 0.3, "UNSAFE_ENGAGEMENT": 0.2 }
+        },
+        {
+          "id": "SYM_PERFECTIONISM",
+          "label": "Won't attempt tasks unless certain of success",
+          "weights": {
+            "THREAT_AVOIDANCE": 0.8,
+            "EXEC_FUNCTION_INITIATION": 0.4
+          },
+          "pathwayBoost": { "EBSA_ASD_MISMATCH": 0.4 }
+        },
+        {
+          "id": "SYM_PHYSICAL_COMPLAINTS",
+          "label": "Frequent physical complaints (tummy ache, headache)",
+          "weights": {
+            "THREAT_AVOIDANCE": 0.7,
+            "STRESS_CONTEXT": 0.6
+          },
+          "pathwayBoost": { "EBSA_ASD_MISMATCH": 0.6 }
+        },
+        {
+          "id": "SYM_MOOD_SWINGS",
+          "label": "Rapid mood changes within lessons",
+          "weights": {
+            "STRESS_CONTEXT": 0.7,
+            "SENSORY_OVERLOAD": 0.3,
+            "THREAT_AVOIDANCE": 0.3
+          },
+          "pathwayBoost": { "UNSAFE_ENGAGEMENT": 0.4 }
+        }
+      ]
+    },
+    {
+      "id": "social",
+      "label": "Social",
+      "symptoms": [
+        {
+          "id": "SYM_ISOLATED_BREAK",
+          "label": "Isolated at break / lunch",
+          "weights": {
+            "SOCIAL_MISMATCH": 0.8,
+            "THREAT_AVOIDANCE": 0.3
+          },
+          "pathwayBoost": { "EBSA_ASD_MISMATCH": 0.5 }
+        },
+        {
+          "id": "SYM_STRUGGLES_GROUP",
+          "label": "Struggles with group work",
+          "weights": {
+            "SOCIAL_MISMATCH": 0.7,
+            "INSTRUCTIONAL_MISMATCH": 0.3,
+            "EXEC_FUNCTION_INITIATION": 0.3
+          },
+          "pathwayBoost": { "EBSA_ASD_MISMATCH": 0.4 }
+        },
+        {
+          "id": "SYM_MISREADS_CUES",
+          "label": "Misreads social cues / doesn't pick up on hints",
+          "weights": {
+            "SOCIAL_MISMATCH": 0.9,
+            "INSTRUCTIONAL_MISMATCH": 0.2
+          },
+          "pathwayBoost": { "EBSA_ASD_MISMATCH": 0.5 }
+        },
+        {
+          "id": "SYM_CONFLICT_PEERS",
+          "label": "Frequent conflicts with peers",
+          "weights": {
+            "SOCIAL_MISMATCH": 0.7,
+            "STRESS_CONTEXT": 0.4
+          },
+          "pathwayBoost": { "UNSAFE_ENGAGEMENT": 0.5, "EBSA_ASD_MISMATCH": 0.3 }
+        },
+        {
+          "id": "SYM_ONE_FRIEND",
+          "label": "Only has one friend / very narrow social circle",
+          "weights": {
+            "SOCIAL_MISMATCH": 0.6,
+            "THREAT_AVOIDANCE": 0.3
+          },
+          "pathwayBoost": { "EBSA_ASD_MISMATCH": 0.4 }
+        },
+        {
+          "id": "SYM_TALKS_AT",
+          "label": "Talks 'at' rather than 'with' others",
+          "weights": {
+            "SOCIAL_MISMATCH": 0.8
+          },
+          "pathwayBoost": { "EBSA_ASD_MISMATCH": 0.4 }
+        },
+        {
+          "id": "SYM_LITERAL_LANGUAGE",
+          "label": "Takes language very literally / misses jokes",
+          "weights": {
+            "SOCIAL_MISMATCH": 0.7,
+            "INSTRUCTIONAL_MISMATCH": 0.4
+          },
+          "pathwayBoost": { "EBSA_ASD_MISMATCH": 0.5 }
+        },
+        {
+          "id": "SYM_PREFERS_ADULTS",
+          "label": "Prefers adult company to peers",
+          "weights": {
+            "SOCIAL_MISMATCH": 0.6,
+            "THREAT_AVOIDANCE": 0.3
+          },
+          "pathwayBoost": { "EBSA_ASD_MISMATCH": 0.4 }
+        }
+      ]
+    },
+    {
+      "id": "sensory",
+      "label": "Sensory / Regulation",
+      "symptoms": [
+        {
+          "id": "SYM_COVERS_EARS",
+          "label": "Covers ears in noisy environments",
+          "weights": {
+            "SENSORY_OVERLOAD": 0.9
+          },
+          "pathwayBoost": { "EBSA_ASD_MISMATCH": 0.5 }
+        },
+        {
+          "id": "SYM_AVOIDS_CROWDED",
+          "label": "Avoids crowded spaces (assembly, dining hall, corridors)",
+          "weights": {
+            "SENSORY_OVERLOAD": 0.8,
+            "THREAT_AVOIDANCE": 0.4
+          },
+          "pathwayBoost": { "EBSA_ASD_MISMATCH": 0.6 }
+        },
+        {
+          "id": "SYM_FIDGETS_CONSTANTLY",
+          "label": "Fidgets constantly / can't sit still",
+          "weights": {
+            "SENSORY_OVERLOAD": 0.5,
+            "EXEC_FUNCTION_INITIATION": 0.5
+          },
+          "pathwayBoost": { "UNSAFE_ENGAGEMENT": 0.3 }
+        },
+        {
+          "id": "SYM_UNIFORM_ISSUES",
+          "label": "Distressed by uniform / clothing textures",
+          "weights": {
+            "SENSORY_OVERLOAD": 0.9
+          },
+          "pathwayBoost": { "EBSA_ASD_MISMATCH": 0.5 }
+        },
+        {
+          "id": "SYM_FOOD_ISSUES",
+          "label": "Very restricted diet / won't eat school food",
+          "weights": {
+            "SENSORY_OVERLOAD": 0.7
+          },
+          "pathwayBoost": { "EBSA_ASD_MISMATCH": 0.3 }
+        },
+        {
+          "id": "SYM_TRANSITION_DISTRESS",
+          "label": "Highly distressed by transitions",
+          "weights": {
+            "SENSORY_OVERLOAD": 0.6,
+            "EXEC_FUNCTION_INITIATION": 0.5,
+            "THREAT_AVOIDANCE": 0.4
+          },
+          "pathwayBoost": { "EBSA_ASD_MISMATCH": 0.5, "UNSAFE_ENGAGEMENT": 0.3 }
+        },
+        {
+          "id": "SYM_SEEKS_MOVEMENT",
+          "label": "Constantly seeks movement (rocking, spinning, jumping)",
+          "weights": {
+            "SENSORY_OVERLOAD": 0.7,
+            "EXEC_FUNCTION_INITIATION": 0.3
+          },
+          "pathwayBoost": { "EBSA_ASD_MISMATCH": 0.4 }
+        },
+        {
+          "id": "SYM_LIGHT_SENSITIVE",
+          "label": "Bothered by bright lights / fluorescent lighting",
+          "weights": {
+            "SENSORY_OVERLOAD": 0.8
+          },
+          "pathwayBoost": { "EBSA_ASD_MISMATCH": 0.4 }
+        }
+      ]
+    },
+    {
+      "id": "attendance",
+      "label": "Attendance",
+      "symptoms": [
+        {
+          "id": "SYM_REFUSES_SCHOOL",
+          "label": "Refuses to come to school entirely",
+          "weights": {
+            "THREAT_AVOIDANCE": 0.9,
+            "STRESS_CONTEXT": 0.6
+          },
+          "pathwayBoost": { "EBSA_ASD_MISMATCH": 0.9 }
+        },
+        {
+          "id": "SYM_LATE_ARRIVALS",
+          "label": "Frequently arrives late",
+          "weights": {
+            "THREAT_AVOIDANCE": 0.6,
+            "STRESS_CONTEXT": 0.4
+          },
+          "pathwayBoost": { "EBSA_ASD_MISMATCH": 0.5 }
+        },
+        {
+          "id": "SYM_PARTIAL_DAYS",
+          "label": "Only attends for part of the day",
+          "weights": {
+            "THREAT_AVOIDANCE": 0.7,
+            "SENSORY_OVERLOAD": 0.4,
+            "STRESS_CONTEXT": 0.5
+          },
+          "pathwayBoost": { "EBSA_ASD_MISMATCH": 0.7 }
+        },
+        {
+          "id": "SYM_BETTER_CERTAIN_DAYS",
+          "label": "Better attendance on certain days (e.g., not Mondays)",
+          "weights": {
+            "THREAT_AVOIDANCE": 0.7,
+            "STRESS_CONTEXT": 0.5
+          },
+          "pathwayBoost": { "EBSA_ASD_MISMATCH": 0.6 }
+        },
+        {
+          "id": "SYM_MORNING_DISTRESS",
+          "label": "Distressed every morning before school",
+          "weights": {
+            "THREAT_AVOIDANCE": 0.8,
+            "STRESS_CONTEXT": 0.6
+          },
+          "pathwayBoost": { "EBSA_ASD_MISMATCH": 0.8 }
+        },
+        {
+          "id": "SYM_ASKS_TO_GO_HOME",
+          "label": "Frequently asks to go home during school day",
+          "weights": {
+            "THREAT_AVOIDANCE": 0.7,
+            "STRESS_CONTEXT": 0.5,
+            "SENSORY_OVERLOAD": 0.3
+          },
+          "pathwayBoost": { "EBSA_ASD_MISMATCH": 0.6 }
+        },
+        {
+          "id": "SYM_FINE_HOLIDAYS",
+          "label": "Much better during holidays / no issues at home",
+          "weights": {
+            "THREAT_AVOIDANCE": 0.6,
+            "DEMAND_EXCEEDS_SKILL": 0.4,
+            "SENSORY_OVERLOAD": 0.4
+          },
+          "pathwayBoost": { "EBSA_ASD_MISMATCH": 0.7 }
+        }
+      ]
+    },
+    {
+      "id": "executive",
+      "label": "Organisation / Executive Function",
+      "symptoms": [
+        {
+          "id": "SYM_LOSES_BELONGINGS",
+          "label": "Frequently loses belongings",
+          "weights": {
+            "EXEC_FUNCTION_INITIATION": 0.8
+          },
+          "pathwayBoost": { "ACADEMIC_DELAY": 0.3 }
+        },
+        {
+          "id": "SYM_CANT_PLAN",
+          "label": "Can't break tasks into steps independently",
+          "weights": {
+            "EXEC_FUNCTION_INITIATION": 0.9,
+            "DEMAND_EXCEEDS_SKILL": 0.4
+          },
+          "pathwayBoost": { "ACADEMIC_DELAY": 0.4 }
+        },
+        {
+          "id": "SYM_DISTRACTED",
+          "label": "Very easily distracted",
+          "weights": {
+            "EXEC_FUNCTION_INITIATION": 0.7,
+            "SENSORY_OVERLOAD": 0.3
+          },
+          "pathwayBoost": { "ACADEMIC_DELAY": 0.3, "UNSAFE_ENGAGEMENT": 0.2 }
+        },
+        {
+          "id": "SYM_TIME_BLIND",
+          "label": "No sense of time passing",
+          "weights": {
+            "EXEC_FUNCTION_INITIATION": 0.8
+          },
+          "pathwayBoost": { "ACADEMIC_DELAY": 0.3 }
+        },
+        {
+          "id": "SYM_UNFINISHED_WORK",
+          "label": "Rarely finishes work",
+          "weights": {
+            "EXEC_FUNCTION_INITIATION": 0.6,
+            "DEMAND_EXCEEDS_SKILL": 0.5,
+            "THREAT_AVOIDANCE": 0.3
+          },
+          "pathwayBoost": { "ACADEMIC_DELAY": 0.4, "UNSAFE_ENGAGEMENT": 0.2 }
+        },
+        {
+          "id": "SYM_DISORGANISED",
+          "label": "Work is messy / disorganised",
+          "weights": {
+            "EXEC_FUNCTION_INITIATION": 0.7,
+            "DEMAND_EXCEEDS_SKILL": 0.3
+          },
+          "pathwayBoost": { "ACADEMIC_DELAY": 0.3 }
+        }
+      ]
+    }
+  ]
+}

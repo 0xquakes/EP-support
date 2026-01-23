@@ -19,9 +19,18 @@ interface SelectedMeasure {
   frequency: string
 }
 
+interface PlanAction {
+  strategyId: string
+  linkedMeasureIds?: string[]
+}
+
 interface CaseData {
   safetyTriage?: { outcome: string } | null
-  plan?: { id: string; measures?: { measureId: string; frequency: string }[] } | null
+  plan?: {
+    id: string
+    actions?: PlanAction[]
+    measures?: { measureId: string; frequency: string }[]
+  } | null
 }
 
 export default function MeasuresPage() {
@@ -34,16 +43,39 @@ export default function MeasuresPage() {
   const [caseData, setCaseData] = useState<CaseData | null>(null)
   const [measures, setMeasures] = useState<Measure[]>([])
   const [selected, setSelected] = useState<SelectedMeasure[]>([])
+  const [recommendedMeasureIds, setRecommendedMeasureIds] = useState<Set<string>>(new Set())
   const [error, setError] = useState('')
 
   useEffect(() => {
     Promise.all([
       fetch(`/api/cases/${caseId}`).then(res => res.json()),
-      fetch('/api/measures').then(res => res.json())
+      fetch('/api/measures').then(res => res.json()),
+      fetch(`/api/cases/${caseId}/strategies`).then(res => res.json())
     ])
-      .then(([caseJson, measuresData]) => {
+      .then(([caseJson, measuresData, strategiesData]) => {
         setCaseData(caseJson)
         setMeasures(measuresData)
+
+        // Collect recommended measure IDs from selected strategies
+        const recommendedIds = new Set<string>()
+        if (caseJson.plan?.actions) {
+          for (const action of caseJson.plan.actions) {
+            // Find strategy and get its suggested measures
+            const strategy = strategiesData.find((s: { id: string }) => s.id === action.strategyId)
+            if (strategy?.suggestedMeasures) {
+              for (const mId of strategy.suggestedMeasures) {
+                recommendedIds.add(mId)
+              }
+            }
+            // Also include any linked measures from the action
+            if (action.linkedMeasureIds) {
+              for (const mId of action.linkedMeasureIds) {
+                recommendedIds.add(mId)
+              }
+            }
+          }
+        }
+        setRecommendedMeasureIds(recommendedIds)
 
         // Always include fidelity tick
         const defaultSelected: SelectedMeasure[] = [{
@@ -57,7 +89,22 @@ export default function MeasuresPage() {
             frequency: m.frequency,
           })))
         } else {
-          setSelected(defaultSelected)
+          // Auto-select top 2 recommended measures
+          const autoSelected = [...defaultSelected]
+          let count = 0
+          for (const mId of recommendedIds) {
+            if (mId !== 'MEAS_FIDELITY_TICK' && count < 2) {
+              const measure = measuresData.find((m: Measure) => m.id === mId)
+              if (measure) {
+                autoSelected.push({
+                  measureId: mId,
+                  frequency: measure.frequencySuggestions[0] || 'DAILY',
+                })
+                count++
+              }
+            }
+          }
+          setSelected(autoSelected)
         }
       })
       .catch(console.error)
@@ -151,7 +198,8 @@ export default function MeasuresPage() {
   }
 
   const fidelityMeasure = measures.find(m => m.id === 'MEAS_FIDELITY_TICK')
-  const otherMeasures = measures.filter(m => m.id !== 'MEAS_FIDELITY_TICK')
+  const recommendedMeasures = measures.filter(m => m.id !== 'MEAS_FIDELITY_TICK' && recommendedMeasureIds.has(m.id))
+  const otherMeasures = measures.filter(m => m.id !== 'MEAS_FIDELITY_TICK' && !recommendedMeasureIds.has(m.id))
 
   return (
     <div className="space-y-6">
@@ -200,59 +248,122 @@ export default function MeasuresPage() {
         </Card>
       )}
 
-      {/* Optional Measures */}
-      <Card>
-        <CardHeader>
-          <h3 className="font-semibold">Progress Measures (select up to 2)</h3>
-          <p className="text-sm text-gray-500">
-            Choose measures that align with your intervention goals.
-          </p>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          {otherMeasures.map((measure) => {
-            const isSelected = selected.some(m => m.measureId === measure.id)
+      {/* Recommended Measures */}
+      {recommendedMeasures.length > 0 && (
+        <Card>
+          <CardHeader>
+            <div className="flex items-center gap-2">
+              <svg className="w-5 h-5 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <h3 className="font-semibold">Recommended for Your Strategies</h3>
+            </div>
+            <p className="text-sm text-gray-500">
+              These measures align with the strategies you selected. We've pre-selected the most relevant ones.
+            </p>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            {recommendedMeasures.map((measure) => {
+              const isSelected = selected.some(m => m.measureId === measure.id)
 
-            return (
-              <div
-                key={measure.id}
-                className={`p-4 rounded-lg border-2 transition-colors cursor-pointer ${
-                  isSelected
-                    ? 'border-indigo-500 bg-indigo-50'
-                    : 'border-gray-200 hover:border-gray-300'
-                }`}
-                onClick={() => toggleMeasure(measure.id)}
-              >
-                <div className="flex items-start gap-3">
-                  <div className={`
-                    mt-0.5 w-5 h-5 rounded border-2 flex items-center justify-center flex-shrink-0
-                    ${isSelected ? 'bg-indigo-600 border-indigo-600' : 'border-gray-300'}
-                  `}>
+              return (
+                <div
+                  key={measure.id}
+                  className={`p-4 rounded-lg border-2 transition-colors cursor-pointer ${
+                    isSelected
+                      ? 'border-green-500 bg-green-50'
+                      : 'border-gray-200 hover:border-gray-300'
+                  }`}
+                  onClick={() => toggleMeasure(measure.id)}
+                >
+                  <div className="flex items-start gap-3">
+                    <div className={`
+                      mt-0.5 w-5 h-5 rounded border-2 flex items-center justify-center flex-shrink-0
+                      ${isSelected ? 'bg-green-600 border-green-600' : 'border-gray-300'}
+                    `}>
+                      {isSelected && (
+                        <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                      )}
+                    </div>
+                    <div className="flex-1">
+                      <span className="font-medium text-gray-900">{measure.name}</span>
+                      <p className="text-sm text-gray-600 mt-1">{measure.instructions}</p>
+                    </div>
                     {isSelected && (
-                      <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
-                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                      </svg>
+                      <div className="w-32" onClick={(e) => e.stopPropagation()}>
+                        <Select
+                          id={`freq-${measure.id}`}
+                          value={selected.find(m => m.measureId === measure.id)?.frequency || 'DAILY'}
+                          onChange={(e) => updateFrequency(measure.id, e.target.value)}
+                          options={FREQUENCY_OPTIONS}
+                        />
+                      </div>
                     )}
                   </div>
-                  <div className="flex-1">
-                    <span className="font-medium text-gray-900">{measure.name}</span>
-                    <p className="text-sm text-gray-600 mt-1">{measure.instructions}</p>
-                  </div>
-                  {isSelected && (
-                    <div className="w-32" onClick={(e) => e.stopPropagation()}>
-                      <Select
-                        id={`freq-${measure.id}`}
-                        value={selected.find(m => m.measureId === measure.id)?.frequency || 'DAILY'}
-                        onChange={(e) => updateFrequency(measure.id, e.target.value)}
-                        options={FREQUENCY_OPTIONS}
-                      />
-                    </div>
-                  )}
                 </div>
-              </div>
-            )
-          })}
-        </CardContent>
-      </Card>
+              )
+            })}
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Other Measures */}
+      {otherMeasures.length > 0 && (
+        <Card>
+          <CardHeader>
+            <h3 className="font-semibold">Other Measures</h3>
+            <p className="text-sm text-gray-500">
+              Additional options if you want to track something specific.
+            </p>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            {otherMeasures.map((measure) => {
+              const isSelected = selected.some(m => m.measureId === measure.id)
+
+              return (
+                <div
+                  key={measure.id}
+                  className={`p-4 rounded-lg border-2 transition-colors cursor-pointer ${
+                    isSelected
+                      ? 'border-indigo-500 bg-indigo-50'
+                      : 'border-gray-200 hover:border-gray-300'
+                  }`}
+                  onClick={() => toggleMeasure(measure.id)}
+                >
+                  <div className="flex items-start gap-3">
+                    <div className={`
+                      mt-0.5 w-5 h-5 rounded border-2 flex items-center justify-center flex-shrink-0
+                      ${isSelected ? 'bg-indigo-600 border-indigo-600' : 'border-gray-300'}
+                    `}>
+                      {isSelected && (
+                        <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                      )}
+                    </div>
+                    <div className="flex-1">
+                      <span className="font-medium text-gray-900">{measure.name}</span>
+                      <p className="text-sm text-gray-600 mt-1">{measure.instructions}</p>
+                    </div>
+                    {isSelected && (
+                      <div className="w-32" onClick={(e) => e.stopPropagation()}>
+                        <Select
+                          id={`freq-${measure.id}`}
+                          value={selected.find(m => m.measureId === measure.id)?.frequency || 'DAILY'}
+                          onChange={(e) => updateFrequency(measure.id, e.target.value)}
+                          options={FREQUENCY_OPTIONS}
+                        />
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )
+            })}
+          </CardContent>
+        </Card>
+      )}
 
       <Card>
         <CardFooter>

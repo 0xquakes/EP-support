@@ -4,7 +4,9 @@ A guided consultation tool for teachers and SENCOs to use while waiting for Educ
 
 ## What This App Does
 
-- **15-25 minute guided consultation** through structured questions
+- **Guided intake** - Describe behaviors you're seeing, and the app suggests the most likely pathway and hypotheses
+- **Wizard-style consultation** - One question at a time with progress tracking and smart question skipping
+- **Smart recommendations** - Auto-suggests hypotheses, strategies, and measures based on your intake
 - **Three pathways**: Unsafe behaviours/SEMH, EBSA with mismatch factors, Academic delay
 - **Generates three outputs**:
   - Teacher 1-pager (what to do this week)
@@ -195,11 +197,52 @@ npm run db:generate
 
 ---
 
+## User Flow
+
+The app guides users through a structured process:
+
+```
+1. INTAKE (new!)
+   └─ Behavior checklist with 47 observable symptoms
+   └─ Optional free-text description
+   └─ App computes suggested pathway + hypothesis confidence
+   └─ User reviews and confirms
+       ↓
+2. TRIAGE
+   └─ Safety check (4 risk questions)
+       ↓
+3. CONSULTATION (wizard-style)
+   └─ One question at a time
+   └─ Smart ordering based on intake
+   └─ Skips irrelevant questions
+   └─ Real-time confidence updating
+       ↓
+4. HYPOTHESES
+   └─ Shows ranked hypotheses with % confidence
+   └─ Pre-selects top 2 with auto-generated rationale
+   └─ User confirms/adjusts
+       ↓
+5. PLAN
+   └─ "Recommended for you" strategies based on hypotheses
+   └─ Pre-fills who/when/frequency/dose
+   └─ User confirms/adjusts
+       ↓
+6. MEASURES
+   └─ Auto-suggests based on selected strategies
+   └─ Pre-selects recommended measures
+       ↓
+7. EXPORT
+   └─ Generate Teacher 1-pager, Parent Summary, EP Pack
+```
+
+---
+
 ## Project Structure
 
 ```
 ep-pack/
 ├── data/                    # JSON data files
+│   ├── symptoms.json        # 47 observable behaviors with hypothesis weights
 │   ├── strategies.json      # 39 curated intervention strategies
 │   ├── measures.json        # 8 progress measures
 │   ├── dynamic_checks.json  # Test-teach-retest scripts
@@ -212,8 +255,12 @@ ep-pack/
 │   └── setup.js             # One-command setup script
 ├── src/
 │   ├── app/                 # Next.js pages and API routes
+│   │   ├── cases/intake/    # New guided intake page
+│   │   └── api/intake/      # Inference API endpoint
 │   ├── components/          # React components
 │   ├── lib/                 # Utilities and auth
+│   │   ├── inference.ts     # Hypothesis/pathway scoring engine
+│   │   └── wizard.ts        # Consultation state machine
 │   ├── server/              # Server-side logic (exports, LLM)
 │   └── templates/           # Export templates
 ├── .env.example             # Environment template
@@ -260,6 +307,18 @@ The app works fully without an API key. Exports use deterministic text based on 
 
 ---
 
+## Symptom-Based Inference
+
+The app uses a rules-based inference engine to suggest pathways and hypotheses:
+
+- **47 observable behaviors** organized by category (academic, behavioral, emotional, social, sensory, attendance, executive function)
+- **Weighted links** - Each symptom has weighted connections to hypotheses (0-1 scale)
+- **Pathway boosts** - Symptoms boost pathway confidence scores
+- **Evidence trails** - System tracks which symptoms support each hypothesis
+- **Optional LLM** - Free-text descriptions can be interpreted by Claude for additional insights
+
+---
+
 ## Key Guardrails
 
 This app follows strict rules:
@@ -270,6 +329,7 @@ This app follows strict rules:
 4. **Max 2 hypotheses** selected
 5. **Max 2 measures + 1 fidelity tick**
 6. **LLM only reformats** - Never invents interventions outside the curated library
+7. **Pre-selection not prescription** - Recommendations are pre-selected but user confirms
 
 ---
 
