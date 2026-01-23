@@ -1,11 +1,11 @@
 export const HYPOTHESES = [
-  { id: "DEMAND_EXCEEDS_SKILL", label: "The task feels too hard right now" },
-  { id: "THREAT_AVOIDANCE", label: "Something feels unsafe or overwhelming" },
-  { id: "SENSORY_OVERLOAD", label: "The environment is too much to process" },
-  { id: "SOCIAL_MISMATCH", label: "Social situations are confusing or unpredictable" },
-  { id: "EXEC_FUNCTION_INITIATION", label: "Getting started or staying organised is hard" },
-  { id: "INSTRUCTIONAL_MISMATCH", label: "Instructions aren't landing in a way that works" },
-  { id: "STRESS_CONTEXT", label: "Outside factors are affecting how they cope" }
+  { id: "DEMAND_EXCEEDS_SKILL", label: "Supporting their learning journey" },
+  { id: "THREAT_AVOIDANCE", label: "Creating safety and calm" },
+  { id: "SENSORY_OVERLOAD", label: "Adapting the environment" },
+  { id: "SOCIAL_MISMATCH", label: "Supporting social understanding" },
+  { id: "EXEC_FUNCTION_INITIATION", label: "Building focus and organisation" },
+  { id: "INSTRUCTIONAL_MISMATCH", label: "Finding the right way to learn" },
+  { id: "STRESS_CONTEXT", label: "Supporting through life circumstances" }
 ] as const;
 
 export const PATHWAYS = [
