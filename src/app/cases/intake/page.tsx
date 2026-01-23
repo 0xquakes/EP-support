@@ -98,7 +98,7 @@ export default function IntakePage() {
 
   const handleAnalyze = async () => {
     if (selectedSymptoms.size === 0) {
-      setError('Please select at least one behavior')
+      setError('Please select at least one observation to continue')
       return
     }
 
@@ -168,7 +168,7 @@ export default function IntakePage() {
       {/* Progress indicator */}
       <div className="mb-8">
         <div className="flex items-center justify-between max-w-md mx-auto">
-          {['Basics', 'Behaviors', 'Review'].map((label, idx) => {
+          {['Basics', 'Observations', 'Review'].map((label, idx) => {
             const stepMap = ['basics', 'symptoms', 'results'] as const
             const isActive = step === stepMap[idx]
             const isPast = stepMap.indexOf(step) > idx
@@ -200,9 +200,9 @@ export default function IntakePage() {
       {step === 'basics' && (
         <Card>
           <CardHeader>
-            <h1 className="text-xl font-bold text-gray-900">Start New Consultation</h1>
+            <h1 className="text-xl font-bold text-gray-900">Let&apos;s Get Started</h1>
             <p className="text-gray-600 text-sm mt-1">
-              Let's begin by collecting some basic information
+              First, tell us a bit about the pupil you&apos;d like to support
             </p>
           </CardHeader>
           <CardContent>
@@ -244,7 +244,7 @@ export default function IntakePage() {
 
               <div className="flex justify-end pt-4">
                 <Button type="submit">
-                  Next: Describe Behaviors
+                  Next: What Are You Noticing?
                 </Button>
               </div>
             </form>
@@ -252,14 +252,14 @@ export default function IntakePage() {
         </Card>
       )}
 
-      {/* Step 2: Symptom Selection */}
+      {/* Step 2: Observations */}
       {step === 'symptoms' && (
         <div className="space-y-6">
           <Card>
             <CardHeader>
-              <h1 className="text-xl font-bold text-gray-900">What are you seeing?</h1>
+              <h1 className="text-xl font-bold text-gray-900">What are you noticing?</h1>
               <p className="text-gray-600 text-sm mt-1">
-                Select all behaviors you've observed. The more specific you are, the better we can help.
+                Select anything you&apos;ve observed. This helps us understand what might be going on and find strategies that could help.
               </p>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -316,16 +316,16 @@ export default function IntakePage() {
 
           <Card>
             <CardHeader>
-              <h2 className="font-semibold text-gray-900">Anything else?</h2>
+              <h2 className="font-semibold text-gray-900">Anything else that might help?</h2>
               <p className="text-gray-600 text-sm">
-                Optional: Describe any other behaviors or context in your own words
+                Optional: Share any other observations, context, or what you&apos;ve noticed works well
               </p>
             </CardHeader>
             <CardContent>
               <textarea
                 value={freeText}
                 onChange={e => setFreeText(e.target.value)}
-                placeholder="e.g., 'This often happens after lunch, especially on days when there's a change to the timetable...'"
+                placeholder="e.g., 'This seems to happen more after lunch, but they manage really well in PE and when working with Mrs Smith...'"
                 className="w-full h-32 px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
               />
             </CardContent>
@@ -337,10 +337,10 @@ export default function IntakePage() {
             </Button>
             <div className="flex items-center gap-4">
               <span className="text-sm text-gray-500">
-                {selectedSymptoms.size} behavior{selectedSymptoms.size !== 1 ? 's' : ''} selected
+                {selectedSymptoms.size} observation{selectedSymptoms.size !== 1 ? 's' : ''} selected
               </span>
               <Button onClick={handleAnalyze} disabled={loading || selectedSymptoms.size === 0}>
-                {loading ? 'Analyzing...' : 'Analyze & Continue'}
+                {loading ? 'Looking at patterns...' : 'Continue'}
               </Button>
             </div>
           </div>
@@ -352,44 +352,32 @@ export default function IntakePage() {
         <div className="space-y-6">
           <Card>
             <CardHeader>
-              <h1 className="text-xl font-bold text-gray-900">Analysis Complete</h1>
+              <h1 className="text-xl font-bold text-gray-900">What This Might Tell Us</h1>
               <p className="text-gray-600 text-sm mt-1">
-                Based on the behaviors you described, here's what we found
+                Based on what you&apos;ve shared, here are some possible needs we can explore together
               </p>
             </CardHeader>
             <CardContent className="space-y-6">
-              {/* Top Hypotheses */}
+              {/* Top Hypotheses - reframed as possible needs */}
               {inference.topHypotheses.length > 0 && (
                 <div>
-                  <h3 className="font-medium text-gray-900 mb-3">Likely Contributing Factors</h3>
+                  <h3 className="font-medium text-gray-900 mb-3">Possible Unmet Needs</h3>
+                  <p className="text-sm text-gray-600 mb-4">
+                    These are starting points for understanding—not conclusions. We&apos;ll explore these together in the consultation.
+                  </p>
                   <div className="space-y-3">
                     {inference.topHypotheses.map(hypothesis => (
-                      <div key={hypothesis.id} className="border rounded-lg p-4">
+                      <div key={hypothesis.id} className="border rounded-lg p-4 bg-white">
                         <div className="flex items-center justify-between mb-2">
                           <span className="font-medium text-gray-800">{hypothesis.label}</span>
-                          <span className={`
-                            px-2 py-1 rounded text-sm font-medium
-                            ${hypothesis.confidence >= 60 ? 'bg-green-100 text-green-800' :
-                              hypothesis.confidence >= 40 ? 'bg-yellow-100 text-yellow-800' :
-                              'bg-gray-100 text-gray-700'}
-                          `}>
-                            {hypothesis.confidence}%
+                          <span className="px-2 py-1 rounded text-sm font-medium bg-blue-50 text-blue-700">
+                            Worth exploring
                           </span>
                         </div>
-                        {/* Progress bar */}
-                        <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
-                          <div
-                            className={`h-full rounded-full ${
-                              hypothesis.confidence >= 60 ? 'bg-green-500' :
-                              hypothesis.confidence >= 40 ? 'bg-yellow-500' : 'bg-gray-400'
-                            }`}
-                            style={{ width: `${hypothesis.confidence}%` }}
-                          />
-                        </div>
                         {hypothesis.evidence.length > 0 && (
-                          <p className="mt-2 text-sm text-gray-600">
-                            Based on: {hypothesis.evidence.slice(0, 3).join(', ')}
-                            {hypothesis.evidence.length > 3 && ` +${hypothesis.evidence.length - 3} more`}
+                          <p className="text-sm text-gray-600">
+                            Suggested by: {hypothesis.evidence.slice(0, 3).join(', ')}
+                            {hypothesis.evidence.length > 3 && ` and ${hypothesis.evidence.length - 3} more observations`}
                           </p>
                         )}
                       </div>
@@ -400,12 +388,12 @@ export default function IntakePage() {
 
               {/* Free text insights */}
               {inference.freeTextInsights && inference.freeTextInsights.length > 0 && (
-                <div className="bg-gray-50 rounded-lg p-4">
-                  <h3 className="font-medium text-gray-900 mb-2">Additional Insights</h3>
+                <div className="bg-emerald-50 rounded-lg p-4">
+                  <h3 className="font-medium text-gray-900 mb-2">Other Things We Noticed</h3>
                   <ul className="space-y-1">
                     {inference.freeTextInsights.map((insight, idx) => (
                       <li key={idx} className="text-sm text-gray-700 flex items-start gap-2">
-                        <span className="text-blue-500 mt-0.5">•</span>
+                        <span className="text-emerald-500 mt-0.5">•</span>
                         {insight}
                       </li>
                     ))}
@@ -418,7 +406,7 @@ export default function IntakePage() {
           {/* Summary Card */}
           <Card>
             <CardHeader>
-              <h2 className="font-semibold text-gray-900">Case Summary</h2>
+              <h2 className="font-semibold text-gray-900">Ready to Continue</h2>
             </CardHeader>
             <CardContent>
               <dl className="grid grid-cols-2 gap-4 text-sm">
@@ -435,7 +423,7 @@ export default function IntakePage() {
                   <dd className="font-medium text-gray-900">{schoolName}</dd>
                 </div>
                 <div>
-                  <dt className="text-gray-500">Behaviors Identified</dt>
+                  <dt className="text-gray-500">Observations Noted</dt>
                   <dd className="font-medium text-gray-900">{selectedSymptoms.size}</dd>
                 </div>
               </dl>
@@ -444,10 +432,10 @@ export default function IntakePage() {
 
           <div className="flex items-center justify-between">
             <Button variant="secondary" onClick={() => setStep('symptoms')}>
-              Back: Edit Behaviors
+              Back: Edit Observations
             </Button>
             <Button onClick={handleCreateCase} disabled={loading}>
-              {loading ? 'Creating Case...' : 'Create Case & Continue'}
+              {loading ? 'Setting up...' : 'Continue to Safety Check'}
             </Button>
           </div>
         </div>

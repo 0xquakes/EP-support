@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "description": "Observable behaviors mapped to hypotheses and pathways for inference",
+  "description": "Observable situations and responses that help us understand what a pupil might need",
   "categories": [
     {
       "id": "academic",
-      "label": "Academic / Learning",
+      "label": "Learning & Classwork",
       "symptoms": [
         {
           "id": "SYM_REFUSES_WRITING",
@@ -86,7 +86,7 @@
     },
     {
       "id": "behavioral",
-      "label": "Behavioral",
+      "label": "Responses & Reactions",
       "symptoms": [
         {
           "id": "SYM_VERBAL_OUTBURST",
@@ -172,7 +172,7 @@
     },
     {
       "id": "emotional",
-      "label": "Emotional / Anxiety",
+      "label": "Feelings & Wellbeing",
       "symptoms": [
         {
           "id": "SYM_CRIES_EASILY",
@@ -255,7 +255,7 @@
     },
     {
       "id": "social",
-      "label": "Social",
+      "label": "Friendships & Social Times",
       "symptoms": [
         {
           "id": "SYM_ISOLATED_BREAK",
@@ -333,7 +333,7 @@
     },
     {
       "id": "sensory",
-      "label": "Sensory / Regulation",
+      "label": "Environment & Sensory",
       "symptoms": [
         {
           "id": "SYM_COVERS_EARS",
@@ -408,7 +408,7 @@
     },
     {
       "id": "attendance",
-      "label": "Attendance",
+      "label": "Attendance & Transitions",
       "symptoms": [
         {
           "id": "SYM_REFUSES_SCHOOL",
@@ -480,7 +480,7 @@
     },
     {
       "id": "executive",
-      "label": "Organisation / Executive Function",
+      "label": "Organisation & Getting Started",
       "symptoms": [
         {
           "id": "SYM_LOSES_BELONGINGS",

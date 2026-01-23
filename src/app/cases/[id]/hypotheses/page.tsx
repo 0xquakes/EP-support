@@ -117,8 +117,8 @@ export default function HypothesesPage() {
   // Generate rationale from evidence
   const generateRationale = (evidence: string[]): string => {
     if (evidence.length === 0) return ''
-    if (evidence.length === 1) return `Evidence suggests this based on: ${evidence[0].toLowerCase()}.`
-    return `Evidence suggests this based on: ${evidence.slice(0, -1).map(e => e.toLowerCase()).join(', ')}, and ${evidence[evidence.length - 1].toLowerCase()}.`
+    if (evidence.length === 1) return `This seems relevant because: ${evidence[0].toLowerCase()}.`
+    return `This seems relevant because: ${evidence.slice(0, -1).map(e => e.toLowerCase()).join(', ')}, and ${evidence[evidence.length - 1].toLowerCase()}.`
   }
 
   const toggleHypothesis = (hypothesisId: string) => {
@@ -131,7 +131,7 @@ export default function HypothesesPage() {
         return prev.filter(h => h.hypothesisId !== hypothesisId)
       } else {
         if (prev.length >= 2) {
-          setError('Maximum 2 hypotheses allowed. Remove one to add another.')
+          setError('We recommend focusing on 2 areas at most. Remove one to add another.')
           return prev
         }
         return [...prev, {
@@ -152,12 +152,12 @@ export default function HypothesesPage() {
 
   const handleSave = async () => {
     if (selected.length === 0) {
-      setError('Please select at least one hypothesis')
+      setError('Please select at least one focus area')
       return
     }
 
     if (selected.some(h => !h.rationale.trim())) {
-      setError('Please provide rationale for all selected hypotheses')
+      setError('Please add a brief note about why each area seems relevant')
       return
     }
 
@@ -219,11 +219,11 @@ export default function HypothesesPage() {
   return (
     <div className="space-y-6">
       <div className="mb-6">
-        <h2 className="text-xl font-semibold text-gray-900">Working Hypotheses</h2>
+        <h2 className="text-xl font-semibold text-gray-900">Understanding What Might Help</h2>
         <p className="text-gray-600 mt-1">
           {hasRecommendations
-            ? 'Based on your intake and consultation, these patterns are most likely. Review and confirm.'
-            : 'Select up to 2 working hypotheses that best explain the presenting difficulties.'}
+            ? 'Based on what you\'ve shared, these seem like the most relevant areas to focus on. You can adjust if needed.'
+            : 'Select up to 2 areas that best describe what this pupil might need support with.'}
         </p>
       </div>
 
@@ -233,7 +233,7 @@ export default function HypothesesPage() {
         </div>
       )}
 
-      {/* Recommended hypotheses */}
+      {/* Recommended areas */}
       {hasRecommendations && (
         <Card>
           <CardHeader>
@@ -241,10 +241,10 @@ export default function HypothesesPage() {
               <svg className="w-5 h-5 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
-              <h3 className="font-semibold">Recommended for You</h3>
+              <h3 className="font-semibold">Suggested Focus Areas</h3>
             </div>
             <p className="text-sm text-gray-500">
-              These hypotheses have the strongest evidence from your intake and consultation.
+              These areas have the strongest connection to what you&apos;ve described.
             </p>
           </CardHeader>
           <CardContent className="space-y-3">
@@ -280,7 +280,7 @@ export default function HypothesesPage() {
                             hypothesis.confidence >= 40 ? 'bg-yellow-100 text-yellow-800' :
                             'bg-gray-100 text-gray-700'}
                         `}>
-                          {hypothesis.confidence}% match
+                          Relevance: {hypothesis.confidence}%
                         </span>
                       </div>
                       {/* Confidence bar */}
@@ -309,7 +309,7 @@ export default function HypothesesPage() {
         </Card>
       )}
 
-      {/* Other hypotheses (collapsed by default if there are recommendations) */}
+      {/* Other areas (collapsed by default if there are recommendations) */}
       {otherHypotheses.length > 0 && (
         <Card>
           <CardHeader>
@@ -319,11 +319,11 @@ export default function HypothesesPage() {
               className="w-full flex items-center justify-between"
             >
               <div>
-                <h3 className="font-semibold text-left">Other Hypotheses</h3>
+                <h3 className="font-semibold text-left">Other Areas to Consider</h3>
                 <p className="text-sm text-gray-500 text-left">
                   {hasRecommendations
-                    ? 'Less likely based on the evidence, but available if needed.'
-                    : 'Select hypotheses that align with the evidence gathered.'}
+                    ? 'These may also be relevant—have a look if the suggestions above don\'t feel quite right.'
+                    : 'Select the areas that best match what you\'ve observed.'}
                 </p>
               </div>
               {hasRecommendations && (
@@ -368,7 +368,7 @@ export default function HypothesesPage() {
                           <span className="font-medium text-gray-900">{hypothesis.label}</span>
                           {hypothesis.confidence > 0 && (
                             <span className="px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-600">
-                              {hypothesis.confidence}% match
+                              Relevance: {hypothesis.confidence}%
                             </span>
                           )}
                         </div>
@@ -386,9 +386,9 @@ export default function HypothesesPage() {
       {selected.length > 0 && (
         <Card>
           <CardHeader>
-            <h3 className="font-semibold">Evidence & Rationale</h3>
+            <h3 className="font-semibold">Why These Areas?</h3>
             <p className="text-sm text-gray-500">
-              Review and edit the rationale for each hypothesis. This will appear in your exports.
+              Add a note about why each area seems relevant. This helps when sharing the plan with others.
             </p>
           </CardHeader>
           <CardContent className="space-y-6">

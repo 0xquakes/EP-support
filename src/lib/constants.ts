@@ -1,11 +1,11 @@
 export const HYPOTHESES = [
-  { id: "DEMAND_EXCEEDS_SKILL", label: "Demand exceeds current skills (literacy/language/processing)" },
-  { id: "THREAT_AVOIDANCE", label: "Threat/anxiety loop (avoidance reinforced by relief)" },
-  { id: "SENSORY_OVERLOAD", label: "Sensory / transition overload" },
-  { id: "SOCIAL_MISMATCH", label: "Social misunderstanding / context mismatch" },
-  { id: "EXEC_FUNCTION_INITIATION", label: "Executive function / initiation / planning" },
-  { id: "INSTRUCTIONAL_MISMATCH", label: "Instruction not accessible (language/working memory)" },
-  { id: "STRESS_CONTEXT", label: "Stress/context factors affecting regulation (non-specific)" }
+  { id: "DEMAND_EXCEEDS_SKILL", label: "The task feels too hard right now" },
+  { id: "THREAT_AVOIDANCE", label: "Something feels unsafe or overwhelming" },
+  { id: "SENSORY_OVERLOAD", label: "The environment is too much to process" },
+  { id: "SOCIAL_MISMATCH", label: "Social situations are confusing or unpredictable" },
+  { id: "EXEC_FUNCTION_INITIATION", label: "Getting started or staying organised is hard" },
+  { id: "INSTRUCTIONAL_MISMATCH", label: "Instructions aren't landing in a way that works" },
+  { id: "STRESS_CONTEXT", label: "Outside factors are affecting how they cope" }
 ] as const;
 
 export const PATHWAYS = [
@@ -27,21 +27,21 @@ export const YEAR_GROUPS = [
 ];
 
 export const WORKFLOW_STEPS = [
-  { id: "triage", label: "Safety Triage", path: "triage" },
-  { id: "consult", label: "Consultation", path: "consult" },
-  { id: "hypotheses", label: "Hypotheses", path: "hypotheses" },
-  { id: "plan", label: "Plan", path: "plan" },
-  { id: "measures", label: "Measures", path: "measures" },
-  { id: "export", label: "Export", path: "export" }
+  { id: "triage", label: "Safety Check", path: "triage" },
+  { id: "consult", label: "Understanding", path: "consult" },
+  { id: "hypotheses", label: "What Might Help", path: "hypotheses" },
+  { id: "plan", label: "Support Plan", path: "plan" },
+  { id: "measures", label: "Tracking Progress", path: "measures" },
+  { id: "export", label: "Share", path: "export" }
 ] as const;
 
-// Symptom categories for intake
+// Observation categories for intake
 export const SYMPTOM_CATEGORIES = [
-  { id: "academic", label: "Academic / Learning" },
-  { id: "behavioral", label: "Behavioral" },
-  { id: "emotional", label: "Emotional / Anxiety" },
-  { id: "social", label: "Social" },
-  { id: "sensory", label: "Sensory / Regulation" },
-  { id: "attendance", label: "Attendance" },
-  { id: "executive", label: "Organisation / Executive Function" }
+  { id: "academic", label: "Learning & Classwork" },
+  { id: "behavioral", label: "Responses & Reactions" },
+  { id: "emotional", label: "Feelings & Wellbeing" },
+  { id: "social", label: "Friendships & Social Times" },
+  { id: "sensory", label: "Environment & Sensory" },
+  { id: "attendance", label: "Attendance & Transitions" },
+  { id: "executive", label: "Organisation & Getting Started" }
 ] as const;
