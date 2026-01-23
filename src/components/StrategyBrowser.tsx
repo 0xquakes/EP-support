@@ -215,6 +215,30 @@ export function StrategyBrowser({
 
               {isExpanded && (
                 <div className="px-4 pb-4 border-t border-gray-200 pt-4 ml-8 space-y-4">
+                  {/* Why It Helps */}
+                  {strategy.whyItHelps && (
+                    <div className="bg-green-50 border-l-4 border-green-500 p-3 rounded-r">
+                      <h4 className="font-medium text-sm text-green-800 mb-1">Why this helps</h4>
+                      <p className="text-sm text-green-700">{strategy.whyItHelps}</p>
+                    </div>
+                  )}
+
+                  {/* What To Expect */}
+                  {strategy.whatToExpect && (
+                    <div className="bg-blue-50 border-l-4 border-blue-500 p-3 rounded-r">
+                      <h4 className="font-medium text-sm text-blue-800 mb-1">What to expect</h4>
+                      <p className="text-sm text-blue-700">{strategy.whatToExpect}</p>
+                    </div>
+                  )}
+
+                  {/* How To Introduce */}
+                  {strategy.howToIntroduce && (
+                    <div className="bg-amber-50 border-l-4 border-amber-500 p-3 rounded-r">
+                      <h4 className="font-medium text-sm text-amber-800 mb-1">How to introduce positively</h4>
+                      <p className="text-sm text-amber-700">{strategy.howToIntroduce}</p>
+                    </div>
+                  )}
+
                   <div>
                     <h4 className="font-medium text-sm text-gray-900 mb-2">How to implement:</h4>
                     <ul className="list-disc list-inside text-sm text-gray-600 space-y-1">

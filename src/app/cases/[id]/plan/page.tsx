@@ -291,6 +291,11 @@ export default function PlanPage() {
                       <div className="flex-1 min-w-0">
                         <h4 className="font-medium text-gray-900 text-sm">{strategy.name}</h4>
                         <p className="text-xs text-gray-500 mt-1 line-clamp-2">{strategy.description}</p>
+                        {strategy.whyItHelps && (
+                          <p className="text-xs text-green-700 mt-2 line-clamp-2 bg-green-50 p-1.5 rounded">
+                            <span className="font-medium">Why it helps:</span> {strategy.whyItHelps.split('.')[0]}.
+                          </p>
+                        )}
                         <div className="flex items-center gap-2 mt-2">
                           <Badge variant={strategy.effort === 'LOW' ? 'success' : strategy.effort === 'MEDIUM' ? 'warning' : 'default'}>
                             {strategy.effort}

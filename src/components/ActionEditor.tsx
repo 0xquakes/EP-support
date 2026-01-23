@@ -25,6 +25,7 @@ export function ActionEditor({
   index,
 }: ActionEditorProps) {
   const [showMeasureLink, setShowMeasureLink] = useState(false)
+  const [showGuidance, setShowGuidance] = useState(true)
 
   const updateField = (field: keyof PlanAction, value: string | string[]) => {
     onUpdate({ ...action, [field]: value })
@@ -76,6 +77,64 @@ export function ActionEditor({
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
+        {/* Guidance Section - Why It Helps, What To Expect, How To Introduce */}
+        {(strategy.whyItHelps || strategy.whatToExpect || strategy.howToIntroduce) && (
+          <div className="border border-gray-200 rounded-lg overflow-hidden">
+            <button
+              type="button"
+              onClick={() => setShowGuidance(!showGuidance)}
+              className="w-full flex items-center justify-between p-3 bg-gray-50 hover:bg-gray-100 transition-colors"
+            >
+              <span className="text-sm font-medium text-gray-700">Strategy Guidance</span>
+              <svg
+                className={`w-5 h-5 text-gray-500 transition-transform ${showGuidance ? 'rotate-180' : ''}`}
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            {showGuidance && (
+              <div className="p-4 space-y-4">
+                {strategy.whyItHelps && (
+                  <div className="bg-green-50 border-l-4 border-green-500 p-3 rounded-r">
+                    <h4 className="text-sm font-medium text-green-800 mb-1">Why this helps</h4>
+                    <p className="text-sm text-green-700">{strategy.whyItHelps}</p>
+                  </div>
+                )}
+
+                {strategy.whatToExpect && (
+                  <div className="bg-blue-50 border-l-4 border-blue-500 p-3 rounded-r">
+                    <h4 className="text-sm font-medium text-blue-800 mb-1">What to expect</h4>
+                    <p className="text-sm text-blue-700">{strategy.whatToExpect}</p>
+                  </div>
+                )}
+
+                {strategy.howToIntroduce && (
+                  <div className="bg-amber-50 border-l-4 border-amber-500 p-3 rounded-r">
+                    <h4 className="text-sm font-medium text-amber-800 mb-1">How to introduce positively</h4>
+                    <p className="text-sm text-amber-700">{strategy.howToIntroduce}</p>
+                  </div>
+                )}
+
+                {/* How To Steps */}
+                {strategy.howTo && strategy.howTo.length > 0 && (
+                  <div className="bg-gray-50 border border-gray-200 rounded-lg p-3">
+                    <h4 className="text-sm font-medium text-gray-800 mb-2">How to do it:</h4>
+                    <ol className="list-decimal list-inside text-sm text-gray-700 space-y-1">
+                      {strategy.howTo.map((step, i) => (
+                        <li key={i}>{step}</li>
+                      ))}
+                    </ol>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+
         {/* Who/When/Frequency/Dose */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Input
