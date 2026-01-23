@@ -17,8 +17,8 @@ export interface ExportCaseData {
   pupilInitials: string
   yearGroup: string
   keyAdults: string | null
-  pathway: string
-  pathwayLabel: string
+  pathway: string | null // Optional - system is now hypothesis-driven
+  pathwayLabel: string | null
   school: { name: string }
   createdAt: string
   safetyTriage: {

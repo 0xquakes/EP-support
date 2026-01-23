@@ -18,7 +18,7 @@ import {
   type IntakeData
 } from '@/lib/wizard'
 
-interface PathwayData {
+interface QuestionsData {
   pathway: string
   title: string
   sections: Array<{
@@ -26,11 +26,12 @@ interface PathwayData {
     title: string
     description?: string
     questions: Question[]
+    sourcePathway?: string
   }>
 }
 
 interface CaseData {
-  pathway: string
+  pathway?: string // Optional now - system is hypothesis-driven
   intake?: IntakeData
   safetyTriage?: { outcome: string } | null
   consultation?: {
@@ -47,7 +48,7 @@ export default function ConsultPage() {
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [caseData, setCaseData] = useState<CaseData | null>(null)
-  const [pathwayData, setPathwayData] = useState<PathwayData | null>(null)
+  const [questionsData, setQuestionsData] = useState<QuestionsData | null>(null)
   const [questions, setQuestions] = useState<Question[]>([])
   const [wizardState, setWizardState] = useState<WizardState | null>(null)
   const [currentQuestion, setCurrentQuestion] = useState<Question | null>(null)
@@ -62,10 +63,10 @@ export default function ConsultPage() {
         const caseJson = await caseRes.json()
         setCaseData(caseJson)
 
-        // Fetch pathway questions
-        const questionsRes = await fetch(`/api/questions/${caseJson.pathway}`)
+        // Fetch all questions (hypothesis-driven, not pathway-filtered)
+        const questionsRes = await fetch(`/api/questions/all`)
         const questionsJson = await questionsRes.json()
-        setPathwayData(questionsJson)
+        setQuestionsData(questionsJson)
 
         // Build question queue (possibly reordered based on intake)
         const queue = buildQuestionQueue(questionsJson, caseJson.intake)
@@ -107,7 +108,7 @@ export default function ConsultPage() {
 
   // Navigate to next question
   const goToNextQuestion = useCallback(() => {
-    if (!wizardState || !questions.length || !pathwayData) return
+    if (!wizardState || !questions.length || !questionsData) return
 
     const nextIdx = wizardState.currentQuestionIndex + 1
     wizardState.currentQuestionIndex = nextIdx
@@ -128,7 +129,7 @@ export default function ConsultPage() {
     }
 
     setWizardState({ ...wizardState })
-  }, [wizardState, questions, caseData?.intake, pathwayData])
+  }, [wizardState, questions, caseData?.intake, questionsData])
 
   // Navigate to previous question
   const goToPrevQuestion = useCallback(() => {
@@ -164,7 +165,7 @@ export default function ConsultPage() {
 
   // Save current answer and continue
   const handleNext = async () => {
-    if (!currentQuestion || !wizardState || !pathwayData) return
+    if (!currentQuestion || !wizardState || !questionsData) return
 
     // Validate if required
     if (currentQuestion.required) {
@@ -185,7 +186,7 @@ export default function ConsultPage() {
       currentQuestion.id,
       currentResponse,
       wizardState.hypothesisConfidence,
-      pathwayData
+      questionsData
     )
 
     setWizardState({ ...wizardState })
@@ -272,12 +273,12 @@ export default function ConsultPage() {
     )
   }
 
-  if (!pathwayData || !wizardState) {
+  if (!questionsData || !wizardState) {
     return <div className="text-center py-12 text-red-500">Failed to load questions</div>
   }
 
   const progress = getProgress(wizardState, questions, caseData?.intake)
-  const section = currentQuestion ? getSectionForQuestion(currentQuestion.id, pathwayData) : null
+  const section = currentQuestion ? getSectionForQuestion(currentQuestion.id, questionsData) : null
   const topHypotheses = getTopHypotheses(wizardState, 3)
 
   // Completion screen

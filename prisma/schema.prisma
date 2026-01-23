@@ -83,7 +83,7 @@ model Case {
   pupilInitials String     // No legal name needed (pupilRef in spec)
   yearGroup     String
   keyAdults     String?    // Text field for key adults involved
-  pathway       Pathway
+  pathway       Pathway?   // Optional - legacy field, system is now hypothesis-driven
   status        CaseStatus @default(IN_PROGRESS)
   intake        Json?      // Symptom selections and inference results from intake
   createdById   String?

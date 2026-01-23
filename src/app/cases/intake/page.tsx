@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { Button, Card, CardHeader, CardContent, Input, Select } from '@/components/ui'
-import { PATHWAYS, YEAR_GROUPS } from '@/lib/constants'
+import { YEAR_GROUPS } from '@/lib/constants'
 
 interface Symptom {
   id: string
@@ -17,9 +17,6 @@ interface SymptomCategory {
 }
 
 interface InferenceResult {
-  suggestedPathway: string
-  pathwayConfidence: number
-  pathwayScores: Record<string, number>
   hypothesisScores: Record<string, number>
   topHypotheses: Array<{
     id: string
@@ -50,7 +47,6 @@ export default function IntakePage() {
 
   // Results
   const [inference, setInference] = useState<InferenceResult | null>(null)
-  const [selectedPathway, setSelectedPathway] = useState('')
 
   // Load symptoms on mount
   useEffect(() => {
@@ -125,7 +121,6 @@ export default function IntakePage() {
 
       const result = await res.json()
       setInference(result)
-      setSelectedPathway(result.suggestedPathway)
       setStep('results')
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Analysis failed')
@@ -145,7 +140,6 @@ export default function IntakePage() {
         body: JSON.stringify({
           pupilInitials,
           yearGroup,
-          pathway: selectedPathway,
           schoolName,
           intake: {
             symptoms: Array.from(selectedSymptoms),
@@ -167,10 +161,6 @@ export default function IntakePage() {
     } finally {
       setLoading(false)
     }
-  }
-
-  const getPathwayLabel = (id: string) => {
-    return PATHWAYS.find(p => p.id === id)?.label || id
   }
 
   return (
@@ -368,42 +358,6 @@ export default function IntakePage() {
               </p>
             </CardHeader>
             <CardContent className="space-y-6">
-              {/* Suggested Pathway */}
-              <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h3 className="font-medium text-blue-900">Suggested Pathway</h3>
-                    <p className="text-blue-700 text-lg font-semibold mt-1">
-                      {getPathwayLabel(inference.suggestedPathway)}
-                    </p>
-                  </div>
-                  <div className="text-right">
-                    <span className="text-sm text-blue-600">Confidence</span>
-                    <div className="text-2xl font-bold text-blue-700">
-                      {inference.pathwayConfidence}%
-                    </div>
-                  </div>
-                </div>
-
-                {/* Allow override */}
-                <div className="mt-4 pt-4 border-t border-blue-200">
-                  <label className="block text-sm font-medium text-blue-800 mb-2">
-                    Confirm or change pathway:
-                  </label>
-                  <select
-                    value={selectedPathway}
-                    onChange={e => setSelectedPathway(e.target.value)}
-                    className="w-full px-3 py-2 border border-blue-300 rounded-lg bg-white text-sm focus:ring-2 focus:ring-blue-500"
-                  >
-                    {PATHWAYS.map(p => (
-                      <option key={p.id} value={p.id}>
-                        {p.label} {p.id === inference.suggestedPathway ? '(Recommended)' : ''}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
               {/* Top Hypotheses */}
               {inference.topHypotheses.length > 0 && (
                 <div>

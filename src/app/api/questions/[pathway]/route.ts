@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getQuestionsForPathway } from '@/lib/questions'
+import { getQuestionsForPathway, getAllQuestions } from '@/lib/questions'
 
 export async function GET(
   request: NextRequest,
@@ -7,6 +7,13 @@ export async function GET(
 ) {
   try {
     const { pathway } = await params
+
+    // Special case: return all questions merged (hypothesis-driven mode)
+    if (pathway === 'all' || pathway === 'ALL') {
+      const questions = getAllQuestions()
+      return NextResponse.json(questions)
+    }
+
     const questions = getQuestionsForPathway(pathway)
     return NextResponse.json(questions)
   } catch (error) {

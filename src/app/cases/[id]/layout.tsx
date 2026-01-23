@@ -39,7 +39,9 @@ export default async function CaseLayout({ children, params }: CaseLayoutProps) 
   if (caseData.plan) completedSteps.push('plan')
   if (caseData.plan?.measures && caseData.plan.measures.length > 0) completedSteps.push('measures')
 
-  const pathwayLabel = PATHWAYS.find(p => p.id === caseData.pathway)?.label || caseData.pathway
+  const pathwayLabel = caseData.pathway
+    ? PATHWAYS.find(p => p.id === caseData.pathway)?.label || caseData.pathway
+    : null
   const isEscalated = caseData.safetyTriage?.outcome === 'STOP_ESCALATE'
 
   return (
@@ -53,7 +55,7 @@ export default async function CaseLayout({ children, params }: CaseLayoutProps) 
             {caseData.pupilInitials} - {caseData.yearGroup}
           </h1>
           <div className="flex gap-2">
-            <Badge variant="info">{pathwayLabel}</Badge>
+            {pathwayLabel && <Badge variant="info">{pathwayLabel}</Badge>}
             {isEscalated && <Badge variant="danger">Escalated</Badge>}
           </div>
         </div>

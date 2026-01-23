@@ -12,7 +12,7 @@ export function ParentSummary({ data }: ParentSummaryProps) {
   })
 
   // Simple, accessible language for parents
-  const getPathwayDescription = (pathway: string): string => {
+  const getPathwayDescription = (pathway: string | null): string => {
     switch (pathway) {
       case 'UNSAFE_ENGAGEMENT':
         return 'managing behaviour and staying engaged in learning'

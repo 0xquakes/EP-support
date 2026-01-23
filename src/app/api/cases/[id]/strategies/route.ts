@@ -24,7 +24,8 @@ export async function GET(
     }
 
     const hypothesisIds = caseData.hypotheses.map(h => h.hypothesisId)
-    const strategies = getStrategiesForContext(caseData.pathway, hypothesisIds)
+    // Now hypothesis-driven only (pathway is optional/legacy)
+    const strategies = getStrategiesForContext(hypothesisIds, caseData.pathway ?? undefined)
 
     return NextResponse.json(strategies)
   } catch (error) {

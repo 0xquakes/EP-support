@@ -115,7 +115,7 @@ export async function assembleCaseData(caseId: string): Promise<ExportCaseData> 
     }
   })
 
-  const pathwayInfo = PATHWAYS.find(p => p.id === caseRecord.pathway)
+  const pathwayInfo = caseRecord.pathway ? PATHWAYS.find(p => p.id === caseRecord.pathway) : null
 
   // Build base case data (without LLM content)
   const baseCaseData: ExportCaseData = {
@@ -124,7 +124,7 @@ export async function assembleCaseData(caseId: string): Promise<ExportCaseData> 
     yearGroup: caseRecord.yearGroup,
     keyAdults: caseRecord.keyAdults,
     pathway: caseRecord.pathway,
-    pathwayLabel: pathwayInfo?.label || caseRecord.pathway,
+    pathwayLabel: pathwayInfo?.label || caseRecord.pathway || null,
     school: { name: caseRecord.school?.name || 'Unknown School' },
     createdAt: caseRecord.createdAt.toISOString(),
     safetyTriage: caseRecord.safetyTriage ? {

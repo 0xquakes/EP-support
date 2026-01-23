@@ -34,7 +34,7 @@ export async function POST(request: NextRequest) {
     const body = await request.json()
     const { pupilInitials, yearGroup, pathway, schoolName, intake } = body
 
-    if (!pupilInitials || !yearGroup || !pathway || !schoolName) {
+    if (!pupilInitials || !yearGroup || !schoolName) {
       return NextResponse.json(
         { error: 'Missing required fields' },
         { status: 400 }
@@ -57,7 +57,7 @@ export async function POST(request: NextRequest) {
       data: {
         pupilInitials,
         yearGroup,
-        pathway,
+        pathway: pathway || null, // Optional - system is now hypothesis-driven
         schoolId: school.id,
         status: 'IN_PROGRESS',
         intake: intake || null, // Store intake data if provided

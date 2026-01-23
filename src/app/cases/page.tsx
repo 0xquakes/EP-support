@@ -27,7 +27,8 @@ export default async function CasesPage() {
     )
   }
 
-  const getPathwayLabel = (pathway: string) => {
+  const getPathwayLabel = (pathway: string | null) => {
+    if (!pathway) return null
     return PATHWAYS.find(p => p.id === pathway)?.label || pathway
   }
 
@@ -74,7 +75,8 @@ export default async function CasesPage() {
                           {caseItem.pupilInitials} - {caseItem.yearGroup}
                         </h3>
                         <p className="text-sm text-gray-500">
-                          {caseItem.school?.name || 'No school'} • {getPathwayLabel(caseItem.pathway)}
+                          {caseItem.school?.name || 'No school'}
+                          {getPathwayLabel(caseItem.pathway) && ` • ${getPathwayLabel(caseItem.pathway)}`}
                         </p>
                       </div>
                     </div>

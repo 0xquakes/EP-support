@@ -48,17 +48,23 @@ export function getAllStrategies(): Strategy[] {
   return strategiesData.strategies as Strategy[]
 }
 
-export function getStrategiesForContext(pathway: string, hypothesisIds: string[]): Strategy[] {
+/**
+ * Get strategies matching the given hypotheses.
+ * Now hypothesis-driven only (pathway parameter is optional/legacy).
+ */
+export function getStrategiesForContext(hypothesisIds: string[], pathway?: string): Strategy[] {
   const all = getAllStrategies()
 
   return all.filter(strategy => {
-    // Strategy must match pathway
-    const matchesPathway = strategy.pathways.includes(pathway)
-
     // Strategy should match at least one selected hypothesis
     const matchesHypothesis = hypothesisIds.some(h => strategy.hypotheses.includes(h))
 
-    return matchesPathway && matchesHypothesis
+    // If pathway provided, also filter by it (legacy support)
+    if (pathway) {
+      return matchesHypothesis && strategy.pathways.includes(pathway)
+    }
+
+    return matchesHypothesis
   }).sort((a, b) => {
     // Sort by effort (LOW first), then by relevance (more hypothesis matches)
     const effortOrder = { LOW: 0, MEDIUM: 1, HIGH: 2 }
@@ -193,30 +199,58 @@ export const PATHWAY_DECISION_RULES: DecisionRule[] = [
   },
 ]
 
-export function getDecisionRulesForPathway(pathway: string, hypotheses: string[]): DecisionRule[] {
+/**
+ * Get decision rules applicable to the given hypotheses.
+ * Now hypothesis-driven (pathway parameter is optional/legacy).
+ */
+export function getDecisionRulesForHypotheses(hypotheses: string[], pathway?: string): DecisionRule[] {
   return PATHWAY_DECISION_RULES.filter(rule => {
-    if (rule.pathway !== pathway) return false
+    // If pathway provided, filter by it (legacy support)
+    if (pathway && rule.pathway !== pathway) return false
 
-    // Check hypothesis conditions
-    if (rule.condition.includes('SENSORY_OVERLOAD') && !hypotheses.includes('SENSORY_OVERLOAD')) {
-      return false
-    }
-    if (rule.condition.includes('THREAT_AVOIDANCE') && !hypotheses.includes('THREAT_AVOIDANCE')) {
-      return false
-    }
-    if (rule.condition.includes('EXEC_FUNCTION_INITIATION') && !hypotheses.includes('EXEC_FUNCTION_INITIATION')) {
-      return false
-    }
-    if (rule.condition.includes('INSTRUCTIONAL_MISMATCH') && !hypotheses.includes('INSTRUCTIONAL_MISMATCH')) {
-      return false
-    }
-    if (rule.condition.includes('DEMAND_EXCEEDS_SKILL') && !hypotheses.includes('DEMAND_EXCEEDS_SKILL')) {
-      return false
+    // Check hypothesis conditions - rule must be relevant to at least one selected hypothesis
+    const hypothesesInCondition = [
+      'SENSORY_OVERLOAD',
+      'THREAT_AVOIDANCE',
+      'EXEC_FUNCTION_INITIATION',
+      'INSTRUCTIONAL_MISMATCH',
+      'DEMAND_EXCEEDS_SKILL',
+    ]
+
+    // Check if any of the rule's hypothesis conditions match
+    let hasHypothesisCondition = false
+    for (const h of hypothesesInCondition) {
+      if (rule.condition.includes(h)) {
+        hasHypothesisCondition = true
+        if (!hypotheses.includes(h)) {
+          return false // Rule requires a hypothesis we don't have
+        }
+      }
     }
 
-    return true
+    // If rule has "Any hypothesis selected" condition, it applies if we have any hypotheses
+    if (rule.condition === 'Any hypothesis selected' && hypotheses.length > 0) {
+      return true
+    }
+
+    // If rule has specific hypothesis conditions, only include if they match
+    if (hasHypothesisCondition) {
+      return true
+    }
+
+    // For rules without hypothesis conditions (like attendance-based), include them
+    if (!hasHypothesisCondition && rule.condition !== 'Any hypothesis selected') {
+      return true
+    }
+
+    return hypotheses.length > 0
   }).sort((a, b) => {
     const priorityOrder = { MUST: 0, SHOULD: 1, CONSIDER: 2 }
     return priorityOrder[a.priority] - priorityOrder[b.priority]
   })
+}
+
+// Legacy alias for backwards compatibility
+export function getDecisionRulesForPathway(pathway: string, hypotheses: string[]): DecisionRule[] {
+  return getDecisionRulesForHypotheses(hypotheses, pathway)
 }

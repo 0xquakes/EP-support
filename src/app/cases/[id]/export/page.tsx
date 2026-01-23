@@ -44,7 +44,7 @@ interface CaseData {
   pupilInitials: string
   yearGroup: string
   keyAdults: string | null
-  pathway: string
+  pathway?: string | null // Optional - system is now hypothesis-driven
   school: { name: string }
   safetyTriage: {
     immediateRisk: boolean
@@ -183,7 +183,10 @@ export default function ExportPage() {
     window.open(`/api/cases/${caseId}/exports/${exportId}`, '_blank')
   }
 
-  const getPathwayLabel = (id: string) => PATHWAYS.find(p => p.id === id)?.label || id
+  const getPathwayLabel = (id: string | null | undefined) => {
+    if (!id) return null
+    return PATHWAYS.find(p => p.id === id)?.label || id
+  }
   const getHypothesisLabel = (id: string) => HYPOTHESES.find(h => h.id === id)?.label || id
 
   const getSelectedStrategies = () => {

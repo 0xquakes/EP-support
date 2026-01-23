@@ -10,7 +10,7 @@ import {
   Strategy,
   PlanAction,
   getStrategyById,
-  getDecisionRulesForPathway,
+  getDecisionRulesForHypotheses,
   DecisionRule,
 } from '@/lib/strategies'
 import { Measure, getAllMeasures } from '@/lib/measures'
@@ -25,7 +25,7 @@ interface IntakeData {
 }
 
 interface CaseData {
-  pathway: string
+  pathway?: string // Optional - system is now hypothesis-driven
   intake?: IntakeData
   safetyTriage?: { outcome: string } | null
   hypotheses?: { id: string; hypothesisId: string }[]
@@ -66,12 +66,12 @@ export default function PlanPage() {
         // Compute recommended strategies based on hypotheses
         const scored = strategiesData.map((s: Strategy) => {
           let score = 0
-          // Score based on hypothesis match
+          // Score based on hypothesis match (primary driver)
           for (const hId of hypothesisIds) {
             if (s.hypotheses.includes(hId)) score += 10
           }
-          // Score based on pathway match
-          if (s.pathways.includes(caseJson.pathway)) score += 5
+          // Score based on pathway match (optional/legacy)
+          if (caseJson.pathway && s.pathways.includes(caseJson.pathway)) score += 3
           // Lower effort strategies get a small boost
           if (s.effort === 'LOW') score += 2
           else if (s.effort === 'MEDIUM') score += 1
@@ -106,8 +106,8 @@ export default function PlanPage() {
           setViewMode('edit')
         }
 
-        // Get decision rules for this pathway
-        const rules = getDecisionRulesForPathway(caseJson.pathway, hypothesisIds)
+        // Get decision rules based on hypotheses (pathway is optional/legacy)
+        const rules = getDecisionRulesForHypotheses(hypothesisIds, caseJson.pathway ?? undefined)
         setDecisionRules(rules)
       })
       .catch(console.error)
@@ -317,9 +317,9 @@ export default function PlanPage() {
       {decisionRules.length > 0 && viewMode === 'browse' && (
         <Card>
           <CardHeader>
-            <h3 className="font-semibold">Pathway Guidance</h3>
+            <h3 className="font-semibold">Strategy Guidance</h3>
             <p className="text-sm text-gray-500">
-              Based on the pathway and hypotheses selected:
+              Based on the hypotheses selected:
             </p>
           </CardHeader>
           <CardContent>
@@ -376,7 +376,7 @@ export default function PlanPage() {
           selectedIds={selectedStrategyIds}
           onSelect={handleSelectStrategy}
           maxSelections={3}
-          presetPathway={caseData.pathway}
+          presetPathway={caseData?.pathway}
           presetHypotheses={hypothesisIds}
         />
       )}
