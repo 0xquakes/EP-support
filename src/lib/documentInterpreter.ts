@@ -376,7 +376,6 @@ const EXTRACTION_PATTERNS: Record<keyof DocumentExtraction, RegExp[]> = {
 }
 
 function extractWithKeywords(text: string): InterpretationResult {
-  const lowerText = text.toLowerCase()
   const scores: Record<string, number> = {
     DEMAND_EXCEEDS_SKILL: 0,
     THREAT_AVOIDANCE: 0,
@@ -389,26 +388,7 @@ function extractWithKeywords(text: string): InterpretationResult {
 
   const evidence: Record<string, string[]> = {}
 
-  // Score based on keywords
-  for (const [keyword, mappings] of Object.entries(KEYWORD_MAPPINGS)) {
-    if (lowerText.includes(keyword)) {
-      for (const mapping of mappings) {
-        scores[mapping.hypothesis] += mapping.weight
-        if (!evidence[mapping.hypothesis]) {
-          evidence[mapping.hypothesis] = []
-        }
-        evidence[mapping.hypothesis].push(`Contains "${keyword}"`)
-      }
-    }
-  }
-
-  // Normalize scores to 0-100
-  const maxScore = Math.max(...Object.values(scores), 1)
-  for (const key of Object.keys(scores)) {
-    scores[key] = Math.min(100, Math.round((scores[key] / maxScore) * 80))
-  }
-
-  // Extract text fields using improved section parsing
+  // Extract text fields FIRST so we can score only from needs/concerns
   const extraction: DocumentExtraction = {
     strengths: null,
     concerns: null,
@@ -491,6 +471,36 @@ function extractWithKeywords(text: string): InterpretationResult {
         }
       }
     }
+  }
+
+  // Score keywords ONLY from needs/concerns (not strengths) to avoid false positives
+  // Combine concerns and triggers for scoring - these indicate areas of difficulty
+  const textToScore = [
+    extraction.concerns,
+    extraction.triggers,
+  ].filter(Boolean).join(' ').toLowerCase()
+
+  // If no structured concerns found, fall back to scanning for needs-related sections
+  const scoringText = textToScore.length > 20
+    ? textToScore
+    : text.toLowerCase() // Fallback for unstructured documents
+
+  for (const [keyword, mappings] of Object.entries(KEYWORD_MAPPINGS)) {
+    if (scoringText.includes(keyword)) {
+      for (const mapping of mappings) {
+        scores[mapping.hypothesis] += mapping.weight
+        if (!evidence[mapping.hypothesis]) {
+          evidence[mapping.hypothesis] = []
+        }
+        evidence[mapping.hypothesis].push(`Contains "${keyword}"`)
+      }
+    }
+  }
+
+  // Normalize scores to 0-100
+  const maxScore = Math.max(...Object.values(scores), 1)
+  for (const key of Object.keys(scores)) {
+    scores[key] = Math.min(100, Math.round((scores[key] / maxScore) * 80))
   }
 
   // Build top hypotheses
