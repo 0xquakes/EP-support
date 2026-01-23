@@ -181,47 +181,176 @@ const KEYWORD_MAPPINGS: Record<string, { hypothesis: string; weight: number }[]>
   'trauma': [{ hypothesis: 'STRESS_CONTEXT', weight: 30 }],
 }
 
+// SEND Code of Practice 4 areas of need
+const SEND_AREAS = [
+  'communication and interaction',
+  'cognition and learning',
+  'social,? emotional and mental health',
+  'social emotional and mental health',
+  'semh',
+  'sensory and(?:/or)? physical',
+  'physical and sensory',
+]
+
+// Section header patterns that indicate start of a new major section
+// Order matters - longer/more specific patterns first
+const SECTION_HEADERS = [
+  'strategies tried', 'strategies in place', 'current strategies',
+  'what helps', 'what works', 'what has helped',
+  'support in place', 'current support', 'current provision',
+  'areas of need', 'areas of strength', 'areas for development',
+  'strengths', 'needs', 'concerns', 'difficulties', 'challenges',
+  'strategies', 'interventions', 'support', 'provision',
+  'triggers', 'when ok', 'outcomes', 'targets', 'recommendations',
+  'background', 'history', 'summary', 'overview', 'assessment',
+]
+
+/**
+ * Extract a section from text that starts with a header and ends at the next header
+ */
+function extractSection(text: string, headerPatterns: RegExp[]): string | null {
+  for (const pattern of headerPatterns) {
+    const match = text.match(pattern)
+    if (match) {
+      const startIndex = match.index! + match[0].length
+
+      // Find where this section ends (at next major header or end of text)
+      const remainingText = text.slice(startIndex)
+      const headerRegex = new RegExp(
+        `\\n\\s*(?:${SECTION_HEADERS.join('|')})[:\\s]*\\n`,
+        'i'
+      )
+      const nextHeaderMatch = remainingText.match(headerRegex)
+
+      const sectionText = nextHeaderMatch
+        ? remainingText.slice(0, nextHeaderMatch.index)
+        : remainingText.slice(0, 2000) // Limit length if no end found
+
+      // Clean up the extracted text
+      const cleaned = sectionText
+        .replace(/^\s*[-•*]\s*/gm, '') // Remove bullet points
+        .replace(/\n{3,}/g, '\n\n') // Collapse multiple newlines
+        .trim()
+
+      if (cleaned.length > 10) {
+        return cleaned
+      }
+    }
+  }
+  return null
+}
+
+/**
+ * Extract content organized by SEND areas (Communication, Cognition, SEMH, Sensory)
+ */
+function extractSENDAreaContent(text: string, sectionName: string): string | null {
+  // Look for the section header
+  const sectionPattern = new RegExp(
+    `(?:^|\\n)\\s*${sectionName}[:\\s]*(?:\\n|$)`,
+    'im'
+  )
+  const sectionMatch = text.match(sectionPattern)
+  if (!sectionMatch) return null
+
+  const startIndex = sectionMatch.index! + sectionMatch[0].length
+
+  // Find end of section - look for next major header on its own line
+  // Match headers like "Strategies Tried:" or "What Helps:\n"
+  const headerRegex = new RegExp(
+    `\\n\\s*(?:${SECTION_HEADERS.join('|')})(?:\\s+\\w+)?[:\\s]*(?:\\n|$)`,
+    'i'
+  )
+  const remainingText = text.slice(startIndex)
+  const nextHeaderMatch = remainingText.match(headerRegex)
+  const sectionText = nextHeaderMatch
+    ? remainingText.slice(0, nextHeaderMatch.index)
+    : remainingText.slice(0, 2000)
+
+  // Extract content from each SEND area within this section
+  const areaContents: string[] = []
+  const seenContent = new Set<string>() // Track to avoid duplicates
+
+  for (const area of SEND_AREAS) {
+    const areaPattern = new RegExp(
+      `(?:^|\\n)\\s*[-•*]?\\s*${area}[:\\s]*([^\\n]+)`,
+      'im'
+    )
+    const areaMatch = sectionText.match(areaPattern)
+    if (areaMatch && areaMatch[1]) {
+      const content = areaMatch[1]
+        .replace(/^\s*[-•*:]\s*/gm, '')
+        .trim()
+      // Avoid duplicates
+      if (content.length > 5 && !seenContent.has(content.toLowerCase())) {
+        seenContent.add(content.toLowerCase())
+        areaContents.push(content)
+      }
+    }
+  }
+
+  // If we found SEND area content, combine it
+  if (areaContents.length > 0) {
+    return areaContents.join('. ')
+  }
+
+  // Otherwise, extract bullet points or plain content
+  const bullets = sectionText.match(/^\s*[-•*]\s*(.+)$/gm)
+  if (bullets && bullets.length > 0) {
+    const cleanBullets = bullets
+      .map(b => b.replace(/^\s*[-•*]\s*/, '').trim())
+      .filter(b => b.length > 5)
+    if (cleanBullets.length > 0) {
+      return cleanBullets.join('. ')
+    }
+  }
+
+  // Plain content fallback
+  const plainContent = sectionText
+    .replace(/^\s*[-•*]\s*/gm, '')
+    .replace(/\n+/g, ' ')
+    .trim()
+
+  return plainContent.length > 10 ? plainContent.slice(0, 1000) : null
+}
+
 const EXTRACTION_PATTERNS: Record<keyof DocumentExtraction, RegExp[]> = {
   strengths: [
-    /strengths?[:\s]+([^.]+)/gi,
-    /good at[:\s]+([^.]+)/gi,
-    /enjoys?[:\s]+([^.]+)/gi,
-    /positive[s]?[:\s]+([^.]+)/gi,
-    /likes?[:\s]+([^.]+)/gi,
+    /(?:^|\n)\s*strengths?[:\s]*\n/im,
+    /(?:^|\n)\s*positive[s]?[:\s]*\n/im,
+    /(?:^|\n)\s*what .+ (?:is|are) good at[:\s]*\n/im,
+    /(?:^|\n)\s*areas? of strength[:\s]*\n/im,
   ],
   concerns: [
-    /concern[s]?[:\s]+([^.]+)/gi,
-    /difficult(?:y|ies)[:\s]+([^.]+)/gi,
-    /challenge[s]?[:\s]+([^.]+)/gi,
-    /struggle[s]?[:\s]+([^.]+)/gi,
-    /issue[s]?[:\s]+([^.]+)/gi,
-    /need[s]?[:\s]+([^.]+)/gi,
+    /(?:^|\n)\s*(?:areas? of )?needs?[:\s]*\n/im,
+    /(?:^|\n)\s*concerns?[:\s]*\n/im,
+    /(?:^|\n)\s*difficult(?:y|ies)[:\s]*\n/im,
+    /(?:^|\n)\s*challenges?[:\s]*\n/im,
+    /(?:^|\n)\s*areas? (?:of|for) (?:development|support)[:\s]*\n/im,
   ],
   whatHelps: [
-    /what helps[:\s]+([^.]+)/gi,
-    /benefits from[:\s]+([^.]+)/gi,
-    /responds well to[:\s]+([^.]+)/gi,
-    /works well when[:\s]+([^.]+)/gi,
-    /helpful[:\s]+([^.]+)/gi,
+    /(?:^|\n)\s*what helps[:\s]*\n/im,
+    /(?:^|\n)\s*what works[:\s]*\n/im,
+    /(?:^|\n)\s*(?:effective )?strategies[:\s]*\n/im,
+    /(?:^|\n)\s*support(?:s)? (?:that work|in place)[:\s]*\n/im,
+    /(?:^|\n)\s*recommendations?[:\s]*\n/im,
   ],
   strategiesTried: [
-    /strateg(?:y|ies)[:\s]+([^.]+)/gi,
-    /intervention[s]?[:\s]+([^.]+)/gi,
-    /tried[:\s]+([^.]+)/gi,
-    /implemented[:\s]+([^.]+)/gi,
-    /support in place[:\s]+([^.]+)/gi,
+    /(?:^|\n)\s*(?:strategies?|interventions?) tried[:\s]*\n/im,
+    /(?:^|\n)\s*previous (?:strategies?|interventions?|support)[:\s]*\n/im,
+    /(?:^|\n)\s*what.+tried[:\s]*\n/im,
+    /(?:^|\n)\s*support (?:already )?in place[:\s]*\n/im,
+    /(?:^|\n)\s*current (?:provision|support)[:\s]*\n/im,
   ],
   triggers: [
-    /trigger[s]?[:\s]+([^.]+)/gi,
-    /causes[:\s]+([^.]+)/gi,
-    /when[:\s]+([^.]+)/gi,
-    /difficult times[:\s]+([^.]+)/gi,
+    /(?:^|\n)\s*triggers?[:\s]*\n/im,
+    /(?:^|\n)\s*(?:when|what) (?:causes?|makes)[:\s]*\n/im,
+    /(?:^|\n)\s*difficult (?:times?|situations?)[:\s]*\n/im,
+    /(?:^|\n)\s*antecedents?[:\s]*\n/im,
   ],
   whenOk: [
-    /when ok[:\s]+([^.]+)/gi,
-    /copes well[:\s]+([^.]+)/gi,
-    /better when[:\s]+([^.]+)/gi,
-    /good days[:\s]+([^.]+)/gi,
+    /(?:^|\n)\s*when (?:ok|things go well|.+ copes?)[:\s]*\n/im,
+    /(?:^|\n)\s*good (?:times?|days?)[:\s]*\n/im,
+    /(?:^|\n)\s*(?:when|where) .+ (?:is|feels?) (?:ok|calm|settled)[:\s]*\n/im,
   ],
 }
 
@@ -258,7 +387,7 @@ function extractWithKeywords(text: string): InterpretationResult {
     scores[key] = Math.min(100, Math.round((scores[key] / maxScore) * 80))
   }
 
-  // Extract text fields using patterns
+  // Extract text fields using improved section parsing
   const extraction: DocumentExtraction = {
     strengths: null,
     concerns: null,
@@ -268,12 +397,69 @@ function extractWithKeywords(text: string): InterpretationResult {
     whenOk: null,
   }
 
+  // Try SEND area extraction first (for structured documents)
+  extraction.strengths = extractSENDAreaContent(text, 'strengths')
+  extraction.concerns = extractSENDAreaContent(text, 'needs') ||
+                        extractSENDAreaContent(text, 'concerns') ||
+                        extractSENDAreaContent(text, 'difficulties')
+  extraction.whatHelps = extractSENDAreaContent(text, 'what helps') ||
+                         extractSENDAreaContent(text, 'what works') ||
+                         extractSENDAreaContent(text, 'recommendations')
+  extraction.strategiesTried = extractSENDAreaContent(text, 'strategies') ||
+                               extractSENDAreaContent(text, 'interventions') ||
+                               extractSENDAreaContent(text, 'support in place') ||
+                               extractSENDAreaContent(text, 'current provision')
+  extraction.triggers = extractSENDAreaContent(text, 'triggers')
+  extraction.whenOk = extractSENDAreaContent(text, 'when ok') ||
+                      extractSENDAreaContent(text, 'when things go well')
+
+  // Fallback to pattern matching for fields not found
   for (const [field, patterns] of Object.entries(EXTRACTION_PATTERNS)) {
-    for (const pattern of patterns) {
-      const matches = text.match(pattern)
-      if (matches && matches[1]) {
-        extraction[field as keyof DocumentExtraction] = matches[1].trim()
-        break
+    if (extraction[field as keyof DocumentExtraction] === null) {
+      const result = extractSection(text, patterns)
+      if (result) {
+        extraction[field as keyof DocumentExtraction] = result
+      }
+    }
+  }
+
+  // Third fallback: inline patterns (single line like "Strengths: good at maths")
+  const INLINE_PATTERNS: Record<keyof DocumentExtraction, RegExp[]> = {
+    strengths: [
+      /strengths?[:\s]+([^\n.]+(?:\.[^\n.]+)?)/i,
+      /(?:is|are) good at[:\s]+([^\n.]+)/i,
+      /enjoys?[:\s]+([^\n.]+)/i,
+    ],
+    concerns: [
+      /(?:main )?concerns?[:\s]+([^\n.]+(?:\.[^\n.]+)?)/i,
+      /needs?[:\s]+([^\n.]+(?:\.[^\n.]+)?)/i,
+      /difficult(?:y|ies)[:\s]+([^\n.]+)/i,
+    ],
+    whatHelps: [
+      /what helps[:\s]+([^\n.]+(?:\.[^\n.]+)?)/i,
+      /(?:responds|benefits) (?:well )?(?:to|from)[:\s]+([^\n.]+)/i,
+    ],
+    strategiesTried: [
+      /strategies? tried[:\s]+([^\n.]+(?:\.[^\n.]+)?)/i,
+      /(?:has|have) tried[:\s]+([^\n.]+)/i,
+    ],
+    triggers: [
+      /triggers?[:\s]+([^\n.]+(?:\.[^\n.]+)?)/i,
+    ],
+    whenOk: [
+      /(?:ok|calm|settled) when[:\s]+([^\n.]+)/i,
+      /copes? (?:well )?when[:\s]+([^\n.]+)/i,
+    ],
+  }
+
+  for (const [field, patterns] of Object.entries(INLINE_PATTERNS)) {
+    if (extraction[field as keyof DocumentExtraction] === null) {
+      for (const pattern of patterns) {
+        const match = text.match(pattern)
+        if (match && match[1] && match[1].trim().length > 5) {
+          extraction[field as keyof DocumentExtraction] = match[1].trim()
+          break
+        }
       }
     }
   }
