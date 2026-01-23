@@ -181,7 +181,7 @@ export function computeInference(selectedSymptomIds: string[]): InferenceResult 
   const pathwayScores = scorePathways(selectedSymptomIds)
 
   // Find suggested pathway
-  let suggestedPathway = PATHWAYS[0].id
+  let suggestedPathway: string = PATHWAYS[0].id
   let maxPathwayScore = 0
   let secondHighestScore = 0
 

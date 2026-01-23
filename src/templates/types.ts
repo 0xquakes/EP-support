@@ -58,6 +58,9 @@ export interface ExportCaseData {
       script: string
       howTo: string[]
       pitfalls: string[]
+      whyItHelps: string
+      whatToExpect: string
+      howToIntroduce: string
     }>
     measures: Array<{
       measureId: string

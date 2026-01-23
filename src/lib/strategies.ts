@@ -7,6 +7,9 @@ export interface Strategy {
   hypotheses: string[]
   effort: 'LOW' | 'MEDIUM' | 'HIGH'
   description: string
+  whyItHelps: string
+  whatToExpect: string
+  howToIntroduce: string
   howTo: string[]
   scriptTemplates: string[]
   pitfalls: string[]

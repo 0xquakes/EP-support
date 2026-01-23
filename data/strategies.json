@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "strategies": [
     {
       "id": "STRAT_LOW_AROUSAL_SCRIPT",
@@ -8,6 +8,9 @@
       "hypotheses": ["THREAT_AVOIDANCE", "SENSORY_OVERLOAD", "EXEC_FUNCTION_INITIATION"],
       "effort": "LOW",
       "description": "Consistent adult language and posture to reduce escalation during heightened states.",
+      "whyItHelps": "When pupils are in a heightened state, they often struggle to process language and may perceive adult responses as threatening. Using calm, minimal language and non-threatening body posture helps reduce their sense of danger and gives their nervous system time to settle. This approach works because it removes additional stressors at the moment when the pupil is least able to cope with them.",
+      "whatToExpect": "Over 2-4 weeks, you may notice: shorter escalation episodes, quicker return to baseline after incidents, fewer incidents triggered by adult interactions, and increased trust in key adults. The pupil may start to seek out trusted adults during difficult moments rather than avoiding them.",
+      "howToIntroduce": "Introduce this as 'giving you space when things feel hard'. Explain to the pupil: 'When things get tricky, I'm going to talk less and give you more time. This isn't because I'm ignoring you - it's because I want to help you feel calmer.' Staff should practise the scripts together before using them.",
       "howTo": [
         "Use short phrases (5 words or fewer), calm tone, slower pace.",
         "Give one clear choice and one next step only.",
@@ -38,6 +41,9 @@
       "hypotheses": ["THREAT_AVOIDANCE", "SENSORY_OVERLOAD"],
       "effort": "MEDIUM",
       "description": "Pre-agreed quiet space the pupil can access when overwhelmed, with clear return expectations.",
+      "whyItHelps": "Pupils who experience sensory overload or anxiety need a reliable way to reduce overwhelming input before they reach crisis point. Having a pre-agreed safe space gives them control over their environment and teaches self-regulation skills. The structured return protocol prevents avoidance becoming a pattern while still honouring their need for respite.",
+      "whatToExpect": "Initially, the pupil may use the space frequently. Over 3-6 weeks, expect to see: shorter time needed in the safe space, the pupil returning independently, fewer incidents because they're leaving before crisis, and the pupil starting to manage without the space for some situations.",
+      "howToIntroduce": "Set this up during a calm moment, not after an incident. Say: 'We've noticed that sometimes things get a bit much. We've set up a quiet space just for you. You can go there whenever you need to - just show this card.' Walk through the space together and agree the return routine.",
       "howTo": [
         "Identify a quiet, low-stimulus space (not a corridor or busy office).",
         "Agree a signal or card the pupil can use without asking permission.",
@@ -67,6 +73,9 @@
       "hypotheses": ["EXEC_FUNCTION_INITIATION", "SENSORY_OVERLOAD", "INSTRUCTIONAL_MISMATCH"],
       "effort": "LOW",
       "description": "Visual representation of the day or lesson to reduce uncertainty and support transitions.",
+      "whyItHelps": "Uncertainty about what's coming next can trigger anxiety and make it harder for pupils to focus on the current task. Visual schedules reduce the cognitive load of remembering what's happening and provide a sense of control. For pupils who struggle with executive function, it removes the need to hold the day's structure in working memory.",
+      "whatToExpect": "Within 1-2 weeks, expect: fewer questions about 'what's next', smoother transitions between activities, reduced anxiety when changes occur (if the schedule is updated), and increased willingness to start tasks. The pupil may start referring to the schedule independently.",
+      "howToIntroduce": "Show the schedule when calm and say: 'This is your schedule. It shows what's happening now and what's next. When things change, we'll update it together so you always know the plan.' Let the pupil help create or choose symbols where possible.",
       "howTo": [
         "Create simple now/next visual on desk or board.",
         "Review at transitions and when changes occur.",
@@ -94,6 +103,9 @@
       "hypotheses": ["DEMAND_EXCEEDS_SKILL", "EXEC_FUNCTION_INITIATION", "INSTRUCTIONAL_MISMATCH"],
       "effort": "LOW",
       "description": "Break tasks into small steps; check understanding after each before moving on.",
+      "whyItHelps": "Multi-step instructions can overwhelm working memory, especially for pupils who struggle with processing or executive function. Breaking instructions into single steps ensures each part is understood before moving on, building success experiences and reducing the 'I can't do this' feeling that leads to avoidance or distress.",
+      "whatToExpect": "Within 2-3 weeks, expect: increased task completion, fewer instances of 'I don't know what to do', improved confidence in starting tasks, and the pupil beginning to ask for clarification rather than giving up. Gradually, the pupil may manage 2-step instructions.",
+      "howToIntroduce": "Frame this as support, not a limitation: 'I'm going to break things down into smaller bits so it's clearer. After each bit, we'll check you've got it. This will help us both know you're on track.'",
       "howTo": [
         "Give one instruction at a time.",
         "Wait for completion before giving next step.",
@@ -121,6 +133,9 @@
       "hypotheses": ["SENSORY_OVERLOAD", "INSTRUCTIONAL_MISMATCH", "THREAT_AVOIDANCE"],
       "effort": "LOW",
       "description": "Minimise adult talk during heightened states; use gesture and visual cues instead.",
+      "whyItHelps": "When pupils are dysregulated, their capacity to process language drops significantly. Continuing to talk can feel overwhelming and may be perceived as pressure or criticism. Using visual and gestural communication reduces sensory load and gives the pupil time to process, making it easier for them to respond appropriately.",
+      "whatToExpect": "Over 2-4 weeks, expect: quicker de-escalation during difficult moments, the pupil responding better to visual cues, less 'shutting down' in response to adult input, and improved ability to follow instructions when calm because the pupil hasn't been overwhelmed.",
+      "howToIntroduce": "This is primarily an adult behaviour change. Explain to staff: 'When things are hard, we talk less. This gives the pupil space to process.' You can tell the pupil: 'Sometimes I'll point or use pictures instead of talking. That's to make things easier for you.'",
       "howTo": [
         "Use fewer words, slower pace during escalation.",
         "Point, gesture, or use visual cues instead of words.",
@@ -148,6 +163,9 @@
       "hypotheses": ["THREAT_AVOIDANCE", "EXEC_FUNCTION_INITIATION", "SENSORY_OVERLOAD"],
       "effort": "LOW",
       "description": "Establish and maintain consistent routines with advance warning of any changes.",
+      "whyItHelps": "Predictability reduces anxiety by removing the uncertainty that many pupils find distressing. When a pupil knows what's coming, they can prepare mentally, which reduces the likelihood of becoming overwhelmed. Advance warnings of changes allow the pupil to adjust their expectations, preventing the shock that often triggers difficulties.",
+      "whatToExpect": "Within 2-4 weeks, expect: smoother starts to the day, reduced anxiety during transitions, better coping when changes occur (if warned), and the pupil appearing more settled overall. Staff may notice fewer 'out of nowhere' incidents because triggers are more predictable.",
+      "howToIntroduce": "Say to the pupil: 'We're going to make each day more predictable so you always know what's coming. If something's going to be different, I'll tell you first thing.' Involve the pupil in identifying which parts of the day are hardest.",
       "howTo": [
         "Keep start-of-day routine identical each day.",
         "Give 5-minute and 1-minute warnings before transitions.",
@@ -175,6 +193,9 @@
       "hypotheses": ["EXEC_FUNCTION_INITIATION", "DEMAND_EXCEEDS_SKILL", "THREAT_AVOIDANCE"],
       "effort": "LOW",
       "description": "Visual showing work task followed by preferred activity to support task initiation.",
+      "whyItHelps": "Pupils who struggle with task initiation often find it hard to start because they can't see an endpoint. The First-Then board creates a clear, achievable goal with a visible reward, making the task feel manageable. It builds motivation by connecting effort with something the pupil values, and the visual format reduces the need to hold information in working memory.",
+      "whatToExpect": "Within 1-2 weeks, expect: increased willingness to start tasks, reduced avoidance behaviours at work time, the pupil referring to the board independently, and a growing sense of accomplishment as they consistently earn their 'then' activity.",
+      "howToIntroduce": "Set up the board with the pupil: 'This shows what's happening - first the work, then something you choose. When the work is done, you get your then. Let's pick your then together.' Start with a very achievable 'first' to build success.",
       "howTo": [
         "Create simple 'First ___, Then ___' visual.",
         "Put manageable work chunk in 'First' slot.",
@@ -202,6 +223,9 @@
       "hypotheses": ["THREAT_AVOIDANCE", "SOCIAL_MISMATCH"],
       "effort": "MEDIUM",
       "description": "Teaching emotional vocabulary when calm to support communication during heightened states.",
+      "whyItHelps": "Many pupils who display challenging behaviour lack the vocabulary to express their feelings in words, leading to expression through actions instead. Building emotional vocabulary gives them an alternative way to communicate distress before it escalates. Teaching this when calm ensures the learning sticks, and it can be referenced as early warning signs appear.",
+      "whatToExpect": "Over 4-8 weeks, expect: the pupil beginning to use feeling words (even simple ones like 'cross' or 'worried'), earlier communication when difficulties are building, some ability to reflect on feelings after incidents, and gradual reduction in physical expressions of distress.",
+      "howToIntroduce": "Start during calm moments: 'I'm going to teach you some words for feelings. This will help you tell me how you're doing without having to show me.' Use a scale or emotion cards and make it part of daily check-ins, not just crisis response.",
       "howTo": [
         "Introduce feeling words during calm times (not crisis).",
         "Use visual scales (1-5) or emotion cards.",
@@ -229,6 +253,9 @@
       "hypotheses": ["THREAT_AVOIDANCE", "SOCIAL_MISMATCH"],
       "effort": "LOW",
       "description": "Short, scripted reconnection after an incident to maintain relationship and learn.",
+      "whyItHelps": "After an incident, pupils often feel shame or fear of adult rejection, which can damage the relationship and make future difficulties more likely. A brief, non-judgemental check-in repairs the relationship, reduces shame, and creates an opportunity to identify what might help next time. The focus on repair rather than punishment builds trust.",
+      "whatToExpect": "Over 4-6 weeks, expect: improved relationship between pupil and key adults, less shame-driven behaviour after incidents, the pupil beginning to identify what triggered difficulties, and a gradual reduction in incident severity as trust builds.",
+      "howToIntroduce": "After the pupil is fully calm, approach gently: 'Yesterday was tough. I wanted to check in - I'm not cross, I just want to make sure you're okay and see if we can figure out what might help next time.' Keep it short and focused on moving forward.",
       "howTo": [
         "Wait until pupil is fully calm (may be next day).",
         "Keep it brief (2-3 minutes max).",
@@ -258,6 +285,9 @@
       "hypotheses": ["SENSORY_OVERLOAD", "EXEC_FUNCTION_INITIATION"],
       "effort": "LOW",
       "description": "Pre-planned movement opportunities to support regulation and attention.",
+      "whyItHelps": "Many pupils need movement to regulate their nervous system and maintain attention. Scheduling movement before dysregulation occurs prevents the build-up of physical tension that often leads to difficulties. Movement also supports focus by giving the brain a 'reset', making the next period of work more productive.",
+      "whatToExpect": "Within 1-2 weeks, expect: improved attention in the period after movement breaks, fewer fidgeting behaviours, reduced incidents during typically difficult times, and the pupil beginning to recognise when they need movement. Over time, the pupil may request breaks appropriately.",
+      "howToIntroduce": "Frame as a positive: 'We know that moving helps you focus. We're going to build in some movement breaks during the day. This isn't a reward or a punishment - it's just what your body needs.' Let the pupil help choose movement activities where possible.",
       "howTo": [
         "Schedule movement break before dysregulation (not as reward).",
         "Use timer or visual to signal break time.",
@@ -285,6 +315,9 @@
       "hypotheses": ["DEMAND_EXCEEDS_SKILL", "THREAT_AVOIDANCE"],
       "effort": "MEDIUM",
       "description": "Temporarily reducing work demands to rebuild success and engagement, with planned build-up.",
+      "whyItHelps": "When pupils repeatedly fail or become distressed at tasks, they develop a pattern of avoidance and anxiety around work. Temporarily reducing demands to a level they can achieve allows them to experience success, rebuild confidence, and associate work time with positive feelings. The gradual build-up ensures progress without re-triggering avoidance.",
+      "whatToExpect": "Over 4-8 weeks, expect: increased willingness to attempt tasks, more positive attitude toward work, reduced avoidance behaviours, and steady progress back toward age-appropriate demands. The pupil's self-belief should improve alongside their skills.",
+      "howToIntroduce": "Frame positively: 'We're going to start with smaller amounts so you can show me what you can do. When you're smashing it, we'll gradually add more. This is about building up your confidence and success.' Emphasise progress, not limitation.",
       "howTo": [
         "Identify current tolerance level (may be low).",
         "Start with achievable demands (even if below year group).",
@@ -312,6 +345,9 @@
       "hypotheses": ["THREAT_AVOIDANCE", "EXEC_FUNCTION_INITIATION"],
       "effort": "LOW",
       "description": "Positioning trusted adult near pupil during challenging times without hovering.",
+      "whyItHelps": "A trusted adult's presence can provide a sense of safety and support that helps pupils manage difficult situations. Proximity allows for early, quiet intervention before difficulties escalate, and the relationship itself acts as a regulating factor. Being nearby (but not hovering) says 'I'm here if you need me' without increasing pressure.",
+      "whatToExpect": "Within 2-3 weeks, expect: reduced incidents during times when the adult is nearby, the pupil appearing calmer, increased task engagement, and the pupil beginning to look to the trusted adult for reassurance. Over time, proximity can be gradually reduced.",
+      "howToIntroduce": "This is mainly about adult behaviour. To the pupil, simply say: 'I'm going to be around more during [difficult time] in case you need any help.' Avoid making it feel like surveillance. Be genuinely helpful, not just watchful.",
       "howTo": [
         "Position within arm's reach during known difficult times.",
         "Don't hover - have a reason to be there (helping others nearby).",
@@ -341,6 +377,9 @@
       "hypotheses": ["THREAT_AVOIDANCE", "INSTRUCTIONAL_MISMATCH"],
       "effort": "LOW",
       "description": "Using positive 'do' language instead of 'don't' to reduce perceived threat.",
+      "whyItHelps": "Negative instructions ('don't run') require the brain to imagine the action before inhibiting it, which is harder for some pupils. They can also feel threatening or critical. Positive phrasing ('walk please') gives clear direction about what to do, feels less confrontational, and is easier to follow. It creates a more positive classroom atmosphere.",
+      "whatToExpect": "Within 2-4 weeks, expect: improved compliance with instructions, less defensive responses from the pupil, a more positive atmosphere during interactions, and fewer escalations triggered by perceived criticism. The pupil may become more responsive to requests.",
+      "howToIntroduce": "This is primarily an adult behaviour change. Brief staff on the approach: 'We're going to focus on telling pupils what we want them to do, rather than what we don't want.' You might tell the pupil: 'I'm going to try to make my instructions really clear about what I'd like you to do.'",
       "howTo": [
         "State what you want (not what you don't want).",
         "Give clear, specific instructions.",
@@ -368,6 +407,9 @@
       "hypotheses": ["SENSORY_OVERLOAD", "THREAT_AVOIDANCE"],
       "effort": "MEDIUM",
       "description": "Collection of sensory and calming items that help this specific pupil regulate.",
+      "whyItHelps": "Different pupils find different things calming - what works for one may not work for another. A personalised toolkit, created with the pupil's input, gives them concrete tools to use when they feel overwhelmed. Having the toolkit available and knowing how to use it builds self-regulation skills and gives the pupil a sense of control over their own wellbeing.",
+      "whatToExpect": "Over 3-6 weeks, expect: the pupil using the toolkit appropriately when prompted, then independently, shorter recovery times from dysregulation, the pupil identifying when they need calming tools, and fewer escalations because they're intervening earlier.",
+      "howToIntroduce": "Create the toolkit together during a calm time: 'Let's put together some things that help you feel calmer. What works for you - fidgets, breathing cards, stress ball? This will be yours to use whenever you need it.' Let the pupil take ownership of it.",
       "howTo": [
         "Work with pupil (when calm) to identify what helps.",
         "Create accessible toolkit (box, bag, corner).",
@@ -395,6 +437,9 @@
       "hypotheses": ["EXEC_FUNCTION_INITIATION", "SENSORY_OVERLOAD"],
       "effort": "LOW",
       "description": "Consistent verbal and visual sequence for transitions to reduce uncertainty.",
+      "whyItHelps": "Transitions are often the most difficult part of the day for pupils who struggle with change or sensory processing. A consistent script removes uncertainty about what's expected, reduces the cognitive load of figuring out what to do, and allows the pupil to prepare mentally for each step. The predictability is calming.",
+      "whatToExpect": "Within 2-3 weeks, expect: smoother transitions with less distress, the pupil anticipating and preparing for transitions, reduced incidents during changeover times, and the pupil beginning to follow the routine independently. Staff may notice transitions becoming 'automatic'.",
+      "howToIntroduce": "Explain the routine clearly: 'Every time we move from one thing to another, we're going to do it the same way. I'll always say [script]. This will help you know exactly what's happening.' Practise the routine when calm.",
       "howTo": [
         "Use same words/sequence for each transition type.",
         "Give warning, then clear instruction, then go.",
@@ -422,6 +467,9 @@
       "hypotheses": ["THREAT_AVOIDANCE", "SOCIAL_MISMATCH"],
       "effort": "MEDIUM",
       "description": "Named adult meets pupil at arrival point; consistent routine to reduce arrival anxiety.",
+      "whyItHelps": "Arrival at school is often the hardest moment for anxious pupils. Having a trusted adult meet them provides an immediate connection, reduces the overwhelming nature of the busy school environment, and creates a bridge between home and school. The consistency builds security and makes the transition from home feel safer.",
+      "whatToExpect": "Over 2-4 weeks, expect: reduced distress at drop-off, the pupil looking for their named adult on arrival, improved attendance or reduced lateness, calmer starts to the day, and the pupil settling into class more quickly. Parents may report less resistance to coming to school.",
+      "howToIntroduce": "Explain to pupil and parents together: '[Adult name] is going to meet you every morning at [place]. They'll walk with you to class. This way you'll always have someone friendly to start the day with.' Keep the greeting warm but brief.",
       "howTo": [
         "Same adult, same place, same time each day.",
         "Brief positive check-in (not interrogation).",
@@ -449,6 +497,9 @@
       "hypotheses": ["THREAT_AVOIDANCE", "SENSORY_OVERLOAD"],
       "effort": "HIGH",
       "description": "Start with manageable hours; gradually increase with success criteria.",
+      "whyItHelps": "When school feels overwhelming, attempting full attendance can trigger avoidance and make things worse. Starting with a manageable amount - even just one hour - allows the pupil to experience school positively again. The gradual build-up, based on success rather than time, ensures progress is sustainable and prevents setbacks from rushed increases.",
+      "whatToExpect": "Over 6-12 weeks (varies significantly), expect: the pupil attending consistently for agreed hours, reduced distress during school time, gradual increase in tolerance, and eventually return to fuller attendance. Progress may not be linear - expect some difficult days. The key is overall trajectory.",
+      "howToIntroduce": "Be honest and supportive: 'Right now, all day is too much. We're going to start with what you can manage - that might be just [time]. As it gets easier, we'll add more. There's no rush. The goal is for school to feel okay again.' Involve the pupil in the plan.",
       "howTo": [
         "Agree starting point (may be 1 hour or 1 lesson).",
         "Define success criteria for each stage.",
@@ -478,6 +529,9 @@
       "hypotheses": ["SENSORY_OVERLOAD"],
       "effort": "MEDIUM",
       "description": "Systematic check of sensory environment; make specific adjustments.",
+      "whyItHelps": "Pupils with sensory processing differences experience the school environment very differently from their peers. What seems like normal background noise or lighting may be genuinely distressing. A systematic audit identifies specific sensory challenges, allowing targeted adjustments that can dramatically reduce daily stress without requiring the pupil to constantly advocate for themselves.",
+      "whatToExpect": "After implementing changes (2-4 weeks), expect: reduced distress during previously difficult times or places, improved focus and engagement, the pupil appearing calmer throughout the day, and fewer sensory-triggered incidents. Some changes may have immediate impact.",
+      "howToIntroduce": "Explain: 'We're going to look at what your day is like for you - what sounds, lights, and busy times might be hard. Then we can make some changes to help.' If the pupil can contribute, walk through the day with them. If not, observe carefully and trial adjustments.",
       "howTo": [
         "Walk through pupil's day noting noise, light, crowding.",
         "Identify specific hotspots.",
@@ -501,6 +555,9 @@
       "hypotheses": ["SOCIAL_MISMATCH", "THREAT_AVOIDANCE"],
       "effort": "MEDIUM",
       "description": "Trained peer provides social support at key times.",
+      "whyItHelps": "Unstructured social times can be the hardest part of school for pupils who struggle socially. A carefully chosen peer buddy provides a bridge to social interaction, reduces isolation, and models social skills in a natural way. The buddy relationship can develop into genuine friendship, providing longer-term social support.",
+      "whatToExpect": "Over 4-8 weeks, expect: the pupil appearing less isolated during unstructured times, some genuine interaction with the buddy, reduced anxiety about social times, and potentially expanded social connections. Monitor that the buddy doesn't become overburdened and that the relationship remains positive.",
+      "howToIntroduce": "Brief the buddy carefully about their role (being friendly, not 'looking after'). Introduce to the pupil: 'We've asked [buddy name] to hang out with you at lunchtimes. They're not there to watch you - they just want to be friends. You can do activities together.' Check in with both regularly.",
       "howTo": [
         "Select and brief peer carefully (kind, reliable).",
         "Define specific times (lunch, transitions, not all day).",
@@ -526,6 +583,9 @@
       "hypotheses": ["THREAT_AVOIDANCE", "SENSORY_OVERLOAD"],
       "effort": "HIGH",
       "description": "Designated low-demand space for pupil to use as home base, with gradual expansion into classes.",
+      "whyItHelps": "For pupils who find the classroom environment overwhelming, a safe base provides a secure starting point from which to gradually re-engage with school. It's not about avoidance - it's about having a reliable safe place that allows the nervous system to settle, making gradual expansion into lessons possible. The consistency and trusted staff are key.",
+      "whatToExpect": "Over 6-12 weeks (varies), expect: the pupil settling into the base routine, willingness to try brief ventures into lessons, gradual increase in time spent in classes, and eventual reduction in need for the base. Progress will likely not be linear. Track both base time and lesson time.",
+      "howToIntroduce": "Explain clearly: 'This is your base at school. You can come here when things are hard, and we'll do some work here too. When you're ready, we'll start going to some lessons - just one at a time, and you can always come back here.' Make the base welcoming, not punitive.",
       "howTo": [
         "Identify quiet, welcoming space (not isolation room).",
         "Staff with trusted adult.",
@@ -553,6 +613,9 @@
       "hypotheses": ["THREAT_AVOIDANCE"],
       "effort": "MEDIUM",
       "description": "Clear, predictable handover routine with parent at drop-off to reduce separation anxiety.",
+      "whyItHelps": "For pupils with separation anxiety, the moment of handover from parent to school is often the most difficult. A structured, predictable handover removes uncertainty, gives everyone clear roles, and prevents drawn-out goodbyes that can increase distress. The swift, warm handover helps the pupil transition mentally to 'school mode'.",
+      "whatToExpect": "Within 2-4 weeks, expect: reduced distress at drop-off, shorter time from arrival to settling, parent able to leave promptly, and the pupil looking for the familiar handover routine. Morning stress for the whole family may decrease.",
+      "howToIntroduce": "Meet with parent and pupil together: 'We're going to make drop-off really consistent. Every day, [parent] brings you to [place], says [goodbye phrase], and [staff member] takes over. Quick and friendly. This helps everyone know what's happening.' Practise the handover.",
       "howTo": [
         "Agree script with parent and pupil.",
         "Keep handover brief and positive.",
@@ -580,6 +643,9 @@
       "hypotheses": ["THREAT_AVOIDANCE"],
       "effort": "HIGH",
       "description": "Structured, gradual exposure to feared situations in small steps.",
+      "whyItHelps": "Anxiety is maintained by avoidance - the more we avoid something, the scarier it becomes. Gradual exposure, starting with the least scary step and only moving on when anxiety reduces, teaches the brain that the feared situation is actually manageable. This is one of the most evidence-based approaches for anxiety, but must be done carefully.",
+      "whatToExpect": "Over 8-12 weeks (varies significantly), expect: reduced anxiety at each step before moving to the next, the pupil able to tolerate situations they previously couldn't, growing confidence, and eventual return to previously avoided activities. This takes time and patience.",
+      "howToIntroduce": "Explain the approach: 'We're going to tackle the scary stuff bit by bit. We'll start with something that's only a little bit hard, and stay with it until it feels okay. Then we'll try the next step. You're in control - we won't move on until you're ready.' Create the hierarchy together.",
       "howTo": [
         "List feared situations from least to most difficult.",
         "Start with easiest (e.g., visiting school when empty).",
@@ -609,6 +675,9 @@
       "hypotheses": ["SOCIAL_MISMATCH", "THREAT_AVOIDANCE"],
       "effort": "MEDIUM",
       "description": "Short, personalised stories explaining social situations and expected responses.",
+      "whyItHelps": "Pupils who struggle with social understanding often find situations confusing or unpredictable, leading to anxiety or inappropriate responses. Social stories explain what will happen and what's expected in a clear, non-judgemental way. Reading the story before the situation prepares the pupil and reduces the cognitive load of figuring things out in the moment.",
+      "whatToExpect": "Over 4-6 weeks, expect: improved understanding of target situations, reduced anxiety before events covered by stories, more appropriate responses in those situations, and the pupil potentially asking for stories about new situations. Stories may need updating as situations change.",
+      "howToIntroduce": "Create the story with the pupil where possible: 'Let's write a story about [situation] so you know exactly what will happen and what to do. We'll read it before [situation] happens.' Use photos if helpful. Read the story until the pupil is familiar with it.",
       "howTo": [
         "Identify specific confusing or anxiety-provoking situation.",
         "Write story with pupil's perspective and clear expectations.",
@@ -636,6 +705,9 @@
       "hypotheses": ["SENSORY_OVERLOAD", "THREAT_AVOIDANCE"],
       "effort": "LOW",
       "description": "Using a quieter, less crowded entry point to reduce arrival anxiety.",
+      "whyItHelps": "The main school entrance during busy times can be overwhelming - noise, crowds, unpredictable movement. Using an alternative entry point removes this sensory and social challenge, making arrival at school feel more manageable. This small adjustment can significantly reduce the 'wall' that anxious pupils face each morning.",
+      "whatToExpect": "Within 1-2 weeks, expect: reduced distress at arrival, the pupil entering school more willingly, calmer start to the day, and potentially improved attendance. This is often a quick win that shows the pupil that school is willing to make accommodations.",
+      "howToIntroduce": "Explain simply: 'The front door is really busy and noisy in the morning. We've sorted out a quieter way in for you - the [side door/office entrance]. [Adult name] will meet you there at [time].' Walk through the new route together.",
       "howTo": [
         "Identify alternative entrance (side door, office).",
         "Agree time (slightly before or after rush).",
@@ -663,6 +735,9 @@
       "hypotheses": ["SOCIAL_MISMATCH", "SENSORY_OVERLOAD"],
       "effort": "MEDIUM",
       "description": "Planned activities and spaces for unstructured times to reduce social/sensory overwhelm.",
+      "whyItHelps": "Unstructured times are often the hardest part of school for pupils who struggle socially or with sensory processing. The lack of clear expectations, combined with noise and social complexity, can be overwhelming. Providing structure - a club, a quiet space, or a defined activity - gives the pupil a clear role and reduces the demand to navigate complex social situations independently.",
+      "whatToExpect": "Over 2-4 weeks, expect: reduced distress during break/lunch, the pupil engaging with the structured option, fewer incidents during unstructured times, and potentially some gradual social skill building through structured activities. Monitor that the pupil isn't becoming too isolated.",
+      "howToIntroduce": "Offer choices: 'We know that break/lunch can be tricky. We want to give you some options - you could go to [club], use the [quiet space], or we could arrange something else. What sounds helpful?' Let the pupil have input into the plan.",
       "howTo": [
         "Identify what's hard about break/lunch for this pupil.",
         "Create options: structured activity, quiet space, or shorter time outside.",
@@ -690,6 +765,9 @@
       "hypotheses": ["THREAT_AVOIDANCE"],
       "effort": "LOW",
       "description": "Brief, positive daily communication between home and school to build trust and consistency.",
+      "whyItHelps": "For anxious pupils, separation between home and school can feel like entering different worlds with different rules. A simple communication log creates continuity, allows parents and school to share relevant information, and builds the partnership that's essential for supporting the pupil. Keeping it positive reinforces that school is a good place.",
+      "whatToExpect": "Within 2-4 weeks, expect: better parent-school relationship, quicker identification of patterns or triggers, parents feeling more connected to school life, and the pupil seeing that home and school are working together. Consistency is key.",
+      "howToIntroduce": "Explain to parents: 'We'd like to start a quick daily log - just a few lines each way about how the day went. Mostly positives, and anything we should know. It helps us work together.' Agree the format (book, app, email) and who writes what.",
       "howTo": [
         "Agree format (book, app, email) with parents.",
         "Keep it brief and mostly positive.",
@@ -717,6 +795,9 @@
       "hypotheses": ["EXEC_FUNCTION_INITIATION", "THREAT_AVOIDANCE"],
       "effort": "LOW",
       "description": "Visual representation of time remaining to reduce uncertainty about task duration.",
+      "whyItHelps": "Open-ended tasks can feel endless and overwhelming. A visual timer shows exactly how long something will last, making the demand feel finite and manageable. This reduces anxiety about 'how long until this is over?' and helps pupils with executive function difficulties manage their effort and attention. The visual nature is concrete rather than abstract.",
+      "whatToExpect": "Within 1-2 weeks, expect: improved task engagement, reduced 'how long?' questions, the pupil pacing themselves better, and less avoidance of timed tasks. Some pupils may become very attached to the timer, which is fine. Ensure you honour the timer when it ends.",
+      "howToIntroduce": "Show the timer and explain: 'This shows how long you have to work. When the red bit is gone, you can stop. It helps you see how much time is left so you don't have to worry about it.' Demonstrate how it works and let them handle it.",
       "howTo": [
         "Use sand timer, Time Timer, or visual countdown.",
         "Show how long task will last (not open-ended).",
@@ -746,6 +827,9 @@
       "hypotheses": ["DEMAND_EXCEEDS_SKILL", "INSTRUCTIONAL_MISMATCH"],
       "effort": "MEDIUM",
       "description": "Structured phonics programme targeting specific gaps, delivered consistently.",
+      "whyItHelps": "Pupils with reading difficulties often have gaps in their phonics knowledge that classroom instruction hasn't filled. Explicit, systematic phonics instruction at their level - not their year group level - addresses these specific gaps. The structured, sequential approach ensures secure foundations are built before moving on, preventing further gaps.",
+      "whatToExpect": "Over 6-12 weeks of consistent delivery, expect: improved decoding of words with taught patterns, increased reading confidence, application of phonics in reading and spelling, and gradual closing of the gap with peers. Assess regularly to track progress and adjust targets.",
+      "howToIntroduce": "Frame positively: 'We're going to do some reading work together that's going to help you crack the code of reading. We'll start with [sounds they need] and build up. It's going to be the same time every day - just you and me (or a small group).' Make sessions consistent and successful.",
       "howTo": [
         "Assess to find specific gaps (e.g., phase 3 vs 5).",
         "Daily 10-15 min focused session.",
@@ -773,6 +857,9 @@
       "hypotheses": ["DEMAND_EXCEEDS_SKILL"],
       "effort": "LOW",
       "description": "Same passage read multiple times to build automaticity and confidence.",
+      "whyItHelps": "Reading fluency - reading accurately, at a good pace, with expression - is essential for comprehension but often weak in struggling readers. Repeated reading of the same passage builds automaticity, allowing the brain to process words quickly without conscious effort. This frees up cognitive resources for understanding and builds confidence through visible improvement.",
+      "whatToExpect": "Within each session, expect improved fluency on that passage. Over 4-8 weeks, expect: faster reading with fewer errors, improved expression and phrasing, increased reading confidence, and transfer of fluency to new texts. Track words correct per minute to show progress.",
+      "howToIntroduce": "Explain the approach: 'We're going to read the same passage a few times. Each time, you'll get faster and smoother. It's like practising a song - the more you do it, the better it sounds. Let's count how many words you read in a minute and try to beat your score.' Make it feel like a challenge, not a chore.",
       "howTo": [
         "Select passage at instructional level (95% accuracy).",
         "Read aloud 3x with feedback.",
@@ -800,6 +887,9 @@
       "hypotheses": ["DEMAND_EXCEEDS_SKILL", "EXEC_FUNCTION_INITIATION"],
       "effort": "LOW",
       "description": "Provide sentence starters or frames to reduce working memory load in writing.",
+      "whyItHelps": "Writing requires juggling many skills simultaneously - spelling, grammar, handwriting, and generating ideas. For struggling writers, this cognitive load can be overwhelming. Sentence frames reduce the load by providing structure, allowing the pupil to focus on content. They also model good sentence construction and can be gradually faded as confidence grows.",
+      "whatToExpect": "Within 2-4 weeks, expect: increased writing output, less anxiety about writing tasks, improved sentence structure, and growing willingness to attempt writing. Over time, the pupil may start generating their own sentence structures based on patterns they've learned from the frames.",
+      "howToIntroduce": "Present as support: 'These sentence starters help you get going with your writing. Just fill in the gaps. As you get more confident, we'll use fewer starters.' Show how to use them and keep them visible during writing.",
       "howTo": [
         "Give frame: 'The character felt ___ because ___.'",
         "Model completing the frame.",
@@ -827,6 +917,9 @@
       "hypotheses": ["DEMAND_EXCEEDS_SKILL", "INSTRUCTIONAL_MISMATCH"],
       "effort": "LOW",
       "description": "Using physical objects to support mathematical understanding before abstract symbols.",
+      "whyItHelps": "Mathematics builds from concrete understanding (physical objects) through pictorial (drawings) to abstract (symbols). Pupils who struggle often have gaps in the concrete stage but are expected to work abstractly. Providing manipulatives fills these gaps and builds genuine understanding, rather than rote procedures. The pupil can see and feel what the maths means.",
+      "whatToExpect": "Over 4-8 weeks, expect: improved understanding of concepts, the pupil using manipulatives independently to solve problems, growing ability to explain their thinking, and gradual transition to pictorial and abstract representations. Don't rush the removal of manipulatives.",
+      "howToIntroduce": "Normalise the use: 'We're going to use these [counters/blocks/etc.] to help you see what's happening in maths. It's not because you're behind - it's because this helps everyone understand better. Let me show you how they work.' Model using them yourself.",
       "howTo": [
         "Provide counters, blocks, or place value equipment.",
         "Model using manipulatives alongside calculation.",
@@ -854,6 +947,9 @@
       "hypotheses": ["INSTRUCTIONAL_MISMATCH", "DEMAND_EXCEEDS_SKILL"],
       "effort": "LOW",
       "description": "Showing complete worked examples, then partially completed ones, before independent work.",
+      "whyItHelps": "Jumping from instruction to independent practice is too big a leap for many pupils. Worked examples show the complete process, reducing cognitive load. Partially completed examples allow practice with support. This 'I do, we do, you do' approach builds competence gradually and ensures the pupil isn't set up to fail.",
+      "whatToExpect": "Within 2-4 weeks, expect: improved success rate on independent work, greater confidence in attempting problems, better understanding of steps and processes, and the pupil starting to self-scaffold using the examples as reference.",
+      "howToIntroduce": "Explain the approach: 'First I'll show you how to do one, then we'll do one together, then you'll try one yourself. The examples will be right there to help you.' Make your thinking visible during the worked example and keep examples available.",
       "howTo": [
         "Show fully worked example with explanation.",
         "Provide partially completed example to finish.",
@@ -881,6 +977,9 @@
       "hypotheses": ["INSTRUCTIONAL_MISMATCH", "DEMAND_EXCEEDS_SKILL"],
       "effort": "MEDIUM",
       "description": "Teaching key vocabulary or concepts before the main lesson so pupil can access it.",
+      "whyItHelps": "Pupils who struggle often fall behind in lessons because they're encountering new vocabulary or concepts for the first time while also trying to learn the lesson content. Pre-teaching removes this barrier by making key elements familiar before the lesson, allowing the pupil to participate more fully and experience success alongside their peers.",
+      "whatToExpect": "Within 2-4 weeks, expect: increased participation in whole-class lessons, improved understanding of lesson content, the pupil recognising pre-taught vocabulary, and growing confidence. The pupil may start connecting new learning to pre-taught material independently.",
+      "howToIntroduce": "Frame as an advantage: 'Before [lesson/topic], we're going to look at some of the key words and ideas. That way, when you're in the lesson, you'll already know what they mean. It's like getting a head start.' Keep pre-teaching brief and focused.",
       "howTo": [
         "Identify 3-5 key words/concepts from upcoming lesson.",
         "Teach before the lesson (morning or previous day).",
@@ -908,6 +1007,9 @@
       "hypotheses": ["DEMAND_EXCEEDS_SKILL"],
       "effort": "LOW",
       "description": "Reading together with adult or peer, sharing the reading load.",
+      "whyItHelps": "Reading independently can be exhausting and demotivating for struggling readers. Paired reading shares the load - reading together builds fluency and confidence, while the pupil's signal to read alone gives them control. Errors are supported naturally without interrupting flow, and the experience stays positive because it's collaborative.",
+      "whatToExpect": "Over 4-8 weeks, expect: increased reading confidence, the pupil signalling to read alone more often, improved fluency and expression, and growing enjoyment of reading time. The supportive nature builds relationship alongside reading skills.",
+      "howToIntroduce": "Explain the partnership: 'We're going to read together. We start reading at the same time, and when you feel confident, you tap my hand to show you want to try alone. If you get stuck, I'll just join back in. No stress - we're a team.' Choose texts the pupil finds interesting.",
       "howTo": [
         "Sit side by side with shared text.",
         "Start reading together (adult sets pace).",
@@ -935,6 +1037,9 @@
       "hypotheses": ["DEMAND_EXCEEDS_SKILL"],
       "effort": "LOW",
       "description": "Short, daily focus on one spelling pattern at a time with overlearning.",
+      "whyItHelps": "Spelling improves through understanding patterns, not memorising random words. Focusing on one pattern at a time, with daily practice until it's automatic, builds secure knowledge that transfers to reading and writing. The 'little and often' approach is more effective than longer, infrequent sessions.",
+      "whatToExpect": "Over 4-8 weeks, expect: secure knowledge of focused patterns, the pupil applying patterns in their writing, growing spelling confidence, and a system they can use for new patterns. Each pattern should be secure before moving on.",
+      "howToIntroduce": "Explain the approach: 'We're going to become experts at one spelling pattern at a time. This week we're focusing on [pattern]. We'll practise a little bit every day until you've got it nailed. Then we'll add the next one.' Make it feel achievable.",
       "howTo": [
         "Target one pattern (e.g., 'oa' words).",
         "5 minutes daily, same pattern for a week.",
@@ -962,6 +1067,9 @@
       "hypotheses": ["EXEC_FUNCTION_INITIATION", "DEMAND_EXCEEDS_SKILL"],
       "effort": "LOW",
       "description": "Visual frameworks to support planning before writing or problem-solving.",
+      "whyItHelps": "Planning is an executive function skill that many struggling learners find difficult. Graphic organisers make the planning process visual and concrete, reducing the cognitive load of holding ideas in working memory. They provide a clear structure for organising thoughts and can be referred back to during the task.",
+      "whatToExpect": "Within 2-4 weeks, expect: more organised writing and problem-solving, the pupil using organisers independently, improved ability to break down tasks, and transfer of planning skills to new contexts. The organiser format can be adapted for different tasks.",
+      "howToIntroduce": "Show how it helps: 'Before we write/do this problem, we're going to plan it out using this [organiser type]. It helps you see all your ideas and put them in order. Let me show you how it works.' Model completing one together before expecting independent use.",
       "howTo": [
         "Provide appropriate organiser (mind map, boxing up, flow chart).",
         "Model how to use it.",
@@ -989,6 +1097,9 @@
       "hypotheses": ["DEMAND_EXCEEDS_SKILL"],
       "effort": "LOW",
       "description": "Daily practice of number facts to build automaticity and free up working memory.",
+      "whyItHelps": "When basic number facts (addition, subtraction, times tables) aren't automatic, pupils have to use cognitive resources to calculate them, leaving less capacity for higher-level maths. Daily, focused practice builds automaticity - the facts become instant recall - freeing up working memory for problem-solving and reasoning.",
+      "whatToExpect": "Over 4-8 weeks of consistent practice, expect: faster recall of practiced facts, improved performance in maths lessons, greater confidence with calculations, and the pupil applying known facts to related problems. Track progress to show improvement.",
+      "howToIntroduce": "Make it feel like training: 'We're going to do maths training - 5 minutes every day to make your number facts automatic. Like athletes training - the more you practice, the faster you get. We'll track your progress.' Keep it positive and competitive (with self, not others).",
       "howTo": [
         "Focus on one set of facts (e.g., x3 table).",
         "5 mins daily practice.",
@@ -1016,6 +1127,9 @@
       "hypotheses": ["INSTRUCTIONAL_MISMATCH", "DEMAND_EXCEEDS_SKILL"],
       "effort": "MEDIUM",
       "description": "Teaching specific strategies for understanding text (predicting, questioning, summarising).",
+      "whyItHelps": "Comprehension isn't automatic - it requires active thinking strategies that skilled readers use unconsciously. Explicitly teaching these strategies (predicting, questioning, clarifying, summarising) gives struggling readers tools to engage actively with text. The strategies can be applied to any text once learned.",
+      "whatToExpect": "Over 6-8 weeks, expect: improved understanding of texts, the pupil using strategies when prompted, better ability to answer comprehension questions, and growing independence in applying strategies. Focus on one strategy at a time until it becomes habitual.",
+      "howToIntroduce": "Explain what you're teaching: 'Good readers do things in their heads while they read - like predicting what might happen next or asking questions about the text. I'm going to teach you these tricks so you can understand better.' Think aloud to show how strategies work.",
       "howTo": [
         "Focus on one strategy at a time.",
         "Model the strategy with think-aloud.",
@@ -1043,6 +1157,9 @@
       "hypotheses": ["INSTRUCTIONAL_MISMATCH", "DEMAND_EXCEEDS_SKILL"],
       "effort": "MEDIUM",
       "description": "Systematically analysing errors to identify patterns and target instruction.",
+      "whyItHelps": "Random errors tell us little, but patterns in errors reveal specific misconceptions or gaps. Systematically analysing a pupil's errors identifies exactly what needs to be taught, making intervention efficient and targeted. The pupil also learns to see errors as useful information rather than failures.",
+      "whatToExpect": "Over 4-6 weeks, expect: identified error patterns reducing, more efficient use of intervention time, the pupil becoming aware of their own error patterns, and improved accuracy overall. The targeted approach should show faster progress than generic catch-up.",
+      "howToIntroduce": "Frame errors positively: 'I'm going to look carefully at your work to see if there are any patterns in the bits that are tricky. This helps me teach you exactly what you need. Mistakes are helpful because they show us what to work on next.' Make analysis collaborative where possible.",
       "howTo": [
         "Collect sample of work with errors.",
         "Look for patterns (not just 'wrong').",
@@ -1070,6 +1187,9 @@
       "hypotheses": ["DEMAND_EXCEEDS_SKILL", "EXEC_FUNCTION_INITIATION"],
       "effort": "MEDIUM",
       "description": "Adult writes while pupil composes orally, to separate content from transcription.",
+      "whyItHelps": "For pupils who struggle with the mechanics of writing (spelling, handwriting), the effort of transcription can completely overwhelm their ability to compose content. Scribing separates these skills - the pupil can focus on generating ideas and structuring content while the adult handles transcription. This shows what the pupil can really do and builds confidence.",
+      "whatToExpect": "Immediately, expect: longer, more complex content than the pupil produces independently, reduced frustration during writing tasks, and evidence of the pupil's true compositional ability. Over time, gradually fade scribing to build independent transcription skills.",
+      "howToIntroduce": "Explain the partnership: 'You're going to tell me what to write and I'll be your hands. This way you can focus on your great ideas without worrying about spelling and handwriting. It's like you're the author and I'm your assistant.' Make it feel collaborative, not dependent.",
       "howTo": [
         "Pupil speaks, adult writes exactly what they say.",
         "Only correct if pupil asks.",

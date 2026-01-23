@@ -90,6 +90,9 @@ export async function assembleCaseData(caseId: string): Promise<ExportCaseData> 
       ...action,
       howTo: strategy?.howTo || [],
       pitfalls: strategy?.pitfalls || [],
+      whyItHelps: strategy?.whyItHelps || '',
+      whatToExpect: strategy?.whatToExpect || '',
+      howToIntroduce: strategy?.howToIntroduce || '',
     }
   })
 
