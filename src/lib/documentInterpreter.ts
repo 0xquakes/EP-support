@@ -195,12 +195,13 @@ const SEND_AREAS = [
 // Section header patterns that indicate start of a new major section
 // Order matters - longer/more specific patterns first
 const SECTION_HEADERS = [
-  'strategies tried', 'strategies in place', 'current strategies',
-  'what helps', 'what works', 'what has helped',
+  'strategies tried', 'strategies used', 'strategies in place', 'strategies in use',
+  'current strategies', 'previous strategies',
+  'what helps', 'what works', 'what has helped', 'what has worked',
   'support in place', 'current support', 'current provision',
   'areas of need', 'areas of strength', 'areas for development',
   'strengths', 'needs', 'concerns', 'difficulties', 'challenges',
-  'strategies', 'interventions', 'support', 'provision',
+  'strategies', 'interventions', 'support', 'provision', 'approaches',
   'triggers', 'when ok', 'outcomes', 'targets', 'recommendations',
   'background', 'history', 'summary', 'overview', 'assessment',
 ]
@@ -425,10 +426,18 @@ function extractWithKeywords(text: string): InterpretationResult {
   extraction.whatHelps = extractSENDAreaContent(text, 'what helps') ||
                          extractSENDAreaContent(text, 'what works') ||
                          extractSENDAreaContent(text, 'recommendations')
-  extraction.strategiesTried = extractSENDAreaContent(text, 'strategies') ||
+  extraction.strategiesTried = extractSENDAreaContent(text, 'strategies used') ||
+                               extractSENDAreaContent(text, 'strategies in use') ||
+                               extractSENDAreaContent(text, 'strategies in place') ||
+                               extractSENDAreaContent(text, 'strategies tried') ||
+                               extractSENDAreaContent(text, 'current strategies') ||
+                               extractSENDAreaContent(text, 'strategies') ||
                                extractSENDAreaContent(text, 'interventions') ||
+                               extractSENDAreaContent(text, 'provision') ||
                                extractSENDAreaContent(text, 'support in place') ||
-                               extractSENDAreaContent(text, 'current provision')
+                               extractSENDAreaContent(text, 'current provision') ||
+                               extractSENDAreaContent(text, 'current support') ||
+                               extractSENDAreaContent(text, 'approaches')
   extraction.triggers = extractSENDAreaContent(text, 'triggers')
   extraction.whenOk = extractSENDAreaContent(text, 'when ok') ||
                       extractSENDAreaContent(text, 'when things go well')
