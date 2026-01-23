@@ -246,6 +246,7 @@ enum AuditAction {
   ADD_MEASURE_ENTRY
   GENERATE_EXPORT
   CLOSE_CASE
+  INTERPRET_DOCUMENT
 }
 
 model AuditLog {

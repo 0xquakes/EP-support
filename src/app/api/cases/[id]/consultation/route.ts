@@ -12,8 +12,17 @@ export async function POST(
     const { id: caseId } = await params
     const body = await request.json()
 
-    const consultation = await prisma.consultation.create({
-      data: {
+    // Build pathwaySpecific with import metadata if present
+    // Note: We intentionally do NOT store raw pasted text (GDPR compliance)
+    // Only the extraction method is recorded, not the source content
+    const pathwaySpecific = body.pathwaySpecific ? { ...body.pathwaySpecific } : {}
+    if (body.importedFrom) {
+      pathwaySpecific._importedFrom = body.importedFrom
+    }
+
+    const consultation = await prisma.consultation.upsert({
+      where: { caseId },
+      create: {
         caseId,
         strengths: body.strengths,
         twoWeekGoal: body.twoWeekGoal,
@@ -25,7 +34,20 @@ export async function POST(
         whenOk: body.whenOk,
         whatTriedAlready: body.whatTriedAlready,
         unmetNeedChecks: body.unmetNeedChecks,
-        pathwaySpecific: body.pathwaySpecific,
+        pathwaySpecific,
+      },
+      update: {
+        strengths: body.strengths,
+        twoWeekGoal: body.twoWeekGoal,
+        presentingConcern: body.presentingConcern,
+        contextTriggers: body.contextTriggers,
+        earlySigns: body.earlySigns,
+        adultResponses: body.adultResponses,
+        whatHelps: body.whatHelps,
+        whenOk: body.whenOk,
+        whatTriedAlready: body.whatTriedAlready,
+        unmetNeedChecks: body.unmetNeedChecks,
+        pathwaySpecific,
       },
     })
 
@@ -55,6 +77,13 @@ export async function PATCH(
     const { id: caseId } = await params
     const body = await request.json()
 
+    // Build pathwaySpecific with import metadata if present
+    // Note: We intentionally do NOT store raw pasted text (GDPR compliance)
+    const pathwaySpecific = body.pathwaySpecific ? { ...body.pathwaySpecific } : undefined
+    if (pathwaySpecific && body.importedFrom) {
+      pathwaySpecific._importedFrom = body.importedFrom
+    }
+
     const consultation = await prisma.consultation.update({
       where: { caseId },
       data: {
@@ -68,7 +97,7 @@ export async function PATCH(
         whenOk: body.whenOk,
         whatTriedAlready: body.whatTriedAlready,
         unmetNeedChecks: body.unmetNeedChecks,
-        pathwaySpecific: body.pathwaySpecific,
+        pathwaySpecific,
       },
     })
 

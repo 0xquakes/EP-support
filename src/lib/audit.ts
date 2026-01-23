@@ -11,6 +11,7 @@ type AuditAction =
   | 'ADD_MEASURE_ENTRY'
   | 'GENERATE_EXPORT'
   | 'CLOSE_CASE'
+  | 'INTERPRET_DOCUMENT'
 
 interface AuditLogParams {
   caseId: string

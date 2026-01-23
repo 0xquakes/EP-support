@@ -481,8 +481,10 @@ export default function ExportPage() {
             <div>
               <h4 className="font-semibold text-gray-900 mb-2">What we&apos;ve noticed</h4>
               <p className="text-gray-700">
-                {caseData.pupilInitials} has been finding some things difficult at school, particularly related
-                to {getPathwayLabel(caseData.pathway).toLowerCase()}.
+                {caseData.pupilInitials} has been finding some things difficult at school
+                {caseData.hypotheses.length > 0 && (
+                  <>, particularly related to {caseData.hypotheses.map(h => getHypothesisLabel(h.hypothesisId).toLowerCase()).join(' and ')}</>
+                )}.
               </p>
             </div>
 
@@ -543,8 +545,12 @@ export default function ExportPage() {
                 <span className="ml-2 font-medium">{caseData.school.name}</span>
               </div>
               <div>
-                <span className="text-gray-500">Pathway:</span>
-                <span className="ml-2 font-medium">{getPathwayLabel(caseData.pathway)}</span>
+                <span className="text-gray-500">Key Focus:</span>
+                <span className="ml-2 font-medium">
+                  {caseData.hypotheses.length > 0
+                    ? caseData.hypotheses.map(h => getHypothesisLabel(h.hypothesisId)).join(', ')
+                    : 'Not specified'}
+                </span>
               </div>
             </div>
 

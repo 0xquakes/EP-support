@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react'
 import { useRouter, useParams } from 'next/navigation'
 import { Button, Card, CardHeader, CardContent, Textarea } from '@/components/ui'
 import { WorkflowBlocker } from '@/components/WorkflowBlocker'
+import { HYPOTHESES } from '@/lib/constants'
 import {
   buildQuestionQueue,
   initializeWizardState,
@@ -17,6 +18,29 @@ import {
   type WizardState,
   type IntakeData
 } from '@/lib/wizard'
+
+type ConsultMode = 'choose' | 'paste' | 'paste-results' | 'questions'
+
+interface DocumentExtraction {
+  strengths: string | null
+  concerns: string | null
+  whatHelps: string | null
+  strategiesTried: string | null
+  triggers: string | null
+  whenOk: string | null
+}
+
+interface InterpretationResult {
+  extraction: DocumentExtraction
+  hypothesisScores: Record<string, number>
+  topHypotheses: Array<{
+    id: string
+    label: string
+    confidence: number
+    evidence: string[]
+  }>
+  confidence: 'high' | 'medium' | 'low'
+}
 
 interface QuestionsData {
   pathway: string
@@ -37,6 +61,7 @@ interface CaseData {
   consultation?: {
     id: string
     pathwaySpecific: Record<string, string | string[]>
+    importedFrom?: 'paste' | 'questions' | null
   } | null
 }
 
@@ -44,6 +69,16 @@ export default function ConsultPage() {
   const router = useRouter()
   const params = useParams()
   const caseId = params.id as string
+
+  // Mode state - choose between paste or questions
+  const [mode, setMode] = useState<ConsultMode>('choose')
+
+  // Paste mode state
+  const [pasteText, setPasteText] = useState('')
+  const [interpreting, setInterpreting] = useState(false)
+  const [interpretResult, setInterpretResult] = useState<InterpretationResult | null>(null)
+  const [editingExtraction, setEditingExtraction] = useState(false)
+  const [editedExtraction, setEditedExtraction] = useState<DocumentExtraction | null>(null)
 
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
@@ -54,6 +89,100 @@ export default function ConsultPage() {
   const [currentQuestion, setCurrentQuestion] = useState<Question | null>(null)
   const [currentResponse, setCurrentResponse] = useState<string | string[]>('')
   const [error, setError] = useState('')
+
+  // Handle document interpretation
+  const handleInterpret = async () => {
+    if (!pasteText.trim() || pasteText.trim().length < 50) {
+      setError('Please paste more text (at least 50 characters)')
+      return
+    }
+
+    setInterpreting(true)
+    setError('')
+
+    try {
+      const res = await fetch(`/api/cases/${caseId}/interpret`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: pasteText }),
+      })
+
+      if (!res.ok) {
+        const data = await res.json()
+        throw new Error(data.error || 'Failed to interpret document')
+      }
+
+      const result = await res.json()
+      setInterpretResult(result)
+      setEditedExtraction(result.extraction)
+      setMode('paste-results')
+    } catch (err) {
+      console.error('Interpretation failed:', err)
+      setError(err instanceof Error ? err.message : 'Failed to interpret document')
+    } finally {
+      setInterpreting(false)
+    }
+  }
+
+  // Save paste results and continue to hypotheses
+  const handlePasteContinue = async () => {
+    if (!interpretResult || !editedExtraction) return
+
+    setSaving(true)
+    try {
+      // Build pathwaySpecific from extraction
+      const pathwaySpecific: Record<string, string | string[]> = {}
+      if (editedExtraction.strengths) pathwaySpecific.strengths = editedExtraction.strengths
+      if (editedExtraction.concerns) pathwaySpecific.presentingConcern = editedExtraction.concerns
+      if (editedExtraction.whatHelps) pathwaySpecific.whatHelps = editedExtraction.whatHelps
+      if (editedExtraction.strategiesTried) pathwaySpecific.whatTriedAlready = editedExtraction.strategiesTried
+      if (editedExtraction.triggers) pathwaySpecific.contextTriggers = editedExtraction.triggers
+      if (editedExtraction.whenOk) pathwaySpecific.whenOk = editedExtraction.whenOk
+
+      const method = caseData?.consultation ? 'PATCH' : 'POST'
+      const res = await fetch(`/api/cases/${caseId}/consultation`, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          pathwaySpecific,
+          importedFrom: 'paste',
+          // Note: Raw text is NOT sent to server (GDPR compliance)
+          // Only the extracted/anonymised summaries are stored
+        }),
+      })
+
+      if (!res.ok) throw new Error('Failed to save consultation')
+
+      router.push(`/cases/${caseId}/hypotheses`)
+    } catch (err) {
+      console.error(err)
+      setError('Failed to save. Please try again.')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  // Switch to questions mode with extracted data pre-filled
+  const handleAnswerMoreQuestions = () => {
+    if (interpretResult && editedExtraction && wizardState) {
+      // Pre-fill wizard answers from extraction
+      if (editedExtraction.strengths) wizardState.answers.strengths = editedExtraction.strengths
+      if (editedExtraction.concerns) wizardState.answers.presentingConcern = editedExtraction.concerns
+      if (editedExtraction.whatHelps) wizardState.answers.whatHelps = editedExtraction.whatHelps
+      if (editedExtraction.strategiesTried) wizardState.answers.whatTriedAlready = editedExtraction.strategiesTried
+
+      // Update hypothesis confidence from interpretation
+      for (const [hypId, score] of Object.entries(interpretResult.hypothesisScores)) {
+        wizardState.hypothesisConfidence[hypId] = Math.max(
+          wizardState.hypothesisConfidence[hypId] || 0,
+          score * 0.5 // Weight interpretation at 50%
+        )
+      }
+
+      setWizardState({ ...wizardState })
+    }
+    setMode('questions')
+  }
 
   // Load data on mount
   useEffect(() => {
@@ -82,6 +211,8 @@ export default function ConsultPage() {
           for (const qId of Object.keys(state.answers)) {
             state.visitedQuestions.add(qId)
           }
+          // If already has consultation data, go straight to questions
+          setMode('questions')
         }
 
         setWizardState(state)
@@ -275,6 +406,261 @@ export default function ConsultPage() {
 
   if (!questionsData || !wizardState) {
     return <div className="text-center py-12 text-red-500">Failed to load questions</div>
+  }
+
+  // Choice screen - paste or answer questions
+  if (mode === 'choose') {
+    return (
+      <div className="space-y-6">
+        <div className="text-center mb-8">
+          <h2 className="text-xl font-semibold text-gray-900">How would you like to provide information?</h2>
+          <p className="text-gray-600 mt-2">Choose the option that works best for you</p>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-6">
+          {/* Paste Documentation Option */}
+          <Card
+            className="cursor-pointer hover:border-blue-300 hover:shadow-md transition-all"
+            onClick={() => setMode('paste')}
+          >
+            <CardContent className="p-8 text-center">
+              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg className="w-8 h-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+              </div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">Paste Existing Documentation</h3>
+              <p className="text-sm text-gray-600 mb-4">
+                Have an IEP, EHCP, SEN report, or meeting notes? Paste them and we&apos;ll extract the key information.
+              </p>
+              <span className="inline-flex items-center text-sm text-blue-600 font-medium">
+                Quick &amp; Easy
+                <svg className="w-4 h-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </span>
+            </CardContent>
+          </Card>
+
+          {/* Answer Questions Option */}
+          <Card
+            className="cursor-pointer hover:border-blue-300 hover:shadow-md transition-all"
+            onClick={() => setMode('questions')}
+          >
+            <CardContent className="p-8 text-center">
+              <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg className="w-8 h-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">Answer Questions</h3>
+              <p className="text-sm text-gray-600 mb-4">
+                Work through guided questions step by step. We&apos;ll skip questions that aren&apos;t relevant.
+              </p>
+              <span className="inline-flex items-center text-sm text-green-600 font-medium">
+                More Thorough
+                <svg className="w-4 h-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </span>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    )
+  }
+
+  // Paste mode - text input
+  if (mode === 'paste') {
+    return (
+      <div className="space-y-6">
+        <div className="flex items-center gap-4 mb-4">
+          <Button variant="secondary" onClick={() => setMode('choose')}>
+            Back
+          </Button>
+          <h2 className="text-xl font-semibold text-gray-900">Paste Your Documentation</h2>
+        </div>
+
+        {/* PII Warning */}
+        <div className="bg-amber-50 border border-amber-200 rounded-lg p-4">
+          <div className="flex gap-3">
+            <svg className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+            <div>
+              <h4 className="text-sm font-medium text-amber-800">Data Protection Notice</h4>
+              <p className="text-sm text-amber-700 mt-1">
+                The text you paste will be processed to extract relevant information but <strong>will not be stored</strong>.
+                Only the extracted summaries are saved. For best practice, consider removing or replacing any names,
+                addresses, dates of birth, or other identifying details before pasting.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <Card>
+          <CardContent className="p-6 space-y-4">
+            <p className="text-gray-600">
+              Paste text from any existing documentation - IEP, EHCP, SEN Support Plan, meeting notes,
+              teacher observations, or previous reports. We&apos;ll extract the key information.
+            </p>
+
+            <Textarea
+              value={pasteText}
+              onChange={(e) => {
+                setPasteText(e.target.value)
+                setError('')
+              }}
+              placeholder="Paste your documentation here...
+
+For example:
+- IEP or SEN Support Plan text
+- EHCP sections
+- Meeting notes
+- Teacher observations
+- Previous assessment summaries"
+              rows={12}
+              className={error ? 'border-red-300' : ''}
+            />
+
+            <div className="flex items-center justify-between">
+              <span className="text-sm text-gray-500">
+                {pasteText.length} characters {pasteText.length < 50 && '(minimum 50)'}
+              </span>
+              {error && <p className="text-sm text-red-600">{error}</p>}
+            </div>
+          </CardContent>
+        </Card>
+
+        <div className="flex justify-end">
+          <Button
+            onClick={handleInterpret}
+            disabled={interpreting || pasteText.trim().length < 50}
+          >
+            {interpreting ? 'Analysing...' : 'Analyse Documentation'}
+          </Button>
+        </div>
+      </div>
+    )
+  }
+
+  // Paste results mode - show what was extracted
+  if (mode === 'paste-results' && interpretResult && editedExtraction) {
+    const confidenceColors = {
+      high: 'bg-green-100 text-green-800',
+      medium: 'bg-yellow-100 text-yellow-800',
+      low: 'bg-red-100 text-red-800',
+    }
+
+    return (
+      <div className="space-y-6">
+        <div className="flex items-center gap-4 mb-4">
+          <Button variant="secondary" onClick={() => setMode('paste')}>
+            Back
+          </Button>
+          <div>
+            <h2 className="text-xl font-semibold text-gray-900">What We Found</h2>
+            <span className={`inline-block mt-1 px-2 py-0.5 rounded text-xs font-medium ${confidenceColors[interpretResult.confidence]}`}>
+              {interpretResult.confidence === 'high' ? 'High confidence' :
+               interpretResult.confidence === 'medium' ? 'Medium confidence' : 'Low confidence - consider answering questions'}
+            </span>
+          </div>
+        </div>
+
+        {/* Extracted Information */}
+        <Card>
+          <CardHeader>
+            <div className="flex items-center justify-between">
+              <h3 className="font-semibold text-gray-900">Extracted Information</h3>
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() => setEditingExtraction(!editingExtraction)}
+              >
+                {editingExtraction ? 'Done Editing' : 'Edit'}
+              </Button>
+            </div>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {[
+              { key: 'strengths', label: 'Strengths' },
+              { key: 'concerns', label: 'Concerns / Difficulties' },
+              { key: 'whatHelps', label: 'What Helps' },
+              { key: 'strategiesTried', label: 'Strategies Already Tried' },
+              { key: 'triggers', label: 'Triggers / Difficult Times' },
+              { key: 'whenOk', label: 'When Things Go Well' },
+            ].map(({ key, label }) => (
+              <div key={key}>
+                <label className="block text-sm font-medium text-gray-700 mb-1">{label}</label>
+                {editingExtraction ? (
+                  <Textarea
+                    value={editedExtraction[key as keyof DocumentExtraction] || ''}
+                    onChange={(e) => setEditedExtraction({
+                      ...editedExtraction,
+                      [key]: e.target.value || null
+                    })}
+                    rows={2}
+                    placeholder={`No ${label.toLowerCase()} found - add manually if known`}
+                  />
+                ) : (
+                  <div className={`p-3 rounded-lg ${
+                    editedExtraction[key as keyof DocumentExtraction]
+                      ? 'bg-gray-50 text-gray-900'
+                      : 'bg-gray-100 text-gray-400 italic'
+                  }`}>
+                    {editedExtraction[key as keyof DocumentExtraction] || 'Not found in document'}
+                  </div>
+                )}
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+
+        {/* Suggested Focus Areas */}
+        {interpretResult.topHypotheses.length > 0 && (
+          <Card>
+            <CardHeader>
+              <h3 className="font-semibold text-gray-900">Suggested Focus Areas</h3>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              {interpretResult.topHypotheses.map((h) => (
+                <div key={h.id} className="p-3 bg-blue-50 rounded-lg">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="font-medium text-blue-900">{h.label}</span>
+                    <span className="text-sm text-blue-700">{h.confidence}% relevance</span>
+                  </div>
+                  <div className="h-2 bg-blue-200 rounded-full">
+                    <div
+                      className="h-full bg-blue-600 rounded-full"
+                      style={{ width: `${h.confidence}%` }}
+                    />
+                  </div>
+                  {h.evidence.length > 0 && (
+                    <p className="text-xs text-blue-600 mt-2">
+                      Evidence: {h.evidence.slice(0, 3).join(', ')}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </CardContent>
+          </Card>
+        )}
+
+        {error && (
+          <p className="text-sm text-red-600 text-center">{error}</p>
+        )}
+
+        {/* Action Buttons */}
+        <div className="flex flex-col sm:flex-row gap-3 justify-end">
+          <Button variant="secondary" onClick={handleAnswerMoreQuestions}>
+            Answer More Questions
+          </Button>
+          <Button onClick={handlePasteContinue} disabled={saving}>
+            {saving ? 'Saving...' : 'Continue to Focus Areas'}
+          </Button>
+        </div>
+      </div>
+    )
   }
 
   const progress = getProgress(wizardState, questions, caseData?.intake)
