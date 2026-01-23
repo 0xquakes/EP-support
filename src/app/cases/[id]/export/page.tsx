@@ -75,6 +75,9 @@ interface Strategy {
   name: string
   howTo: string[]
   scriptTemplates: string[]
+  whyItHelps?: string
+  whatToExpect?: string
+  howToIntroduce?: string
 }
 
 interface ExportRecord {
@@ -188,6 +191,17 @@ export default function ExportPage() {
     return PATHWAYS.find(p => p.id === id)?.label || id
   }
   const getHypothesisLabel = (id: string) => HYPOTHESES.find(h => h.id === id)?.label || id
+
+  // Need summaries for hypotheses (matching TeacherOnePager template)
+  const HYPOTHESIS_NEED_SUMMARIES: Record<string, string> = {
+    DEMAND_EXCEEDS_SKILL: "The pupil may find certain tasks beyond their current skill level, leading to frustration or avoidance. This isn't about effort - it's about matching the task to what they can currently do.",
+    THREAT_AVOIDANCE: "The pupil may be experiencing anxiety or a sense of threat. This can show as withdrawal, fight/flight behaviours, or shutting down. Creating safety is the priority.",
+    SENSORY_OVERLOAD: "The pupil experiences the sensory environment differently - sounds, lights, or crowds may be genuinely overwhelming. Adjusting the environment can make a significant difference.",
+    SOCIAL_MISMATCH: "The pupil may find social situations confusing. They may struggle to read social cues or understand unwritten rules. Clear, explicit support helps.",
+    EXEC_FUNCTION_INITIATION: "The pupil may struggle with organisation, getting started, or managing time. This isn't about willingness - it's about the brain's executive functions.",
+    INSTRUCTIONAL_MISMATCH: "The way information is presented may not match how this pupil learns best. They may need different approaches to access the learning.",
+    STRESS_CONTEXT: "External factors may be affecting the pupil's capacity to cope with school demands. Their current difficulties may be a response to these pressures."
+  }
 
   const getSelectedStrategies = () => {
     if (!caseData?.plan?.actions) return []
@@ -381,27 +395,79 @@ export default function ExportPage() {
             </div>
           </CardHeader>
           <CardContent className="space-y-6 py-6">
-            {/* Quick Reference Box */}
+            {/* Understanding the Needs */}
+            <div>
+              <h4 className="font-semibold text-gray-900 mb-3">Understanding {caseData.pupilInitials}&apos;s Needs</h4>
+              <div className="space-y-3">
+                {caseData.hypotheses.map(h => (
+                  <div key={h.hypothesisId} className="bg-purple-50 border-l-4 border-purple-500 p-3 rounded-r">
+                    <p className="font-medium text-purple-800">{getHypothesisLabel(h.hypothesisId)}</p>
+                    <p className="text-sm text-purple-700 mt-1">
+                      {HYPOTHESIS_NEED_SUMMARIES[h.hypothesisId] || h.rationale}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Key Strategies */}
             <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-              <h4 className="font-semibold text-yellow-800 mb-2">Key Actions (Do These!)</h4>
-              <div className="space-y-4">
+              <h4 className="font-semibold text-yellow-800 mb-3">Key Strategies</h4>
+              <div className="space-y-6">
                 {caseData.plan?.actions.map((action, index) => {
                   const strategy = selectedStrategies.find(s => s.id === action.strategyId)
                   return (
-                    <div key={action.strategyId} className="border-b border-yellow-200 pb-3 last:border-0 last:pb-0">
-                      <p className="font-medium text-gray-900">{index + 1}. {action.strategyName}</p>
-                      <div className="grid grid-cols-2 gap-2 text-sm text-gray-700 mt-2 ml-4">
+                    <div key={action.strategyId} className="border-b border-yellow-200 pb-4 last:border-0 last:pb-0">
+                      <p className="font-medium text-gray-900 text-lg">{index + 1}. {action.strategyName}</p>
+                      <div className="grid grid-cols-2 gap-2 text-sm text-gray-700 mt-2">
                         <div><span className="font-medium">Who:</span> {action.who || 'Not specified'}</div>
                         <div><span className="font-medium">When:</span> {action.when || 'Not specified'}</div>
                         <div><span className="font-medium">Frequency:</span> {action.frequency || 'Not specified'}</div>
                         <div><span className="font-medium">Duration:</span> {action.dose || 'Not specified'}</div>
                       </div>
-                      {strategy && (
-                        <ul className="list-disc list-inside text-sm text-gray-600 ml-4 mt-2">
-                          {strategy.howTo.slice(0, 2).map((step, i) => (
-                            <li key={i}>{step}</li>
-                          ))}
-                        </ul>
+
+                      {/* Why It Helps */}
+                      {strategy?.whyItHelps && (
+                        <div className="bg-green-50 border-l-4 border-green-500 p-3 rounded-r mt-3">
+                          <p className="text-sm font-medium text-green-800">Why this helps:</p>
+                          <p className="text-sm text-green-700">{strategy.whyItHelps}</p>
+                        </div>
+                      )}
+
+                      {/* How To */}
+                      {strategy && strategy.howTo.length > 0 && (
+                        <div className="mt-3">
+                          <p className="text-sm font-medium text-gray-700 mb-1">How to do it:</p>
+                          <ul className="list-disc list-inside text-sm text-gray-600 space-y-1">
+                            {strategy.howTo.map((step, i) => (
+                              <li key={i}>{step}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+
+                      {/* Script */}
+                      {action.script && (
+                        <div className="bg-blue-50 border border-blue-200 rounded p-2 mt-3">
+                          <p className="text-sm font-medium text-blue-800">What to say:</p>
+                          <p className="text-sm text-blue-700 italic">&ldquo;{action.script}&rdquo;</p>
+                        </div>
+                      )}
+
+                      {/* What To Expect */}
+                      {strategy?.whatToExpect && (
+                        <div className="bg-blue-50 border-l-4 border-blue-500 p-3 rounded-r mt-3">
+                          <p className="text-sm font-medium text-blue-800">What to expect:</p>
+                          <p className="text-sm text-blue-700">{strategy.whatToExpect}</p>
+                        </div>
+                      )}
+
+                      {/* How To Introduce */}
+                      {strategy?.howToIntroduce && (
+                        <div className="bg-amber-50 border-l-4 border-amber-500 p-3 rounded-r mt-3">
+                          <p className="text-sm font-medium text-amber-800">How to introduce positively:</p>
+                          <p className="text-sm text-amber-700">{strategy.howToIntroduce}</p>
+                        </div>
                       )}
                     </div>
                   )
@@ -409,39 +475,39 @@ export default function ExportPage() {
               </div>
             </div>
 
-            {/* Script Templates */}
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-              <h4 className="font-semibold text-blue-800 mb-2">What to Say</h4>
-              <div className="space-y-2">
-                {caseData.plan?.actions
-                  .filter(a => a.script)
-                  .map((action, i) => (
-                    <div key={i}>
-                      <p className="text-xs text-blue-700 font-medium">{action.strategyName}:</p>
-                      <p className="text-sm text-gray-700 italic ml-2">
-                        &ldquo;{action.script}&rdquo;
-                      </p>
-                    </div>
-                  ))}
-                {!caseData.plan?.actions.some(a => a.script) && selectedStrategies.flatMap(s => s.scriptTemplates).slice(0, 4).map((script, i) => (
-                  <p key={i} className="text-sm text-gray-700 italic">
-                    &ldquo;{script}&rdquo;
-                  </p>
-                ))}
+            {/* Next Steps */}
+            <div className="bg-sky-50 border-2 border-sky-200 rounded-lg p-4">
+              <h4 className="font-semibold text-sky-800 mb-3">Next Steps</h4>
+              <div className="space-y-3">
+                <div className="flex items-start gap-3">
+                  <div className="bg-sky-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">1</div>
+                  <div>
+                    <p className="font-medium text-gray-900">This week</p>
+                    <p className="text-sm text-gray-600">Set up the strategies. Ensure all staff understand the approaches.</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="bg-sky-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">2</div>
+                  <div>
+                    <p className="font-medium text-gray-900">Daily</p>
+                    <p className="text-sm text-gray-600">Implement strategies consistently. Record the agreed measures.</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="bg-sky-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">3</div>
+                  <div>
+                    <p className="font-medium text-gray-900">Weekly</p>
+                    <p className="text-sm text-gray-600">Brief catch-up between key adults to share what&apos;s working.</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="bg-sky-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">4</div>
+                  <div>
+                    <p className="font-medium text-gray-900">At review (4-6 weeks)</p>
+                    <p className="text-sm text-gray-600">Formally review progress. Is it helping? Do we need to try something different?</p>
+                  </div>
+                </div>
               </div>
-            </div>
-
-            {/* Working Hypotheses */}
-            <div>
-              <h4 className="font-semibold text-gray-900 mb-2">Why These Strategies?</h4>
-              <p className="text-sm text-gray-600">
-                Based on our consultation, we think the difficulties may be related to:
-              </p>
-              <ul className="list-disc list-inside text-sm text-gray-700 mt-2">
-                {caseData.hypotheses.map(h => (
-                  <li key={h.hypothesisId}>{getHypothesisLabel(h.hypothesisId)}</li>
-                ))}
-              </ul>
             </div>
 
             {/* Tracking */}
@@ -468,52 +534,99 @@ export default function ExportPage() {
             <h3 className="font-bold text-lg">Support Plan Summary for Parents/Carers</h3>
           </CardHeader>
           <CardContent className="space-y-6 py-6">
-            <div>
+            <div className="bg-green-50 rounded-lg p-4">
               <p className="text-gray-700">
                 Dear Parent/Carer,
               </p>
               <p className="text-gray-700 mt-4">
-                Following our recent discussion about {caseData.pupilInitials}, we have put together a support plan
-                to help them at school. This letter explains what we&apos;re going to do and how you can help at home.
+                Following our recent discussions, we have put together a plan to support {caseData.pupilInitials}.
+                This letter explains what we understand about what {caseData.pupilInitials} needs, what we&apos;re going to try, and what you might notice as things improve.
               </p>
             </div>
 
+            {/* What we understand */}
             <div>
-              <h4 className="font-semibold text-gray-900 mb-2">What we&apos;ve noticed</h4>
-              <p className="text-gray-700">
-                {caseData.pupilInitials} has been finding some things difficult at school
-                {caseData.hypotheses.length > 0 && (
-                  <>, particularly related to {caseData.hypotheses.map(h => getHypothesisLabel(h.hypothesisId).toLowerCase()).join(' and ')}</>
-                )}.
-              </p>
+              <h4 className="font-semibold text-gray-900 mb-3">What we understand about {caseData.pupilInitials}&apos;s needs</h4>
+              <div className="space-y-3">
+                {caseData.hypotheses.map(h => {
+                  const parentDescriptions: Record<string, string> = {
+                    DEMAND_EXCEEDS_SKILL: "Some things at school might feel a bit too hard right now. This isn't about trying harder - it's about finding the right level so your child can experience success.",
+                    THREAT_AVOIDANCE: "School might sometimes feel overwhelming or unsafe for your child. We're focusing on helping them feel calmer and more secure.",
+                    SENSORY_OVERLOAD: "Your child might experience sounds, lights, or busy spaces more intensely than others. We're making adjustments to help.",
+                    SOCIAL_MISMATCH: "Social situations at school can be confusing for your child. We're providing extra support and clear guidance.",
+                    EXEC_FUNCTION_INITIATION: "Your child might find it hard to get started on tasks or stay organised. This isn't about being lazy - their brain just works differently.",
+                    INSTRUCTIONAL_MISMATCH: "Your child might learn differently from how information is usually taught. We're adapting our approach.",
+                    STRESS_CONTEXT: "Things happening outside school might be affecting how your child copes. We're being mindful of this."
+                  }
+                  return (
+                    <div key={h.hypothesisId} className="bg-purple-50 border-l-4 border-purple-400 p-3 rounded-r">
+                      <p className="font-medium text-purple-800">{getHypothesisLabel(h.hypothesisId)}</p>
+                      <p className="text-sm text-purple-700 mt-1">{parentDescriptions[h.hypothesisId] || h.rationale}</p>
+                    </div>
+                  )
+                })}
+              </div>
             </div>
 
+            {/* What we're doing */}
             <div>
-              <h4 className="font-semibold text-gray-900 mb-2">What we&apos;re going to try</h4>
-              <ul className="list-disc list-inside text-gray-700 space-y-2">
-                {selectedStrategies.map(strategy => (
-                  <li key={strategy.id}>
-                    <span className="font-medium">{strategy.name}</span> - {strategy.howTo[0]?.toLowerCase()}
-                  </li>
+              <h4 className="font-semibold text-gray-900 mb-3">What we&apos;re going to do at school</h4>
+              <div className="space-y-4">
+                {selectedStrategies.map((strategy, index) => (
+                  <div key={strategy.id} className="bg-gray-50 border border-gray-200 rounded-lg p-4">
+                    <p className="font-medium text-gray-900">{index + 1}. {strategy.name}</p>
+                    {strategy.whyItHelps && (
+                      <p className="text-sm text-gray-600 mt-2">
+                        <span className="font-medium">Why this helps:</span> {strategy.whyItHelps.split('.').slice(0, 2).join('.')}.
+                      </p>
+                    )}
+                    {strategy.whatToExpect && (
+                      <div className="bg-blue-50 border-l-4 border-blue-400 p-2 rounded-r mt-2">
+                        <p className="text-sm text-blue-800">
+                          <span className="font-medium">What you might notice:</span> {strategy.whatToExpect.split('.').slice(0, 2).join('.')}.
+                        </p>
+                      </div>
+                    )}
+                  </div>
                 ))}
-              </ul>
+              </div>
             </div>
 
-            <div>
-              <h4 className="font-semibold text-gray-900 mb-2">How you can help</h4>
+            {/* How you can help */}
+            <div className="bg-amber-50 border border-amber-200 rounded-lg p-4">
+              <h4 className="font-semibold text-amber-800 mb-2">How you can help at home</h4>
               <ul className="list-disc list-inside text-gray-700 space-y-1">
-                <li>Talk positively about school at home</li>
-                <li>Keep us informed of any changes at home that might affect school</li>
-                <li>Let us know if you notice improvements or concerns</li>
+                <li><strong>Talk positively about school</strong> - even small things like &quot;I wonder what you&apos;ll do today?&quot;</li>
+                <li><strong>Keep us in the loop</strong> - if anything changes at home, please let us know</li>
+                <li><strong>Celebrate small wins</strong> - notice and praise effort, not just achievement</li>
+                <li><strong>Keep mornings calm</strong> - a predictable routine helps reduce anxiety</li>
               </ul>
             </div>
 
+            {/* What happens next */}
             <div>
-              <h4 className="font-semibold text-gray-900 mb-2">Review</h4>
+              <h4 className="font-semibold text-gray-900 mb-3">What happens next</h4>
+              <div className="border-l-4 border-green-500 pl-4 space-y-3">
+                <div>
+                  <p className="font-medium text-gray-900">Now</p>
+                  <p className="text-sm text-gray-600">Staff are briefed on the strategies and will start using them straight away.</p>
+                </div>
+                <div>
+                  <p className="font-medium text-gray-900">Each day</p>
+                  <p className="text-sm text-gray-600">We&apos;ll be implementing the strategies consistently and tracking how things are going.</p>
+                </div>
+                <div>
+                  <p className="font-medium text-gray-900">At review (4-6 weeks)</p>
+                  <p className="text-sm text-gray-600">We&apos;ll formally review progress and contact you. Is it helping? Do we need to try something different?</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-green-50 rounded-lg p-4">
               <p className="text-gray-700">
-                We will review this plan in 4-6 weeks and let you know how things are going.
-                Please get in touch if you have any questions.
+                <strong>Questions?</strong> Please don&apos;t hesitate to get in touch if you&apos;d like to discuss anything about this plan.
               </p>
+              <p className="text-gray-700 mt-2">Kind regards,<br/>The {caseData.school.name} SEND Team</p>
             </div>
 
             <div className="border-t pt-4 text-sm text-gray-500">
